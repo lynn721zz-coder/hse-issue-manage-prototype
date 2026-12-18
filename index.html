@@ -1,0 +1,2689 @@
+<!DOCTYPE html>
+<html data-page-node-id="YmEg30c5FDbEgsEMcEhqZy" lang="zh-CN"><head data-page-node-id="h9JFGe25cH9hGuMCc7VfJ3">
+<meta data-page-node-id="nlMMBYCGHvqUTudRKYBFXm" charset="UTF-8">
+<meta data-page-node-id="iiNPpc6lDsmjKwMCklwWd2" name="viewport" content="width=device-width, initial-scale=1.0">
+<title data-page-node-id="GLzeAAIWUm4pFsdDvEhiXx" data-pnid-children="FCFpwl69NzPgiV5PVHFXQi">问题管理 - HSE 在线巡查</title>
+<style data-page-node-id="vRnzkxJqX3Wrt7NuPNtqMR" data-pnid-children="F7Owdb0RIgCl6pv5AG2H1c">
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { height: 100%; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", "Helvetica Neue", Arial, sans-serif;
+    font-size: 13px; color: #2b3142; background: #eef1f6; overflow: hidden;
+    -webkit-font-smoothing: antialiased;
+  }
+  button, input, select, textarea { font-family: inherit; font-size: inherit; }
+  .hidden { display: none !important; }
+
+  /* ============ 顶部栏 ============ */
+  .app { height: 100vh; display: flex; flex-direction: column; }
+  .topbar {
+    height: 48px; background: #fff; display: flex; align-items: center;
+    border-bottom: 1px solid #e7eaf1; flex-shrink: 0; z-index: 30; padding-right: 18px;
+  }
+  .brand { width: 232px; flex-shrink: 0; display: flex; align-items: center; gap: 7px; padding-left: 14px; white-space: nowrap; overflow: hidden; }
+  .brand-mark { width: 24px; height: 24px; flex-shrink: 0; }
+  .brand-name { font-size: 13.5px; font-weight: 600; color: #1c2a48; letter-spacing: .2px; flex-shrink: 0; }
+  .brand-sub { font-size: 12px; font-weight: 600; color: #296cff; margin-right: 1px; }
+  .top-link {
+    display: flex; align-items: center; gap: 6px; height: 48px; padding: 0 14px;
+    color: #333c52; font-size: 13px; cursor: pointer; user-select: none; white-space: nowrap; flex-shrink: 0;
+  }
+  .top-link:hover { color: #296cff; }
+  .top-right { margin-left: auto; display: flex; align-items: center; gap: 14px; }
+  .org-select {
+    height: 30px; width: 150px; border: 1px solid #e1e5ec; border-radius: 4px; padding: 0 8px;
+    color: #3a4152; background: #fff; font-size: 12.5px; outline: none; cursor: pointer;
+  }
+  .top-icon {
+    width: 28px; height: 28px; border: none; background: transparent; color: #4b5266;
+    display: inline-flex; align-items: center; justify-content: center; cursor: pointer; border-radius: 4px;
+  }
+  .top-icon:hover { background: #f2f5fa; color: #296cff; }
+  .user-box { display: flex; align-items: center; gap: 7px; cursor: pointer; font-size: 13px; color: #333c52; }
+  .avatar {
+    width: 26px; height: 26px; border-radius: 50%; background: #4471f3; color: #fff;
+    font-size: 12px; display: inline-flex; align-items: center; justify-content: center;
+  }
+
+  /* ============ 主体 ============ */
+  .shell { flex: 1; display: flex; min-height: 0; }
+  .sidebar {
+    width: 188px; flex-shrink: 0; background: #4471f3; color: #fff;
+    display: flex; flex-direction: column; overflow: hidden; transition: width .18s ease;
+  }
+  .side-head {
+    height: 52px; display: flex; align-items: center; gap: 8px; padding: 0 14px 0 16px;
+    font-size: 14px; font-weight: 600; white-space: nowrap; letter-spacing: .3px; flex-shrink: 0;
+  }
+  .side-head .ttl { flex: 1; }
+  .side-gear { opacity: .85; flex-shrink: 0; cursor: pointer; }
+  .menu { flex: 1; overflow-y: auto; overflow-x: hidden; padding-top: 2px; }
+  .menu::-webkit-scrollbar { width: 0; }
+  .menu-item {
+    height: 40px; display: flex; align-items: center; gap: 10px; padding: 0 14px 0 18px;
+    color: rgba(255,255,255,.94); font-size: 13.5px; cursor: pointer; white-space: nowrap; user-select: none;
+  }
+  .menu-item svg { flex-shrink: 0; }
+  .menu-item:hover { background: rgba(255,255,255,.08); }
+  .menu-item .chev { margin-left: auto; opacity: .85; transition: transform .16s; }
+  .menu-item.open .chev { transform: rotate(180deg); }
+  .submenu { padding: 2px 0 4px; }
+  .submenu.collapsed { display: none; }
+  .sub-item {
+    height: 36px; display: flex; align-items: center; padding: 0 12px 0 44px; margin: 2px 8px;
+    border-radius: 4px; color: rgba(255,255,255,.92); font-size: 13px; cursor: pointer; white-space: nowrap; user-select: none;
+  }
+  .sub-item:hover { background: rgba(255,255,255,.1); }
+  .sub-item.active { background: #fff; color: #2b55e0; font-weight: 500; }
+  .side-foot {
+    height: 44px; display: flex; align-items: center; gap: 8px; padding: 0 18px;
+    font-size: 13px; color: rgba(255,255,255,.9); cursor: pointer; white-space: nowrap; flex-shrink: 0; user-select: none;
+  }
+  .side-foot:hover { color: #fff; }
+  .sidebar.collapsed { width: 56px; }
+  .sidebar.collapsed .side-head { padding: 0; justify-content: center; }
+  .sidebar.collapsed .side-head .ttl, .sidebar.collapsed .side-gear,
+  .sidebar.collapsed .menu-item .txt, .sidebar.collapsed .menu-item .chev { display: none; }
+  .sidebar.collapsed .menu-item { padding: 0; justify-content: center; }
+  .sidebar.collapsed .submenu { display: none; }
+  .sidebar.collapsed .side-foot { padding: 0; justify-content: center; }
+  .sidebar.collapsed .side-foot .txt { display: none; }
+
+  .main { flex: 1; min-width: 0; display: flex; flex-direction: column; }
+  .tabbar {
+    height: 40px; flex-shrink: 0; background: #fff; border-bottom: 1px solid #e3e8f0;
+    display: flex; align-items: flex-end; padding: 0 10px 0 14px; gap: 6px;
+  }
+  .page-tab {
+    height: 32px; display: inline-flex; align-items: center; gap: 9px; padding: 0 10px 0 13px;
+    font-size: 13px; color: #5b6376; background: #f3f5f9; border: 1px solid #e3e8f0; border-bottom: none;
+    border-radius: 4px 4px 0 0; cursor: pointer; margin-bottom: -1px; user-select: none;
+  }
+  .page-tab.active { height: 34px; background: #fff; color: #296cff; font-weight: 500; border-color: #dfe6f3; }
+  .page-tab .x { font-size: 13px; opacity: .6; line-height: 1; padding: 1px 2px; border-radius: 3px; }
+  .page-tab .x:hover { background: #e8edf7; opacity: 1; }
+  .tabbar-right { margin-left: auto; display: flex; align-items: center; gap: 3px; padding-bottom: 6px; }
+  .icon-ghost {
+    width: 26px; height: 26px; border: none; background: transparent; color: #7a8396;
+    display: inline-flex; align-items: center; justify-content: center; cursor: pointer; border-radius: 4px;
+  }
+  .icon-ghost:hover { background: #f0f3f9; color: #296cff; }
+
+  .viewport { flex: 1; min-height: 0; position: relative; background: #eef1f6; }
+  .view { position: absolute; inset: 0; display: flex; flex-direction: column; }
+  .view-scroll { flex: 1; overflow-y: auto; padding: 12px 14px 18px; }
+  .view-footer {
+    flex-shrink: 0; background: #fff; border-top: 1px solid #e8ebf2;
+    padding: 10px 20px; display: flex; justify-content: flex-end; gap: 10px;
+    box-shadow: 0 -2px 8px rgba(30,50,100,.04); z-index: 5;
+  }
+
+  /* ============ 通用控件 ============ */
+  .card { background: #fff; border-radius: 4px; box-shadow: 0 1px 2px rgba(25,45,90,.05); }
+  .btn {
+    height: 32px; padding: 0 16px; border-radius: 4px; font-size: 13px; border: 1px solid #dcdfe6;
+    background: #fff; color: #3a4152; cursor: pointer; display: inline-flex; align-items: center;
+    justify-content: center; gap: 5px; white-space: nowrap; transition: all .15s; user-select: none;
+  }
+  .btn:hover { border-color: #296cff; color: #296cff; }
+  .btn:active { transform: translateY(1px); }
+  .btn-primary { background: #1d4f91; border-color: #1d4f91; color: #fff; }
+  .btn-primary:hover { background: #17437c; border-color: #17437c; color: #fff; }
+  .btn-sm { height: 30px; padding: 0 13px; font-size: 12.5px; }
+  .btn svg { flex-shrink: 0; }
+  .ipt {
+    height: 32px; border: 1px solid #dcdfe6; border-radius: 4px; padding: 0 10px; width: 100%;
+    color: #2b3142; background: #fff; outline: none; transition: border-color .15s, box-shadow .15s;
+  }
+  .ipt::placeholder { color: #a8afbd; }
+  select.ipt {
+    appearance: none; -webkit-appearance: none; padding-right: 26px; cursor: pointer;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath d='M2.5 4.5L6 8l3.5-3.5' fill='none' stroke='%239aa1b2' stroke-width='1.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+    background-repeat: no-repeat; background-position: right 9px center;
+  }
+  .ipt:focus { border-color: #296cff; box-shadow: 0 0 0 2px rgba(41,108,255,.12); }
+  .ipt:disabled {
+    background-color: #f4f6f9; border-color: #e5e9f0; color: #a3aab8; cursor: not-allowed;
+    -webkit-text-fill-color: #a3aab8; opacity: 1; box-shadow: none;
+  }
+  select.ipt:disabled {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath d='M2.5 4.5L6 8l3.5-3.5' fill='none' stroke='%23c9cfda' stroke-width='1.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  }
+
+  /* 状态标签 */
+  .tag {
+    display: inline-flex; align-items: center; justify-content: center; gap: 5px; height: 22px;
+    padding: 0 9px; border-radius: 11px; font-size: 12px; line-height: 1; white-space: nowrap; flex-shrink: 0;
+  }
+  .tag .dot { width: 6px; height: 6px; border-radius: 50%; background: currentColor; flex-shrink: 0; }
+  .tag.st-申诉中 { background: #e3ebff; color: #296cff; }
+  .tag.st-待核验 { background: #fef2e2; color: #f39a1a; }
+  .tag.st-待接收 { background: #fef2e2; color: #f39a1a; }
+  .tag.st-待审核 { background: #e6f7f4; color: #12a594; }
+  .tag.st-已整改 { background: #e8f6e2; color: #3fae3f; }
+  .tag.st-已销项 { background: #ededed; color: #8c8c8c; }
+  .mj-tag { display: inline-flex; align-items: center; justify-content: center; height: 22px; min-width: 34px; padding: 0 8px; border-radius: 11px; font-size: 12px; line-height: 1; white-space: nowrap; }
+  .mj-tag.yes { background: #ffeceb; color: #e0483a; font-weight: 600; }
+  .mj-tag.no { background: #f2f4f8; color: #7a8396; }
+
+  /* ============ 列表页 ============ */
+  .subtabs { display: flex; align-items: center; gap: 28px; background: #fff; border-radius: 4px 4px 0 0; padding: 0 20px; margin-bottom: 10px; border-bottom: 1px solid #eef0f4; box-shadow: 0 1px 2px rgba(25,45,90,.05); }
+  .subtab { position: relative; padding: 12px 2px 11px; font-size: 14px; color: #4b5266; cursor: pointer; white-space: nowrap; user-select: none; transition: color .15s; }
+  .subtab:hover { color: #296cff; }
+  .subtab.active { color: #296cff; font-weight: 600; }
+  .subtab.active::after { content: ""; position: absolute; left: 0; right: 0; bottom: -1px; height: 2px; border-radius: 2px; background: #296cff; }
+  .filter-card { padding: 18px 20px 16px; margin-bottom: 12px; }
+  .filter-grid.hidden { display: none; }
+  .filter-grid { display: grid; grid-template-columns: 1.85fr 1fr 1fr 1fr 1fr; gap: 14px 18px; align-items: center; }
+  .f-item { display: flex; align-items: center; gap: 8px; min-width: 0; }
+  .f-item label { color: #4b5266; font-size: 13px; white-space: nowrap; flex-shrink: 0; }
+  .f-item .ctrl { flex: 1; min-width: 0; display: flex; align-items: center; gap: 8px; }
+  .f-item .ctrl > select.ipt.org-sel { flex: 0 0 102px; width: 102px; padding-left: 9px; }
+  .f-item.extra { display: none; }
+  .filter-grid.expanded .f-item.extra { display: flex; }
+  .f-check { display: inline-flex; align-items: center; gap: 4px; font-size: 12.5px; color: #296cff; cursor: pointer; white-space: nowrap; flex-shrink: 0; user-select: none; }
+  .f-check input { width: 14px; height: 14px; accent-color: #296cff; cursor: pointer; }
+  .f-actions { grid-column: -2 / -1; display: flex; justify-content: flex-end; align-items: center; gap: 8px; white-space: nowrap; }
+  .f-actions .btn { padding: 0 13px; }
+  .btn-text {
+    border: none; background: transparent; color: #4b5266; cursor: pointer; font-size: 13px;
+    display: inline-flex; align-items: center; gap: 4px; height: 32px; padding: 0 6px; user-select: none;
+  }
+  .btn-text:hover { color: #296cff; }
+  .btn-text .chev { transition: transform .16s; }
+  .btn-text.open .chev { transform: rotate(180deg); }
+
+  .table-card { padding: 14px 20px 12px; }
+  .table-toolbar { display: flex; align-items: center; margin-bottom: 12px; gap: 8px; flex-wrap: wrap; }
+  .tb-title { font-size: 15px; font-weight: 600; color: #1f2637; letter-spacing: .2px; }
+  .tb-right { margin-left: auto; display: flex; align-items: center; gap: 10px; font-size: 12.5px; color: #6b7387; flex-wrap: wrap; }
+  .tb-tip .link { color: #296cff; cursor: pointer; }
+  .tb-tip .link:hover { text-decoration: underline; }
+  .tb-btns { display: flex; align-items: center; gap: 8px; margin-left: 6px; }
+
+  .data-table { width: 100%; border-collapse: collapse; table-layout: fixed; }
+  .data-table th {
+    background: #f0f0f0; color: #40455f; font-weight: 600; font-size: 13px;
+    text-align: left; padding: 10px 12px; white-space: nowrap;
+  }
+  .data-table td { padding: 11px 12px; border-bottom: 1px solid #eef0f4; color: #333a4c; font-size: 13px; vertical-align: middle; }
+  .data-table tbody tr:hover { background: #f8faff; }
+  .data-table tbody tr:last-child td { border-bottom: none; }
+  .data-table th.c, .data-table td.c { text-align: center; }
+  .ellip { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .ops { display: flex; align-items: center; gap: 3px; }
+  .act-btn {
+    width: 26px; height: 26px; border: none; background: transparent; color: #5b6478; border-radius: 4px;
+    display: inline-flex; align-items: center; justify-content: center; cursor: pointer; padding: 0;
+  }
+  .act-btn:hover { background: #eaf1ff; color: #296cff; }
+  .act-btn.is-new:hover { background: #e3f0ff; }
+  .empty-row td { text-align: center; color: #9aa1b2; padding: 46px 0 !important; }
+
+  .pagination { display: flex; align-items: center; justify-content: flex-end; gap: 8px; padding-top: 14px; font-size: 12.5px; color: #5b6376; flex-wrap: wrap; }
+  .pg-btn {
+    min-width: 28px; height: 28px; padding: 0 6px; border: 1px solid #e2e6ee; background: #fff;
+    border-radius: 4px; color: #4b5266; cursor: pointer; font-size: 12.5px;
+    display: inline-flex; align-items: center; justify-content: center;
+  }
+  .pg-btn:hover:not(:disabled):not(.active) { border-color: #296cff; color: #296cff; }
+  .pg-btn.active { background: #1d4f91; border-color: #1d4f91; color: #fff; }
+  .pg-btn:disabled { color: #c1c7d4; cursor: not-allowed; background: #f7f8fb; }
+  .pg-size { height: 28px; border: 1px solid #e2e6ee; border-radius: 4px; padding: 0 8px; color: #4b5266; background: #fff; font-size: 12.5px; margin-left: 4px; }
+  .pg-jump { width: 44px; height: 28px; border: 1px solid #e2e6ee; border-radius: 4px; text-align: center; font-size: 12.5px; color: #2b3142; outline: none; }
+
+  /* ============ 详情页 ============ */
+  .info-card { padding: 18px 24px 22px; margin-bottom: 12px; }
+  .records-card { padding: 18px 24px 20px; }
+  .card-head { display: flex; align-items: center; margin-bottom: 18px; }
+  .card-title { font-size: 15px; font-weight: 600; color: #1f2637; letter-spacing: .2px; }
+  .card-head-right { margin-left: auto; display: flex; align-items: center; gap: 12px; }
+  .btn-edit {
+    height: 28px; padding: 0 12px; font-size: 12.5px; color: #296cff; border-color: #b9cdf7; background: #fff;
+  }
+  .btn-edit:hover { background: #eef4ff; border-color: #296cff; color: #296cff; }
+  .view-footer .btn-edit { height: 32px; padding: 0 16px; font-size: 13px; gap: 6px; border-color: #b9cdf7; }
+  .info-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px 36px; }
+  .info-item { display: flex; font-size: 13px; line-height: 21px; min-width: 0; }
+  .info-item.full { grid-column: 1 / -1; }
+  .info-item .lb { color: #5f6779; width: 118px; flex-shrink: 0; }
+  .info-item .vl { color: #2b3142; flex: 1; min-width: 0; word-break: break-word; }
+  .info-item .vl.rich p { margin: 0 0 4px; }
+  .smart-link { color: #296cff; cursor: pointer; }
+  .row-check { width: 14px; height: 14px; accent-color: #296cff; vertical-align: middle; cursor: pointer; }
+  .smart-table td, .smart-table th { padding-left: 10px; padding-right: 10px; }
+  .smart-rule { white-space: pre-wrap; line-height: 20px; }
+  .records-table th { background: #f5f6f8; padding: 10px 12px; }
+  .records-table td { padding: 15px 12px; }
+  .note { line-height: 1.85; font-size: 12.5px; color: #4b5266; }
+  .note .chip {
+    display: inline-block; background: #e8f1ff; color: #296cff; border-radius: 3px;
+    padding: 0 6px; height: 20px; line-height: 20px; font-size: 12px; margin: 2px 4px 0 0;
+  }
+  .chg-title { color: #2b3142; font-weight: 600; }
+  .chg-body { line-height: 1.85; overflow: hidden; }
+  .chg-body.is-collapsed { max-height: 5.55em; }
+  .chg-line { margin-top: 1px; }
+  .chg-toggle {
+    display: inline-flex; align-items: center; gap: 3px; margin-top: 4px; padding: 0;
+    border: none; background: transparent; color: #296cff; font-family: inherit;
+    font-size: 12.5px; line-height: 1.5; cursor: pointer;
+  }
+  .chg-toggle:hover { text-decoration: underline; }
+  .chg-toggle .caret {
+    display: inline-block; width: 6px; height: 6px; margin-top: -3px;
+    border-right: 1.5px solid currentColor; border-bottom: 1.5px solid currentColor;
+    transform: rotate(45deg); transition: transform .15s, margin-top .15s;
+  }
+  .chg-toggle.is-open .caret { transform: rotate(-135deg); margin-top: 3px; }
+  .chg-field {
+    display: inline-block; padding: 1px 7px; margin-right: 5px; border-radius: 3px;
+    background: #e8f1ff; color: #1a5fd0; font-weight: 600; font-size: 12px;
+    line-height: 1.5; vertical-align: 1px;
+  }
+  .chg-old { color: #6b7488; }
+  .chg-arrow { margin: 0 5px; color: #9aa1b2; }
+  .chg-new { color: #1d4f91; font-weight: 500; }
+  tr.new-record { animation: rowFlash 2.8s ease-out; }
+  @keyframes rowFlash { 0% { background: #d9e9ff; } 55% { background: #edf5ff; } 100% { background: transparent; } }
+
+  /* ============ 编辑页 ============ */
+  .edit-card { padding: 18px 24px 26px; }
+  .edit-card .card-head { margin-bottom: 16px; }
+  .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 14px 48px; margin-bottom: 15px; align-items: start; }
+  .form-row.single { grid-template-columns: 1fr; }
+  .form-item { display: flex; align-items: flex-start; min-width: 0; }
+  .form-item .flabel {
+    width: 112px; flex-shrink: 0; text-align: right; padding-right: 10px; padding-top: 7px;
+    color: #4b5266; font-size: 13px; white-space: nowrap; line-height: 18px;
+  }
+  .form-item .flabel .req { color: #f04438; margin-right: 3px; }
+  .form-item .fctrl { flex: 1; min-width: 0; position: relative; }
+  .fctrl textarea.ipt { height: auto; min-height: 58px; padding: 7px 10px; line-height: 1.6; resize: vertical; display: block; }
+  .fctrl .multi { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+  .ipt-wrap { position: relative; }
+  .ipt-wrap .clear {
+    position: absolute; right: 8px; top: 50%; transform: translateY(-50%); width: 16px; height: 16px;
+    border-radius: 50%; border: none; background: #cdd3df; color: #fff; font-size: 12px; line-height: 16px;
+    cursor: pointer; display: none; align-items: center; justify-content: center; padding: 0;
+  }
+  .ipt-wrap .clear.show { display: inline-flex; }
+  .ipt-wrap .clear:hover { background: #9aa1b2; }
+  .ipt-wrap.has-clear .ipt { padding-right: 28px; }
+  .date-wrap { position: relative; }
+  .date-wrap .cal-ic { position: absolute; left: 9px; top: 50%; transform: translateY(-50%); color: #98a0b3; pointer-events: none; display: inline-flex; }
+  .date-wrap .ipt { padding-left: 30px; }
+
+  /* 富文本 */
+  .richtext { border: 1px solid #dcdfe6; border-radius: 4px; background: #fff; overflow: hidden; }
+  .rt-toolbar { display: flex; align-items: center; flex-wrap: wrap; min-height: 38px; padding: 4px 10px; border-bottom: 1px solid #e9ecf2; gap: 2px; }
+  .rt-tb {
+    height: 26px; min-width: 26px; padding: 0 6px; border: none; background: transparent; border-radius: 3px;
+    color: #4b5266; font-size: 12.5px; display: inline-flex; align-items: center; gap: 3px; cursor: pointer;
+    white-space: nowrap; user-select: none;
+  }
+  .rt-tb:hover { background: #f0f4fb; color: #296cff; }
+  .rt-tb.active { background: #e8f1ff; color: #296cff; }
+  .rt-tb:disabled { color: #b9bfcc; cursor: not-allowed; }
+  .rt-tb:disabled:hover { background: transparent; color: #b9bfcc; }
+  .richtext.disabled { border-color: #e5e9f0; }
+  .richtext.disabled .rt-toolbar { background: #f7f8fb; }
+  .richtext.disabled .rt-sep { background: #e9ecf2; }
+  .richtext.disabled .rt-body { background: #f4f6f9; color: #a3aab8; cursor: not-allowed; }
+  .rt-tb.b { font-weight: 700; font-size: 13.5px; }
+  .rt-tb.i { font-style: italic; font-family: Georgia, "Times New Roman", serif; font-size: 14px; }
+  .rt-tb.u { text-decoration: underline; font-size: 13px; }
+  .rt-sep { width: 1px; height: 15px; background: #e3e7ef; margin: 0 6px; flex-shrink: 0; }
+  .rt-body { min-height: 200px; padding: 10px 13px; font-size: 13px; line-height: 1.85; color: #2b3142; outline: none; word-break: break-word; }
+  .rt-body p { margin: 0 0 4px; }
+  .richtext.fullscreen { position: fixed; inset: 18px; z-index: 400; display: flex; flex-direction: column; box-shadow: 0 12px 44px rgba(15,35,80,.28); }
+  .richtext.fullscreen .rt-body { flex: 1; overflow-y: auto; }
+
+  /* Toast */
+  #toastBox { position: fixed; top: 62px; left: 50%; transform: translateX(-50%); z-index: 600; pointer-events: none; }
+  #toastBox .toast {
+    display: flex; align-items: center; gap: 8px; background: #fff; border: 1px solid #e6ebf4;
+    box-shadow: 0 6px 22px rgba(20,40,90,.16); border-radius: 6px; padding: 10px 16px;
+    font-size: 13px; color: #2b3142; animation: toastIn .22s ease-out; max-width: 640px;
+  }
+  #toastBox .toast.success svg { color: #2fa84f; }
+  #toastBox .toast.error svg { color: #e5484d; }
+  #toastBox .toast.warn svg { color: #e8952a; }
+  #toastBox .toast.info svg { color: #296cff; }
+  @keyframes toastIn { from { opacity: 0; transform: translateY(-8px); } to { opacity: 1; transform: translateY(0); } }
+
+  /* ============ 角色 / 撤回 / 弹窗 / 记录翻页 ============ */
+  .role-select {
+    height: 28px; border: 1px solid #e1e5ec; border-radius: 4px; padding: 0 6px;
+    color: #3a4152; background: #fff; font-size: 12px; outline: none; cursor: pointer; max-width: 168px;
+  }
+  .role-select:focus { border-color: #296cff; }
+  .act-btn.act-withdraw { color: #296cff; }
+  .act-btn.act-withdraw:hover { background: #eaf1ff; color: #296cff; }
+  .btn-withdraw { height: 32px; padding: 0 16px; font-size: 13px; gap: 6px; color: #296cff; border-color: #b9cdf7; background: #fff; }
+  .btn-withdraw:hover { background: #eef4ff; border-color: #296cff; color: #296cff; }
+  .record-pager { padding-top: 12px; }
+  .modal-mask {
+    position: fixed; inset: 0; background: rgba(15, 28, 60, .45); z-index: 500;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .modal {
+    width: 540px; max-width: calc(100vw - 32px); background: #fff; border-radius: 6px;
+    box-shadow: 0 14px 44px rgba(15, 30, 70, .28); overflow: hidden; animation: modalIn .18s ease-out;
+  }
+  @keyframes modalIn { from { opacity: 0; transform: translateY(8px) scale(.99); } to { opacity: 1; transform: none; } }
+  .modal-head {
+    display: flex; align-items: center; padding: 15px 22px; border-bottom: 1px solid #eef0f4;
+    font-size: 15px; font-weight: 600; color: #1f2637; letter-spacing: .2px;
+  }
+  .modal-x {
+    margin-left: auto; border: none; background: transparent; font-size: 18px; line-height: 1;
+    color: #8a92a3; cursor: pointer; padding: 2px 5px; border-radius: 3px;
+  }
+  .modal-x:hover { background: #f0f3f9; color: #333c52; }
+  .modal-body { padding: 18px 22px 4px; max-height: 68vh; overflow-y: auto; }
+  .modal-foot { padding: 14px 22px 18px; display: flex; justify-content: flex-end; gap: 10px; }
+  .modal-info {
+    background: #f7f9fc; border: 1px solid #edf0f6; border-radius: 4px; padding: 10px 14px;
+    margin-bottom: 16px; display: grid; gap: 4px; font-size: 12.5px; line-height: 1.7; color: #4b5266;
+  }
+  .modal-info .mi-row { display: flex; gap: 8px; }
+  .modal-info .mi-lb { color: #7b8498; width: 60px; flex-shrink: 0; }
+  .modal-info b { color: #2b3142; font-weight: 500; }
+  .form-field { margin-bottom: 14px; }
+  .form-field .ff-label { font-size: 13px; color: #4b5266; margin-bottom: 7px; }
+  .form-field .ff-label .req { color: #f04438; margin-right: 3px; }
+  .modal textarea.ipt { height: auto; padding: 8px 10px; line-height: 1.6; resize: vertical; display: block; }
+  .radio-cards { display: grid; gap: 8px; }
+  .radio-card {
+    display: flex; gap: 9px; align-items: flex-start; border: 1px solid #e2e6ee; border-radius: 5px;
+    padding: 10px 12px; cursor: pointer; transition: all .15s;
+  }
+  .radio-card:hover { border-color: #b9cdf7; background: #fafcff; }
+  .radio-card input { margin-top: 2px; accent-color: #296cff; cursor: pointer; }
+  .radio-card.checked { border-color: #296cff; background: #f3f8ff; box-shadow: 0 0 0 1px rgba(41,108,255,.16); }
+  .radio-card .rc-title { font-size: 13px; color: #2b3142; font-weight: 500; line-height: 1.5; }
+  .radio-card .rc-desc { font-size: 12px; color: #7b8498; line-height: 1.6; margin-top: 1px; }
+  .modal-notice {
+    display: flex; gap: 8px; align-items: flex-start;
+    background: #eef4ff; border: 1px solid #d3e2ff; color: #3a578f;
+    border-radius: 4px; padding: 9px 12px; font-size: 12.5px; line-height: 1.65;
+    margin-bottom: 14px;
+  }
+  .modal-notice svg { flex-shrink: 0; margin-top: 3px; color: #296cff; }
+  .modal-notice > div { flex: 1; min-width: 0; }
+
+  /* ============ 问题核验弹窗（对齐问题审核弹窗版式） ============ */
+  .modal.wide { width: 760px; }
+  .modal-head { gap: 10px; }
+  .modal-head .m-bar { width: 4px; height: 18px; border-radius: 2px; background: #296cff; flex-shrink: 0; }
+  .modal-head .modal-tag { display: inline-flex; align-items: center; }
+  .modal.wide .modal-body { padding: 18px 24px 6px; max-height: 72vh; }
+  .modal-foot { align-items: center; }
+  .modal-foot .footer-note { font-size: 12px; color: #86909c; margin-right: auto; }
+  .modal-foot .footer-note .req { color: #f04438; margin-right: 2px; }
+  .modal-btns { display: flex; gap: 10px; }
+
+  .v-section + .v-section { margin-top: 18px; }
+  .v-title { display: flex; align-items: center; gap: 8px; font-size: 14px; font-weight: 600; color: #1f2637; margin-bottom: 12px; }
+  .v-title::before { content: ""; width: 3px; height: 13px; border-radius: 2px; background: #296cff; }
+  .v-readonly { font-size: 13.5px; font-weight: 500; color: #1f2637; margin-bottom: 8px; }
+  .v-info-box { background: #f7f9fc; border-radius: 6px; padding: 12px 16px; font-size: 13.5px; line-height: 22px; color: #1f2637; }
+  .v-meta { font-size: 12px; color: #86909c; margin-top: 6px; line-height: 18px; }
+  .v-appeal { background: #f7f9fc; border-left: 3px solid #296cff; border-radius: 0 6px 6px 0; padding: 12px 16px; font-size: 13.5px; line-height: 22px; color: #1f2637; }
+  .v-attgrid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 12px; }
+  .v-attcard {
+    display: flex; align-items: center; gap: 12px; padding: 10px 12px; border: 1px solid #e5e6eb;
+    border-radius: 6px; cursor: pointer; background: #fff; transition: border-color .18s, box-shadow .18s;
+  }
+  .v-attcard:hover { border-color: #296cff; box-shadow: 0 2px 8px rgba(41,108,255,.10); }
+  .v-atticon { width: 48px; height: 48px; border-radius: 6px; flex-shrink: 0; display: inline-flex; align-items: center; justify-content: center; background: #eaf1ff; color: #296cff; }
+  .v-atticon.g { background: #eaf7ef; color: #16a34a; }
+  .v-atinfo { flex: 1; min-width: 0; }
+  .v-attname { font-size: 13px; color: #1f2637; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .v-attsize { font-size: 12px; color: #86909c; margin-top: 4px; }
+  .v-attact { font-size: 12px; color: #296cff; flex-shrink: 0; }
+
+  .v-stepper { display: flex; align-items: flex-start; }
+  .v-step { flex: 1; position: relative; min-width: 0; }
+  .v-step:not(:last-child) { margin-right: 16px; }
+  .v-step:not(:last-child)::after { content: ""; position: absolute; top: 13px; left: calc(50% + 20px); right: calc(-50% + 20px); height: 2px; background: #e5e6eb; }
+  .v-step.done:not(:last-child)::after { background: #296cff; }
+  .v-step.current:not(:last-child)::after { background: linear-gradient(to right, #296cff, #e5e6eb); }
+  .v-step-dot { width: 26px; height: 26px; border-radius: 50%; margin: 0 auto; display: flex; align-items: center; justify-content: center; font-size: 13px; position: relative; z-index: 1; }
+  .v-step.done .v-step-dot { background: #296cff; color: #fff; }
+  .v-step.current .v-step-dot { background: #fff; border: 2px solid #296cff; color: #296cff; box-shadow: 0 0 0 4px rgba(41,108,255,.15); }
+  .v-dot-inner { width: 10px; height: 10px; border-radius: 50%; background: #296cff; display: block; }
+  .v-step-name { text-align: center; font-size: 13.5px; font-weight: 600; margin-top: 10px; color: #4b5266; }
+  .v-step.done .v-step-name, .v-step.current .v-step-name { color: #1f2637; }
+  .v-step-badge { display: inline-block; align-self: flex-start; font-size: 11px; font-weight: 500; line-height: 18px; padding: 0 6px; border-radius: 3px; margin-top: 4px; }
+  .v-step.done .v-step-badge { color: #296cff; background: #e8f1ff; }
+  .v-step.current .v-step-badge { color: #fff; background: #296cff; }
+  .v-step-detail { margin-top: 14px; background: #f7f9fc; border: 1px solid #e6ecf7; border-radius: 6px; padding: 12px 14px; font-size: 12px; line-height: 18px; color: #4b5266; }
+  .v-step-detail .row { display: flex; flex-direction: column; gap: 2px; }
+  .v-step-detail .row + .row { margin-top: 10px; }
+  .v-step-detail .label { color: #86909c; font-size: 11px; line-height: 16px; }
+  .v-step-detail .val { color: #4b5266; line-height: 18px; word-break: break-word; }
+
+  .v-result-cards { display: flex; gap: 12px; }
+  .v-result-card {
+    flex: 1; display: flex; align-items: center; gap: 10px; padding: 12px 16px;
+    border: 1.5px solid #e5e6eb; border-radius: 6px; cursor: pointer; background: #fff;
+    transition: border-color .18s, background .18s, box-shadow .18s; user-select: none;
+  }
+  .v-result-card:hover { border-color: #b8d3ff; }
+  .v-result-icon {
+    width: 20px; height: 20px; border-radius: 50%; border: 1.5px solid #86909c;
+    display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+    color: transparent; font-size: 12px; transition: all .18s;
+  }
+  .v-result-name { font-size: 13.5px; font-weight: 500; color: #1f2637; }
+  .v-result-desc { font-size: 12px; color: #86909c; margin-top: 2px; }
+  .v-result-card.pass.selected { border-color: #16a34a; background: #eaf7ef; }
+  .v-result-card.pass.selected .v-result-icon { background: #16a34a; border-color: #16a34a; color: #fff; }
+  .v-result-card.reject.selected { border-color: #e5484d; background: #fdeeee; }
+  .v-result-card.reject.selected .v-result-icon { background: #e5484d; border-color: #e5484d; color: #fff; }
+  .v-field { margin-top: 16px; }
+  .v-field-label { font-size: 13.5px; font-weight: 500; color: #1f2637; display: flex; align-items: center; gap: 4px; }
+  .v-field-label .req { color: #e5484d; font-family: serif; }
+  .v-field-label .tip { font-size: 12px; font-weight: 400; color: #86909c; margin-left: 4px; }
+  .v-field-label .tip.warn { color: #e5484d; }
+  .v-comment-wrap { position: relative; margin-top: 8px; }
+  textarea.v-comment {
+    width: 100%; min-height: 88px; border: 1px solid #e5e6eb; border-radius: 6px;
+    padding: 10px 12px 26px; font-size: 13.5px; line-height: 22px; color: #1f2637;
+    resize: vertical; outline: none; display: block; transition: border-color .18s, box-shadow .18s;
+  }
+  textarea.v-comment::placeholder { color: #a8afbd; }
+  textarea.v-comment:focus { border-color: #296cff; box-shadow: 0 0 0 3px rgba(41,108,255,.10); }
+  textarea.v-comment.error { border-color: #e5484d; }
+  .v-char-count { position: absolute; right: 12px; bottom: 8px; font-size: 12px; color: #86909c; pointer-events: none; }
+  .v-field-error { font-size: 12px; color: #e5484d; margin-top: 6px; display: none; }
+
+  @media (max-width: 1360px) {
+    .filter-grid { grid-template-columns: 1.6fr 1fr 1fr 1fr; }
+  }
+  @media (max-width: 1120px) {
+    .filter-grid { grid-template-columns: 1.55fr 1fr 1fr; }
+  }
+</style>
+</head>
+<body data-page-node-id="eWbRkMhx7fVdn8jOU5YSDZ">
+<div data-page-node-id="Vmy2dZeDWrsD48G8HhC9if" class="app">
+  <!-- 顶部栏 -->
+  <header data-page-node-id="OGp9l8cszjvFWOH3BNlaS4" class="topbar">
+    <div data-page-node-id="uSdOSgA17fKXmcznnU55IF" class="brand">
+      <svg data-page-node-id="tYy2BbA4fpDSPWxjlORpQh" class="brand-mark" viewBox="0 0 24 24" fill="none">
+        <circle data-page-node-id="RQEzViV4EyXBJ0J8VcAijZ" cx="12" cy="12" r="11" fill="#1f5edb"></circle>
+        <path data-page-node-id="anFZCqUupoqcbZgvSnr0JW" d="M6.2 14.6c2.2-4.9 5.6-7.3 11.6-7.4-1.3 4.9-5.2 8.6-11.6 7.4z" fill="#fff" opacity=".95"></path>
+        <path data-page-node-id="tMPoD3Z1bwMyndFFvkEVIz" d="M7 16.6c2.5-3.2 5.5-4.9 9.4-5.6" stroke="#1f5edb" stroke-width="1.1" stroke-linecap="round"></path>
+      </svg>
+      <span data-page-node-id="NPbkQd6iXqXinAV8QDPFlv" class="brand-sub">中化</span>
+      <span data-page-node-id="jiEuHmxawez61gVWIwDWsN" class="brand-name">化工行业智能服务平台</span>
+    </div>
+    <div data-page-node-id="VOsFuDz0tll3VHhT1nruyT" class="top-link" onclick="prototypeTip()">
+      <svg data-page-node-id="p6I4XRzekupy90QJU0OyK5" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path data-page-node-id="vOirbBKhNM3Ia78p531tfK" d="M4 6h16M4 12h16M4 18h16"></path></svg>
+      菜单总览
+    </div>
+    <div data-page-node-id="Ui1GF96K5iCEZH3GDS4wTP" class="top-link" onclick="prototypeTip()">
+      <svg data-page-node-id="BGzUELeKN7AvN9FIdWtldH" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect data-page-node-id="HEHKB5LYPRZEVzM2T2ayRu" x="3" y="3" width="7" height="7" rx="1.2"></rect><rect data-page-node-id="ghrZA9j3Zq6BT1tmDpsUIK" x="14" y="3" width="7" height="7" rx="1.2"></rect><rect data-page-node-id="zcyySB1XlFkK0BEwJm0Xnp" x="3" y="14" width="7" height="7" rx="1.2"></rect><rect data-page-node-id="Z8QloMT4JV3QOCHnYBUWxL" x="14" y="14" width="7" height="7" rx="1.2"></rect></svg>
+      工作台
+    </div>
+    <div data-page-node-id="0ucRnJebBHQ5pdkbI1QdNT" class="top-right">
+      <select data-page-node-id="gjHZBhUKiIwvZHhF1AFZXA" class="role-select" id="roleSel" title="演示角色（切换后按角色权限显示撤回能力）" onchange="onRoleChange()">
+        <option data-page-node-id="CBwtlm5Nqe3a0PK2nrHDZX" value="研判分析人员" selected="">张琳 · 研判分析人员</option>
+        <option data-page-node-id="6lkuoUSCLqTaFSx09t1QID" value="操作人员">韩写6 · 操作人员</option>
+        <option data-page-node-id="aDeigT8MpQfar4FCOHjQxy" value="受检单位人员">韩写4 · 受检单位人员</option>
+      </select>
+      <select data-page-node-id="JWmkSC93Ubk7NNgDD6Tk77" class="org-select">
+        <option data-page-node-id="aFB1qq7L9ZJVLqACZmxlcc">中国中化</option>
+        <option data-page-node-id="d9KpETVsS0ENX9oXEBnkoq">昊华气体</option>
+        <option data-page-node-id="DQvhdeBS1obYFZHOzFuD2S">光明院</option>
+      </select>
+      <button data-page-node-id="HSQSFryEAGYoE8ZKw6wSKE" class="top-icon" title="消息">
+        <svg data-page-node-id="dUC6ZLwSejCSGXDlYuJ5h7" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path data-page-node-id="xGnTOpwHFPBPFc3wYsf7R3" d="M21 11.5a8.4 8.4 0 0 1-9 8.4 9 9 0 0 1-3.8-.8L3 20l1.1-4.2A8.2 8.2 0 0 1 3.6 11 8.4 8.4 0 0 1 12 3a8.4 8.4 0 0 1 9 8.5z"></path></svg>
+      </button>
+      <button data-page-node-id="eDT2otxWWf7pbPnXXGfxHJ" class="top-icon" title="帮助">
+        <svg data-page-node-id="V7T4bcCkT8aw3mRjOQ4sv6" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle data-page-node-id="CcT2BNPvBemO1tGYu92GHE" cx="12" cy="12" r="9"></circle><path data-page-node-id="x5gzhlnSruINT3POC5T2pT" d="M9.6 9.2a2.5 2.5 0 0 1 4.9.8c0 1.7-2.5 2.1-2.5 3.6"></path><path data-page-node-id="KTOkdtHlJkV7BQ4F8iZYEZ" d="M12 17h.01"></path></svg>
+      </button>
+      <div data-page-node-id="Je0mAQFgYNBKw2jjSZZza0" class="user-box">
+        <span data-page-node-id="9AaNroQpcZEfgquGXFoQvq" class="avatar" id="userAvatar">琳</span>
+        <span data-page-node-id="8QK4J4pCE0b9IeTGWfT5zD" id="userName">张琳</span>
+        <svg data-page-node-id="3KFYCXkFJupjiVasbAkwwE" width="11" height="11" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"><path data-page-node-id="pqYNlWTsHwECgEmrBlsJM1" d="M2.5 4.5L6 8l3.5-3.5"></path></svg>
+      </div>
+    </div>
+  </header>
+
+  <div data-page-node-id="nCaYvfoDIs7gtEOAoiO4da" class="shell">
+    <!-- 左侧菜单 -->
+    <aside data-page-node-id="p4F1vSSFf9GosKxr3c2zGh" class="sidebar" id="sidebar">
+      <div data-page-node-id="8osrB6Xjzfchz9HgLdkIMO" class="side-head">
+        <svg data-page-node-id="TSymGnlAJTnWhCBoPYEISz" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle data-page-node-id="PSTy3WAi6nfymUsVYAJu0s" cx="5" cy="5" r="1.4"></circle><circle data-page-node-id="CEHUqwbC5jAIHWFFngxfAT" cx="12" cy="5" r="1.4"></circle><circle data-page-node-id="ZFOqgFb7VQ6iYrFWUMQutk" cx="19" cy="5" r="1.4"></circle><circle data-page-node-id="tyQJ0sxoFVNh2rtgRZJdql" cx="5" cy="12" r="1.4"></circle><circle data-page-node-id="LAbz5xEyu2pgkZvZVaMIuk" cx="12" cy="12" r="1.4"></circle><circle data-page-node-id="Tirhc1QqR9oQ364yoX0oOv" cx="19" cy="12" r="1.4"></circle><circle data-page-node-id="EyPJGyRaGwPLyMh5NvHWWi" cx="5" cy="19" r="1.4"></circle><circle data-page-node-id="xY3pF8f9XNjjBw58QnAk4y" cx="12" cy="19" r="1.4"></circle><circle data-page-node-id="AsjGi66dCDBUu0zi6rx64s" cx="19" cy="19" r="1.4"></circle></svg>
+        <span data-page-node-id="dChRltkCX33zGUTudiyeYg" class="ttl">HSE 在线巡查</span>
+        <svg data-page-node-id="Gdg6s9FHw7oV3gIzZ6wUkM" class="side-gear" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle data-page-node-id="yzm6ZKfGF5E1DAOshNUmAm" cx="12" cy="12" r="3"></circle><path data-page-node-id="W1Zt9KmcYOEifbk7DnIbou" d="M19.4 15a1.6 1.6 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.6 1.6 0 0 0-1.8-.3 1.6 1.6 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.2a1.6 1.6 0 0 0-1-1.5 1.6 1.6 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.6 1.6 0 0 0 .3-1.8 1.6 1.6 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.2a1.6 1.6 0 0 0 1.5-1 1.6 1.6 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.6 1.6 0 0 0 1.8.3h.1a1.6 1.6 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.2a1.6 1.6 0 0 0 1 1.5 1.6 1.6 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.6 1.6 0 0 0-.3 1.8v.1a1.6 1.6 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.2a1.6 1.6 0 0 0-1.4 1z"></path></svg>
+      </div>
+      <nav data-page-node-id="TnrWJEdklaTLR5CKBxXRgn" class="menu">
+        <div data-page-node-id="WSmQ01QGp4vNpalzbriGiH" class="menu-item" onclick="prototypeTip()">
+          <svg data-page-node-id="Nv2nixfsbnSYWBY1VMCpfV" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path data-page-node-id="3Wb8ndvAXWGtdcc2c2Zrva" d="M4 15a8 8 0 1 1 16 0"></path><path data-page-node-id="vDzMnI6WMKFbTvcbutVoGW" d="M12 15l4-4"></path><circle data-page-node-id="pW5YAJhp7QER4XEF1d3UFk" cx="12" cy="15" r="1.4"></circle><path data-page-node-id="6Gsv6Wc9jApd8AnF9YDFUO" d="M3 19h18"></path></svg>
+          <span data-page-node-id="cXEnX0Sl8dyXBAlr4NfMXP" class="txt">巡查驾驶舱</span>
+        </div>
+        <div data-page-node-id="wXNUDHUZgawkjGBechrUcS" class="menu-item" onclick="prototypeTip()">
+          <svg data-page-node-id="bSYhAklOxMT0UytPCASUUj" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle data-page-node-id="Wws906UB1D8hp7B8JFVNgW" cx="10" cy="8" r="3.4"></circle><path data-page-node-id="HYORXYVYTuJIeRsZh4UgYz" d="M3.5 20a6.5 6.5 0 0 1 13 0"></path><path data-page-node-id="CnQcH840XNhL3FMHAgFley" d="M16.5 12.5l2 2 3.2-3.6"></path></svg>
+          <span data-page-node-id="BX6sYYd3N7hWNQ35cfQBBb" class="txt">人工巡查</span>
+          <svg data-page-node-id="6ncr5C8i5CchTuxRI1WegE" class="chev" width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path data-page-node-id="7x1nBYNPGhEwW2Z9IKSCWs" d="M4.5 2.5L8 6l-3.5 3.5"></path></svg>
+        </div>
+        <div data-page-node-id="ycDCH12T9WS4HU3xdxmo73" class="menu-item open" onclick="toggleMenu(this)">
+          <svg data-page-node-id="YUnyH88Fx4EaQREcI05z0C" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect data-page-node-id="D206gnswvyUmXF2koNEOzR" x="5" y="7" width="14" height="11" rx="2.5"></rect><path data-page-node-id="MfPno0EjWaBbaluskKE4St" d="M12 7V4"></path><circle data-page-node-id="PHEwqcwtFQPNAloCSDx0kO" cx="12" cy="3.2" r="1"></circle><path data-page-node-id="A6Wk5nCeQvgHE82AAVEB3W" d="M9 12.5h.01M15 12.5h.01"></path></svg>
+          <span data-page-node-id="F4K3xZup7vZfkttPbPMjdr" class="txt">智能巡查</span>
+          <svg data-page-node-id="x7JsALJsD6z3C4WAoHqTan" class="chev" width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path data-page-node-id="4sAi6ANn9Eq0YhAwxYjwMA" d="M4.5 2.5L8 6l-3.5 3.5"></path></svg>
+        </div>
+        <div data-page-node-id="nFKKZLklKNnnfBZzEXCBdR" class="submenu" id="submenu-smart">
+          <div data-page-node-id="XxoF8XM0MxzsiFDtq73HVa" class="sub-item active" onclick="goList()">问题管理</div>
+          <div data-page-node-id="wngIatmKMNyXnf1XadscRr" class="sub-item" onclick="prototypeTip()">审批配置</div>
+          <div data-page-node-id="veWNIvjbTlmf8FXpPOZYNx" class="sub-item" onclick="prototypeTip()">巡查报告</div>
+        </div>
+        <div data-page-node-id="yAqbpWYODiKjvaEZbQ4DG0" class="menu-item" onclick="prototypeTip()">
+          <svg data-page-node-id="K2b4CRfh61JZtQdhnCESdj" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path data-page-node-id="v06QFKh20cWqvOIirNPuRm" d="M12 3l7 3v5c0 4.6-3 8.2-7 10-4-1.8-7-5.4-7-10V6z"></path><path data-page-node-id="zNUk9Ne5s55l6QfdFP1UaD" d="M9 12l2.2 2.2L15.3 10"></path></svg>
+          <span data-page-node-id="WLtXIA3kYOkSLwN0DzhIqR" class="txt">安全措施配置</span>
+        </div>
+      </nav>
+      <div data-page-node-id="rh6lnuazItRRyo7aG87AwP" class="side-foot" title="收起 / 展开菜单" onclick="toggleSidebar()">
+        <svg data-page-node-id="3fSZ5V8bHHH7irPqyccou0" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path data-page-node-id="tlWsbjAPZwH5A9rXCdFEb1" d="M4 6h16M4 12h10M4 18h16"></path><path data-page-node-id="nqU5Irrc4kqGjFrjOTeD38" d="M18 15l3 3-3 3" transform="translate(0 -3)"></path></svg>
+        <span data-page-node-id="sL20sLnGDA3Gj3VVCATqFS" class="txt">收起菜单</span>
+      </div>
+    </aside>
+
+    <!-- 右侧主区 -->
+    <div data-page-node-id="DeeBNq6oNlr6HzrbOmBF0A" class="main">
+      <div data-page-node-id="rsyaH11BctmQeRNOnTpJuK" class="tabbar">
+        <div data-page-node-id="xnse4MrAGXizX6SFJIgsHc" class="page-tab" onclick="prototypeTip()"><span data-page-node-id="cGeBJIn1GUWz3joC1eilwG">工作台</span><span data-page-node-id="cP7jh36DFjNFbFt0GEppiF" class="x">×</span></div>
+        <div data-page-node-id="tM3YqZKtc4SvNjMErNq88b" class="page-tab active" onclick="goList()"><span data-page-node-id="PXFgYjBiktKNi3EbrRPasZ">问题管理</span><span data-page-node-id="U5rwRZNGoEuHG12lTYVzY4" class="x">×</span></div>
+        <div data-page-node-id="HtFOYQVQxkdK12M5RaYjwB" class="tabbar-right">
+          <button data-page-node-id="SBW9o7y7EFQf3Gh6JCXEjC" class="icon-ghost" title="刷新" onclick="renderList()">
+            <svg data-page-node-id="vwTi453mXmC131P4cKfgYL" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"></svg>
+          </button>
+        </div>
+      </div>
+
+      <div data-page-node-id="fKnbTULWo5g9NLucIFaDfV" class="viewport">
+        <!-- ================= 列表页 ================= -->
+        <section data-page-node-id="RuI3Q0sN8xeq7l3dHzt4bH" class="view" id="view-list">
+          <div data-page-node-id="Rei4hxigKcyY5J6HDBFzC0" class="view-scroll">
+            <div data-page-node-id="tICeQtszcODK4sUuFEEDyH" class="subtabs" id="listSubtabs">
+              <div data-page-node-id="ifG85hHznAwefyTBzIOkDb" class="subtab" onclick="switchListTab('智能巡查')">智能巡查</div>
+              <div data-page-node-id="FNZtRopQglpJHfTLwJIPlM" class="subtab active" onclick="switchListTab('人工巡查')">人工巡查</div>
+              <div data-page-node-id="ewoMbKCllrBbM4Z59fawFx" class="subtab" onclick="prototypeTip()">AI视频</div>
+            </div>
+            <div data-page-node-id="Mm7t6w0a3K6Bcb533bTNtn" class="card filter-card">
+              <div data-page-node-id="LbWBuTeR03ctN3ymY40MNP" class="filter-grid" id="filterGrid">
+                <div data-page-node-id="QEpCTroGsOYSFAkBTFtfWf" class="f-item">
+                  <label data-page-node-id="IcgBgxUzG8LPFBUOo5i1DJ">问题所属单位:</label>
+                  <div data-page-node-id="YEfgG8dQQmFQA2E7CafKMC" class="ctrl">
+                    <select data-page-node-id="oEB85Z8O71P38eSfTCrGBZ" class="ipt org-sel" id="q_org">
+                      <option data-page-node-id="yfGsHlkwsiYlfCHAnLzpfC" value="">全部</option>
+                      <option data-page-node-id="mRDcUyK76YGvf2aNGqvByH" value="昊华气体" selected="">昊华气体</option>
+                      <option data-page-node-id="Ien5OWyOSeKtTGhGlptEdG" value="光明院">光明院</option>
+                      <option data-page-node-id="HLomPQVeIGP7wndb1GhJ6L" value="黎明化工院">黎明化工院</option>
+                      <option data-page-node-id="N9CvjQ63htJwZcA9NC2qkj" value="沈阳橡胶院">沈阳橡胶院</option>
+                    </select>
+                    <label data-page-node-id="3fiEWyxPptfMnVlNBIePyM" class="f-check"><input data-page-node-id="foIjk4KEeEPX1biahXNmDw" type="checkbox" id="q_sub" checked="">包含下级所有企业</label>
+                  </div>
+                </div>
+                <div data-page-node-id="Gv5xjnF6mtukhGAGRNbOVk" class="f-item">
+                  <label data-page-node-id="PYSfVdSPAACcSZ4b5nm7el">问题编号:</label>
+                  <div data-page-node-id="jxkuVp66VhG6UYGHK4zLvi" class="ctrl"><input data-page-node-id="O3TK6ZJzScICoDBNKf72yd" class="ipt" id="q_code" placeholder="请输入问题编号"></div>
+                </div>
+                <div data-page-node-id="QzNRXHkiPaNLWcJ3uetwMz" class="f-item">
+                  <label data-page-node-id="GvOnBKaG3JYF1ZWAS195lG">检查单位:</label>
+                  <div data-page-node-id="A0CehBCy5uQhG06BJKSJvd" class="ctrl">
+                    <select data-page-node-id="sH3vjJgWCrTKQVQsFlWCS6" class="ipt" id="q_check">
+                      <option data-page-node-id="D3H0z77wXX6NLCjgkY6gRL" value="">请选择</option>
+                      <option data-page-node-id="NSJEhxbZPZNAykGGxjQUZr">昊华气体</option><option data-page-node-id="d7c2k4V9OgLV1WqCGWCV4g">光明院</option><option data-page-node-id="Th970xmHDbQ8apEPg9nKVa">黎明化工院</option><option data-page-node-id="G2qPbZA6JKZFR2H60tIA0K">沈阳橡胶院</option>
+                    </select>
+                  </div>
+                </div>
+                <div data-page-node-id="4BAsQsqjxMwP0XDGHiUmQ9" class="f-item">
+                  <label data-page-node-id="CFyd91xDGIh5YGWRhSFokY">问题概要:</label>
+                  <div data-page-node-id="OEKzceBFROe9OFlu1FaegQ" class="ctrl"><input data-page-node-id="OtFwwNXDnbliqdVr0vuobF" class="ipt" id="q_summary" placeholder="请输入问题概要"></div>
+                </div>
+                <div data-page-node-id="dhJiDMSUn3Etu1vjuSZNfB" class="f-item">
+                  <label data-page-node-id="worReZaft7WF1d4tzXe6L0">处置状态:</label>
+                  <div data-page-node-id="2yEhsZyJTGJHC8OVIKwZRc" class="ctrl">
+                    <select data-page-node-id="CETmNDAJqJvJMIf4K7QiHN" class="ipt" id="q_status">
+                      <option data-page-node-id="TeLJJ4HFje8kKBA7OpOOyo" value="">请选择</option>
+                      <option data-page-node-id="nd5AYSX9eK6neAr3OId5IU">待接收</option><option data-page-node-id="KZ8XhH4BhbmC6DLbYExdJR">待核验</option><option data-page-node-id="gsjVVx0LBHnoP0YZqKDWmk">待审核</option><option data-page-node-id="5Jnf5N23N4x1GnTCxZLcFb">申诉中</option><option data-page-node-id="GtOaEw6gFZ0nUkpaFKjHHH">已整改</option><option data-page-node-id="iMJTNvqtLShU1j5mpBdaHA">已销项</option>
+                    </select>
+                  </div>
+                </div>
+                <div data-page-node-id="FQARBzqRlaxlWB2wmR6Atv" class="f-item">
+                  <label data-page-node-id="kB3q4Hoym03UkVu8OWMMPK">所属系统:</label>
+                  <div data-page-node-id="MfhmwBd6XVeCAHbH037ZCx" class="ctrl">
+                    <select data-page-node-id="jXUQs7oCYYifnN8A8d2CCA" class="ipt" id="q_system">
+                      <option data-page-node-id="6wlfVtkNFxi1YL4tnFzCtS" value="">请选择所属系统</option>
+                      <option data-page-node-id="pXrrcyUT0uuy45XxlZVFYH">重大危险源系统</option><option data-page-node-id="hEpzc3LUWJ2semU6WBWvsm">承包商HSE管理系统</option><option data-page-node-id="ui1ysGRn1fCOqgNEdzdjI3">非常规作业系统</option><option data-page-node-id="jQWQeKkMKwZ6x32XItZkZs">双重预防系统</option><option data-page-node-id="etOCXi4RU97pUlUDw89ZWO">智能巡检系统</option>
+                    </select>
+                  </div>
+                </div>
+                <div data-page-node-id="qdwYH7qwMrEH6oyyQYy9Gg" class="f-item">
+                  <label data-page-node-id="KLbicmxzxGfLiXP6SAgtlU">巡查层级:</label>
+                  <div data-page-node-id="YMqIhhtvbDVY6oPtaFd8qF" class="ctrl">
+                    <select data-page-node-id="gA0rH2f19tFvSlRs7aQraa" class="ipt" id="q_level">
+                      <option data-page-node-id="kf2tHn5ZCwhCJhmHxHkOnk" value="">请选择</option>
+                      <option data-page-node-id="lp5uHpp2871ifWvyEBJe5k">企业自查</option><option data-page-node-id="QTYIaCyKcWhVwmT41WCmT7">上级检查</option><option data-page-node-id="8NScUwqHOhfLzxaYbnTePQ">集团抽查</option>
+                    </select>
+                  </div>
+                </div>
+                <div data-page-node-id="SDWExEK39z4GmTajAYxyu3" class="f-item">
+                  <label data-page-node-id="88H6ESdH1FntkhUfOZmd2R">是否隐患:</label>
+                  <div data-page-node-id="3D1gsxlL2MMTBLU6wpcHty" class="ctrl">
+                    <select data-page-node-id="4277dWR1MQs2t9jR1AAM5N" class="ipt" id="q_hazard">
+                      <option data-page-node-id="F3jBFhDoD1zwkEQ8aYTCKV" value="">请选择</option>
+                      <option data-page-node-id="z3qyccadIIHgvmxmML1NfV">是</option><option data-page-node-id="fkg8BkOtFusiGuzF7ma91d">否</option>
+                    </select>
+                  </div>
+                </div>
+                <div data-page-node-id="xFNhjNHHVlDCXLw9FlWz8F" class="f-item">
+                  <label data-page-node-id="g3QbIQsNrIV6qAiFBRWSxq">是否为误判项:</label>
+                  <div data-page-node-id="ziGGo5muwEcv06zEs4uF4y" class="ctrl">
+                    <select data-page-node-id="vliLD3vVAcwZvWtt0u3lxm" class="ipt" id="q_misjudge">
+                      <option data-page-node-id="E6NaS7EKEHXMNk7z4pUYTg" value="">请选择</option>
+                      <option data-page-node-id="NwPnq6g28Vx0JLHvc1aLkL">是</option><option data-page-node-id="6BwKdahO48P5EAknzg9H8J">否</option>
+                    </select>
+                  </div>
+                </div>
+                <div data-page-node-id="AesXyFHLw5P3yDqRRnlPfT" class="f-item extra">
+                  <label data-page-node-id="6G8d5BtijUvXsznfSijpAN">问题类型:</label>
+                  <div data-page-node-id="5rzSVWZ6NBOpi0RaXgqIiY" class="ctrl">
+                    <select data-page-node-id="C2uowzxUiJDGP5m3fe93wU" class="ipt" id="q_type">
+                      <option data-page-node-id="Z80JFFm898adZgufIKnHpl" value="">请选择</option>
+                      <option data-page-node-id="ejBECMQChf27krRDZZ4qYN">报备申请</option><option data-page-node-id="IcQaRWnlYGziGehGv6AwqC">改进建议</option><option data-page-node-id="OEJ1BxIYK32LWT7GWJ0Ci1">咨询问题</option>
+                    </select>
+                  </div>
+                </div>
+                <div data-page-node-id="SUa6EsmKANqBu16XwUUGBW" class="f-item extra">
+                  <label data-page-node-id="FTEVthGaXXXwVbdlGZEgsW">问题类别:</label>
+                  <div data-page-node-id="vRFXJafilWFddIy6PwHR3o" class="ctrl">
+                    <select data-page-node-id="8HVDF9ppLpEyJSBFFoz0UQ" class="ipt" id="q_cat">
+                      <option data-page-node-id="QRGDOlyQlyjZMRSeg8mMFE" value="">请选择</option>
+                      <option data-page-node-id="ZN37zNyH350XcpksWGy9L7">系统应用</option><option data-page-node-id="rRMlMlGfVlxLiP2FoAHNMt">基础管理</option><option data-page-node-id="badFYWIOkzKI507V0uZxES">其他</option>
+                    </select>
+                  </div>
+                </div>
+                <div data-page-node-id="w0lRChcvtkfzeH1lVmTjkP" class="f-item extra">
+                  <label data-page-node-id="uO0SirELb37pR8kBXfgVaB">报告人:</label>
+                  <div data-page-node-id="rfNg8obA0FA3F36b5qYCDU" class="ctrl"><input data-page-node-id="VjYFxZG1nD7RX7Hu2F1qJ4" class="ipt" id="q_reporter" placeholder="请输入报告人"></div>
+                </div>
+                <div data-page-node-id="dCisR5dhHiefC8jPjoayQg" class="f-actions">
+                  <button data-page-node-id="rngnqsiFA9lY0VoviNDPJt" class="btn-text" id="btnExpand" onclick="toggleFilterExpand()">展开<span data-page-node-id="YvSDTR7NRpvEhO4LUu4TrT" class="chev" id="expandChev">▾</span></button>
+                  <button data-page-node-id="sXRGrUT073QD4t4BVVmobR" class="btn btn-primary" onclick="applyFilter()">查询</button>
+                  <button data-page-node-id="iCN1IieeDZy34B9INFPeKo" class="btn" onclick="resetFilter()">重置</button>
+                </div>
+              </div>
+
+            <div data-page-node-id="bwXrvE69y8VCmnkRvX63Rp" class="filter-grid hidden" id="smartFilterGrid">
+              <div data-page-node-id="YfAxo6HWBIbGm9YSnBdqnk" class="f-item">
+                <label data-page-node-id="KihLC9HnPtLuKEQa0gMD3a">问题所属单位:</label>
+                <div data-page-node-id="iA0JN7xa15vtnfT0IseSfT" class="ctrl">
+                  <select data-page-node-id="EhcARG8i1V7T1oyS85yaQ9" class="ipt org-sel" id="s_org">
+                    <option data-page-node-id="D84wcbUwe3FLIPrD2NSK9J" value="">全部</option>
+                    <option data-page-node-id="CaJxGSWhD7SxFmE4McsKjf" value="中国中化" selected="">中国中化</option>
+                    <option data-page-node-id="YWCDGBPt03ZpK3yeGPF2mF" value="昊华气体">昊华气体</option>
+                    <option data-page-node-id="0W1Gq6eKz1R0wT73KdCndY" value="光明院">光明院</option>
+                    <option data-page-node-id="tOZJJ8fMkWiGJXxR54vYm4" value="黎明化工院">黎明化工院</option>
+                    <option data-page-node-id="D9n6LkbrTApoJQTt2nyEfH" value="沈阳橡胶院">沈阳橡胶院</option>
+                  </select>
+                  <label data-page-node-id="eyyyLSeRIZm1hSFJAwQ8kL" class="f-check"><input data-page-node-id="M0qeM9ULifp34FA0USFyEx" type="checkbox" id="s_sub" checked="">包含下级所有企业</label>
+                </div>
+              </div>
+              <div data-page-node-id="v3S2LbfiO16xgkkHkTW4Nl" class="f-item">
+                <label data-page-node-id="69R0tStvYTpt9BRHTKwGPt">问题编号:</label>
+                <div data-page-node-id="x4t5k1fFnUZCIT4f5msShC" class="ctrl"><input data-page-node-id="4x178RGxGpjCvIs6cCWdrA" class="ipt" id="s_code" placeholder="请输入问题编号"></div>
+              </div>
+              <div data-page-node-id="ApY7dvdj32UrGXZ18lnbrm" class="f-item">
+                <label data-page-node-id="RRqpeCSvaDzt4UjQdiRG24">检查单位:</label>
+                <div data-page-node-id="QJ3Gj8iOXGBbRn2CUDLleC" class="ctrl">
+                  <select data-page-node-id="DxHV4MUO7DmkIp4B5jMmMK" class="ipt" id="s_check">
+                    <option data-page-node-id="RsfiAy4Kz5vWoKB5L6D647" value="">请选择</option>
+                    <option data-page-node-id="9ELEjpM3FV50IgD5dg7l8u">中国中化</option><option data-page-node-id="PwMBafgIbzYTF2N3GaIH9P">昊华气体</option><option data-page-node-id="HxHLz9EZxOEPaWgWGxELSU">光明院</option><option data-page-node-id="5qkqgz1klrzrZznIEPAAtg">黎明化工院</option><option data-page-node-id="NSaPkZRSr65M1olVqjJpPG">沈阳橡胶院</option>
+                  </select>
+                </div>
+              </div>
+              <div data-page-node-id="a0sI53AA9fTYRPHQJ9h59i" class="f-item">
+                <label data-page-node-id="Ji7fotq7J6IZxjuAoE1SDY">问题概要:</label>
+                <div data-page-node-id="RmJP7742ofaNoGzYvGaMwM" class="ctrl"><input data-page-node-id="BwM7AtFNYEE4atyLjhCzfp" class="ipt" id="s_summary" placeholder="请输入问题概要"></div>
+              </div>
+              <div data-page-node-id="mGPrfiuGsyoG6hCbUzZZz7" class="f-item">
+                <label data-page-node-id="BI44QsLSHvbmmtroPNtQLE">处置状态:</label>
+                <div data-page-node-id="hjXaVzjWJ5QUXlJ0IuxwgB" class="ctrl">
+                  <select data-page-node-id="LsHax4lnLaSQIsDcUr6JRI" class="ipt" id="s_status">
+                    <option data-page-node-id="r68ArNEfXbvt5nmgmqtAJS" value="">请选择</option>
+                    <option data-page-node-id="ZAYPCJ3fOjZhySfmYlG6m2">待接收</option><option data-page-node-id="1VsARjOwlPCoEMCKNNkFVZ">待核验</option><option data-page-node-id="QbZBnzv7ndvundIp5nf3yM">待审核</option><option data-page-node-id="BIdqy2zcKNrF8Y9VKhWRLn">申诉中</option><option data-page-node-id="ndLzxgHWAFSx4kFoV9H0jJ">已整改</option><option data-page-node-id="g4XdPJnRzJ5iLgyXopck4s">已销项</option>
+                  </select>
+                </div>
+              </div>
+              <div data-page-node-id="xfhG1PyhjDLDoWvRihqUIK" class="f-item">
+                <label data-page-node-id="UDBiFDkeJDsY3ZRogLGwJv">所属系统:</label>
+                <div data-page-node-id="vgqPlso6jsf63jmQmMvpgA" class="ctrl">
+                  <select data-page-node-id="iREdprwWWNpwZNc6M6yYzc" class="ipt" id="s_system">
+                    <option data-page-node-id="RAT9eScqHhtUh1hJo3FxLD" value="">请选择所属系统</option>
+                    <option data-page-node-id="wWKDKDZ2xakIRgUI73TFhI">重大危险源系统</option><option data-page-node-id="7jAzrtGDIHgA7HtswbXvew">承包商HSE管理系统</option><option data-page-node-id="XfG6iB5nsxqPCllJiJqVKs">非常规作业系统</option><option data-page-node-id="mJKNgWrJGJ3zA3M89uDYgF">双重预防系统</option><option data-page-node-id="DgZRvVUVahkRcFQu9Y9b1H">智能巡检系统</option>
+                  </select>
+                </div>
+              </div>
+              <div data-page-node-id="XBbdQgkFUE8rgKJLvrREx1" class="f-item">
+                <label data-page-node-id="4Vcm3rqqRCZMeZbL4onBn7">巡查层级:</label>
+                <div data-page-node-id="Wj3PHF5FsfQGrygBZDK1AT" class="ctrl">
+                  <select data-page-node-id="2mC4HaGD5S6e1ivZ0XpUC3" class="ipt" id="s_level">
+                    <option data-page-node-id="ANm6THbl8UW9uVVHWB1Yee" value="">请选择</option>
+                    <option data-page-node-id="kkbn1shH2vLFceKVRfkTk8">中国中化总部巡查</option><option data-page-node-id="uRubICNlI8ENH0nvgiQGBf">企业自查</option><option data-page-node-id="Asb3w9GO9Oo64jMav62SeO">上级检查</option><option data-page-node-id="01Ug4NVs6ZA0mDGfSf3C4p">集团抽查</option>
+                  </select>
+                </div>
+              </div>
+              <div data-page-node-id="j4lJLqsYINFRX6TSXToGEu" class="f-item">
+                <label data-page-node-id="en4UKbNyYFoyuAN88BOVlr">问题标签:</label>
+                <div data-page-node-id="szZkgLGCysDBRMqdoiDChG" class="ctrl">
+                  <select data-page-node-id="lamvmelNsUPAxhGc38wngg" class="ipt" id="s_tag">
+                    <option data-page-node-id="JFXsDvSMUhToCRfrztwr2R" value="">请选择</option>
+                    <option data-page-node-id="uiwkcSkdQl44SsX4SxaLle">巡检管理</option><option data-page-node-id="OJC8vjx5d60pcnikXrxCte">动火作业</option><option data-page-node-id="CHH1rbI6ouTs8tPrSzXgun">受限空间</option><option data-page-node-id="aAFqlfPumYUNnf73ciFBLQ">消防管理</option>
+                  </select>
+                </div>
+              </div>
+              <div data-page-node-id="GC6XsWhFW8NPaxx0vCjuUJ" class="f-item extra">
+                <label data-page-node-id="AghMoQCNIpb3t0j89W4hP2">二级单位:</label>
+                <div data-page-node-id="HRib16JEdcAgEdK5nDiCPs" class="ctrl">
+                  <select data-page-node-id="MOt9M4jVaw6E1ah2shkzs6" class="ipt" id="s_suborg"><option data-page-node-id="g3YzkUxsOWEYVZD97KlHmx" value="">请选择</option><option data-page-node-id="oeB1qHy5q4F2dmWFBE7ZgF">中国昊华</option></select>
+                </div>
+              </div>
+              <div data-page-node-id="gUVTs8gKInkXaFB7OxRcMU" class="f-item extra">
+                <label data-page-node-id="yNujxTik9QMcY2JBm4dx6B">是否隐患:</label>
+                <div data-page-node-id="Y5H5QVuRUhon3uavaQoo3z" class="ctrl">
+                  <select data-page-node-id="vA3LfSMPlBdHdecTmGeRQb" class="ipt" id="s_hazard"><option data-page-node-id="6nPUsGbGHoOIW39Dl17i2o" value="">请选择</option><option data-page-node-id="gWZlilmOk4hn3ocAdo8sxp">是</option><option data-page-node-id="OcnCQu9WYXjAWq3oZpKM5b">否</option></select>
+                </div>
+              </div>
+              <div data-page-node-id="1L2HCM4HTDRupNzfZSw27G" class="f-actions">
+                <button data-page-node-id="aCCB0TQFq058OJf18nP7jG" class="btn-text" id="sBtnExpand" onclick="toggleFilterExpand()">展开<span data-page-node-id="Xg0iVOekNKyh8gW4A8mWSj" class="chev" id="sExpandChev">▾</span></button>
+                <button data-page-node-id="WkyAcjcA5YFiWToWXZiW0f" class="btn btn-primary" onclick="applyFilter()">查询</button>
+                <button data-page-node-id="AaG2Yd7S3yvCs5vXJh67g1" class="btn" onclick="resetFilter()">重置</button>
+              </div>
+            </div>
+          </div>
+
+          <div data-page-node-id="jthJZ3wlsLAwLFVUCaRaoU" id="tableCardManual" class="card table-card">
+              <div data-page-node-id="uPvHwHAqUBBz3bmWLENlzF" class="table-toolbar">
+                <div data-page-node-id="Sse7vL0KDqR4iTxF4gUKKq" class="tb-title">巡查问题清单</div>
+                <div data-page-node-id="SjVkRQe8hspTtBKz7iEJR2" class="tb-right">
+                  <span data-page-node-id="2jCaxJ0UBBVWskpljcKVO6" class="tb-tip">目前提供近半年及处置中的人工巡查问题清单，更多数据请点击<span data-page-node-id="KF0h7bgub2jJjJb4JurH2j" class="link" onclick="prototypeTip()">查看&gt;&gt;</span></span>
+                  <div data-page-node-id="XUiX4BgVOh3bmnaLHzFmIm" class="tb-btns">
+                    <button data-page-node-id="46d8JanRFf5XxEJWU5XECF" class="btn btn-sm" onclick="prototypeTip()">
+                      <svg data-page-node-id="8ppYi06FbzUQkOLsennfKM" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path data-page-node-id="AAM7nb3Z6yNAkYrUO3y80O" d="M12 4v11"></path><path data-page-node-id="30nMMpNOCGVExHAvTOi2mr" d="M7.5 11.5L12 16l4.5-4.5"></path><path data-page-node-id="sLNPTa1IwubUUzHAnzPOHA" d="M5 20h14"></path></svg>导出
+                    </button>
+                    <button data-page-node-id="0HiypPIyuVUtNeWST9fWm4" class="btn btn-sm" onclick="prototypeTip()">批量核验</button>
+                    <button data-page-node-id="VEfvOGLH4MaPi4J3VV3gjp" class="btn btn-sm btn-primary" onclick="prototypeTip()">导入</button>
+                    <button data-page-node-id="UeNMh4NFsYSEtBHXT3pMGh" class="btn btn-sm btn-primary" onclick="prototypeTip()">新增</button>
+                  </div>
+                </div>
+              </div>
+              <table data-page-node-id="grjtRQqipTWBIh34TRIpa2" class="data-table">
+                <colgroup data-page-node-id="PnDpFeiqYRGYTqruOCuXLC">
+                  <col data-page-node-id="7VTT1N9u9AN0bKJMRnEoaH" style="width:12%">
+                  <col data-page-node-id="pDsGxp4U2d3xiVtlIGpFpN" style="width:16.5%">
+                  <col data-page-node-id="rHTexMDfFxElx65TcFEUpN" style="width:15.5%">
+                  <col data-page-node-id="4xqJyEt2cYkbhrKqIGYDYJ" style="width:auto">
+                  <col data-page-node-id="TgMG7fCRTFB8KeXAbJMirZ" style="width:7.5%">
+                  <col data-page-node-id="nH5gHY9mhe8k1vxzMKnlHC" style="width:8%">
+                  <col data-page-node-id="bjQKHATUIF90YJDaLOiKP8" style="width:10%">
+                  <col data-page-node-id="KT47StUYd5bLmoUtFRBYvw" style="width:13%">
+                </colgroup>
+                <thead data-page-node-id="bfEyLCS0pNoBaJekE9wIE5">
+                  <tr data-page-node-id="GYWzEx4WmThaNu6aeIXwej">
+                    <th data-page-node-id="XgUD3SVTl0AWyjOOugA6MZ">问题所属单位</th>
+                    <th data-page-node-id="QEUX3HQqKXHZsubUNX1dYG">问题编号</th>
+                    <th data-page-node-id="kFOLpPj1Q7Pl7OPVbfoBRK">所属系统</th>
+                    <th data-page-node-id="DTyra8dRYpDTdTCk1g8D8S">问题概要</th>
+                    <th data-page-node-id="LGxbRLYXe0HdkZk1YpG8N0" class="c">是否隐患</th>
+                    <th data-page-node-id="SpR8JYdGn4D8K7b4Ev3wHw" class="c">是否为误判项</th>
+                    <th data-page-node-id="BAvXQS5is56u3GAdixh92t" class="c">处置状态</th>
+                    <th data-page-node-id="zwmPZH4a41ih8keAIhgIeK">操作</th>
+                  </tr>
+                </thead>
+                <tbody data-page-node-id="M9BzjcQt1uoRaLnyacVkb4" id="tbody"></tbody>
+              </table>
+              <div data-page-node-id="4TGFH0izv3yryBCTRWixta" class="pagination" id="pagination"></div>
+            </div>
+
+            <div data-page-node-id="0X7Us44HP0G4hI7UJeu8FW" class="card table-card hidden" id="smartTableCard">
+              <div data-page-node-id="LMIHE5C2xrFQGzQouNJ8ns" class="table-toolbar">
+                <div data-page-node-id="Rd8TwCLsoEC05o36MINGLO" class="tb-title">巡查问题清单</div>
+                <div data-page-node-id="1VwGQrdY9Dc6hsSGqizAyf" class="tb-right">
+                  <span data-page-node-id="Hw349EEfGDbqn58zU38kC4" class="tb-tip">目前提供近3个月及处置中的智能巡查问题清单，更多数据请点击<span data-page-node-id="kif8UV75o1cgWhsGpGI3g3" class="link" onclick="prototypeTip()">查看&gt;&gt;</span></span>
+                  <div data-page-node-id="tNfKt7XhrutNHTjYRA69Hv" class="tb-btns">
+                    <button data-page-node-id="RfGzKzdtgee0SN3jcyuigd" class="btn btn-sm" onclick="prototypeTip()">
+                      <svg data-page-node-id="7Ptp9mpLb1hAIEzSzKP1B3" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path data-page-node-id="5srFFnicGJbXGYx3bUxZ8h" d="M12 4v11"></path><path data-page-node-id="JWGPu3JfG9xJrAQeHA10DP" d="M7.5 11.5L12 16l4.5-4.5"></path><path data-page-node-id="wHXQDch2LWOMOM6NQr47mO" d="M5 20h14"></path></svg>导出
+                    </button>
+                    <button data-page-node-id="KXoZyVi6MazRTdSw994o3r" class="btn btn-sm" onclick="prototypeTip()">批量核验</button>
+                  </div>
+                </div>
+              </div>
+              <table data-page-node-id="GQ52Nni6VqgToje8uCvVuX" class="data-table smart-table">
+                <colgroup data-page-node-id="5nWWoCY2XqAmndzlgcFzWq">
+                  <col data-page-node-id="begqLEgDU2GiugswLeye2F" style="width:4%">
+                  <col data-page-node-id="5Vnh0x46rSW6PkO9RR63fP" style="width:5%">
+                  <col data-page-node-id="NfF47Ad1FdPLxC5x2LBHag" style="width:9%">
+                  <col data-page-node-id="3Mdbo247bZjeCPDTmstjSE" style="width:9%">
+                  <col data-page-node-id="TiO1FekLWBJkkINkpSrCVB" style="width:12%">
+                  <col data-page-node-id="EY89UWnP62yfuildYqppOa" style="width:10%">
+                  <col data-page-node-id="P5zBZYtTGdOU4XvmGQUPPl" style="width:auto">
+                  <col data-page-node-id="z1LZ18qsFUGJfgiI7Axncn" style="width:7%">
+                  <col data-page-node-id="CwfydJnYlbPSHuCqsTindk" style="width:9%">
+                  <col data-page-node-id="Z1vFcOOhrwqj2YjBK2H5No" style="width:13%">
+                </colgroup>
+                <thead data-page-node-id="ZDQgBwizdiCZocJy7j42LE">
+                  <tr data-page-node-id="QWF9nRhKREPsTiFdsxBS1f">
+                    <th data-page-node-id="HiXemmt2SafEJl8vqLeONj" class="c"><input data-page-node-id="aXhHER6NyAWydHiWG8D5eg" type="checkbox" class="row-check" title="全选" onclick="toggleAllSmartRows(this)"></th>
+                    <th data-page-node-id="jsdGe4oPk11Q6CmUaAcCTk" class="c">序号</th>
+                    <th data-page-node-id="wHm4uhvMYGrbRVQvmJgQJF">二级单位</th>
+                    <th data-page-node-id="OPmzrNV27cnqOH6CArOOoE">问题所属单位</th>
+                    <th data-page-node-id="Yt0z0mDRCB3rfXvYwLhErV">问题编号</th>
+                    <th data-page-node-id="ctCrW1MjNYEREAXdePA4WN">所属系统</th>
+                    <th data-page-node-id="8gAyw9K1zow6d7lIAOdGhn">问题概要</th>
+                    <th data-page-node-id="Qj4vDAYuaBLU8ceZA2bRCn" class="c">是否隐患</th>
+                    <th data-page-node-id="kHts1CiSF0aBKWDTCnT1cL" class="c">处置状态</th>
+                    <th data-page-node-id="20O7HJ1TguqChn2pim2h7h">操作</th>
+                  </tr>
+                </thead>
+                <tbody data-page-node-id="3E1APzI53Ddr6wftFTFP6h" id="smartTbody"></tbody>
+              </table>
+              <div data-page-node-id="v8peHTT5vHSR0OlYdWzEfm" class="pagination" id="smartPagination"></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ================= 详情页 ================= -->
+        <section data-page-node-id="lpCpkLWc7Ywdr8yddNHU0r" class="view hidden" id="view-detail">
+          <div data-page-node-id="cWEUzjpZ6y5zVVT7o7pTSW" class="view-scroll" id="detailScroll">
+            <div data-page-node-id="2tOr7a4BQKlnkDNGhrsUwT" class="card info-card">
+              <div data-page-node-id="J9EDvZD128lI5fP4RLWiQK" class="card-head">
+                <div data-page-node-id="XdNwStwOJh03QKZWf4XA9o" class="card-title">问题信息</div>
+                <div data-page-node-id="8UcEgSa6sJPLmljs7idcdY" class="card-head-right" id="detailHeadRight"></div>
+              </div>
+              <div data-page-node-id="g0ieyUXGL1pKvrekk9lD6U" class="info-grid" id="detailInfo"></div>
+            </div>
+            <div data-page-node-id="r4YnxHLT3ldCtPns0cuCzC" class="card records-card" id="recordsCard">
+              <div data-page-node-id="otzKPbEAXEEJYDY5orCl4V" class="card-head">
+                <div data-page-node-id="ZJzVFNqySGTPZbDkogRYzX" class="card-title">问题处理记录</div>
+              </div>
+              <table data-page-node-id="V0Lblan4FVRoMh4gwgyG6Q" class="data-table records-table">
+                <colgroup data-page-node-id="bXa5dE9NgR1tgWJEnxXUyp">
+                  <col data-page-node-id="PhBKlecI6xDfzjgO1uIqEk" style="width:16.5%">
+                  <col data-page-node-id="iboo0Uw2daLNdnFNwO9T8I" style="width:16%">
+                  <col data-page-node-id="FlHHJZ4q5fcyxnIxjJaXHG" style="width:8.5%">
+                  <col data-page-node-id="Ga60Sb2e12swT4y52HWEDZ" style="width:10%">
+                  <col data-page-node-id="GFH6rRTWQOSNAnRBcPxQZa" style="width:8.5%">
+                  <col data-page-node-id="lVANROreVr5odNwfPJclUA" style="width:auto">
+                </colgroup>
+                <thead data-page-node-id="iG5GXC3PGoIzJjRUMauK2q">
+                  <tr data-page-node-id="6UTOhTdetEBPe8PQkSWh8C">
+                    <th data-page-node-id="pVvuQsrAHaGqAfKIIAP1Bq">时间</th>
+                    <th data-page-node-id="2e4zBCssFJ7Es2eL8rD8U0">操作</th>
+                    <th data-page-node-id="PuxBljZ3Ye0mIIU3fs6gFH">操作人</th>
+                    <th data-page-node-id="jTU9REVd471lGgUUE9PAPS">问题状态</th>
+                    <th data-page-node-id="y220Ve1EwcrFZ9hu06pF9y">相关附件</th>
+                    <th data-page-node-id="7JBSrQeyWSVCNVruXdoMbg">备注</th>
+                  </tr>
+                </thead>
+                <tbody data-page-node-id="Hf4FP9KyEtNgOsIz82Xphm" id="recordBody"></tbody>
+              </table>
+              <div data-page-node-id="XGqFGujt7THpBjjqL5ROp8" class="pagination record-pager" id="recordPager"></div>
+            </div>
+          </div>
+          <div data-page-node-id="iCYDafV4I6LEAg4f4kciXK" class="view-footer">
+            <button data-page-node-id="QpnadxFouyJFgJNyxD4iKT" class="btn" onclick="goList()">返回</button>
+            <button data-page-node-id="O0sBzG86Dzxj0JUX99Kixd" class="btn btn-withdraw hidden" id="detailWithdrawBtn"></button>
+            <button data-page-node-id="L1usYlJ3iQou4kyMtOFjFh" class="btn btn-edit" id="detailEditBtn"></button>
+            <button data-page-node-id="tKEu3APM6XZqvUIZVd0MGx" class="btn btn-primary" id="detailVerifyBtn">核验</button>
+          </div>
+        </section>
+
+        <!-- ================= 编辑页 ================= -->
+        <section data-page-node-id="T3IvxqaxfXfhiNtBsvl2nw" class="view hidden" id="view-edit">
+          <div data-page-node-id="lqxt9jqGv1K8iA35UVl8Dq" class="view-scroll">
+            <div data-page-node-id="pRlxiIMi2tDWaRDRjl8nPL" class="card edit-card">
+              <div data-page-node-id="UQte0JKrfZzHqahE17nuSH" class="card-head">
+                <div data-page-node-id="NsYsl4obFyMgCdgUOVQKC3" class="card-title" id="editTitle">问题登记编辑</div>
+              </div>
+              <div data-page-node-id="EKz9i2WVSOyZKnz3DhijHh" class="form" id="editFormManual">
+                <div data-page-node-id="oAYrgH8eDlekhwbkso5muk" class="form-row">
+                  <div data-page-node-id="tSTKBQCfuJLNj8nHAGmn72" class="form-item">
+                    <label data-page-node-id="yxgzLQpN4ANTFfFri2u8CY" class="flabel"><span data-page-node-id="4OaUBav8w6VUiAlcU4p2Yo" class="req">*</span>问题类型:</label>
+                    <div data-page-node-id="wkBlZRI5hE4G8ZMj8VDCjy" class="fctrl"><select data-page-node-id="bCPs3ROcOptPVvaNZgIwto" class="ipt" id="e_type"></select></div>
+                  </div>
+                  <div data-page-node-id="Jb2pbUOAB0JJy5GGOwvEp2" class="form-item">
+                    <label data-page-node-id="2fckvAFEjQZOsD9cqBEWat" class="flabel">问题类别:</label>
+                    <div data-page-node-id="BkkkTi6CazorWivlnmVfYQ" class="fctrl"><select data-page-node-id="U8ujizx1yMDIizG6HrBlrU" class="ipt" id="e_cate"></select></div>
+                  </div>
+                </div>
+                <div data-page-node-id="3kqfXbgCGAqhFCEEv1CxLW" class="form-row single">
+                  <div data-page-node-id="xipmyEV2DyuXPBiwn8MjYr" class="form-item">
+                    <label data-page-node-id="TcwPihcQmBM7aexhklx2Lc" class="flabel">关联任务:</label>
+                    <div data-page-node-id="WqogI95rwiMmD4297VTUE1" class="fctrl">
+                      <div data-page-node-id="v5QFcSLIbstQEM3BJRfg4V" class="multi">
+                        <select data-page-node-id="8maXOc1RuvH6n4pTN9yXpq" class="ipt" id="e_task"></select>
+                        <select data-page-node-id="xEPh0EuHR4mK8Mi7fOoT5T" class="ipt" id="e_taskObj"></select>
+                        <select data-page-node-id="k1rvOVN7amMvWQEVf45aww" class="ipt" id="e_taskItem"></select>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+                <div data-page-node-id="P3uxej4msaBtlfOhxondQh" class="form-row single">
+                  <div data-page-node-id="0IdI4msztOBNpLmvdCIFJ5" class="form-item">
+                    <label data-page-node-id="QCmTTkSX7UX1seHEm4MrV5" class="flabel"><span data-page-node-id="kKtRugHqECEOhvod7rq7hS" class="req">*</span>问题概要:</label>
+                    <div data-page-node-id="etNDBItfbBGaYi3JXd13Wz" class="fctrl"><textarea data-page-node-id="MAEDG5u8aHCCktxEt9YTzj" class="ipt" id="e_summary" rows="2" placeholder="请输入问题概要"></textarea></div>
+                  </div>
+                </div>
+                <div data-page-node-id="okiBPrsnvhP4GUcmAJ1hNF" class="form-row">
+                  <div data-page-node-id="2vT8SZjcDn7hccxCJwFcIQ" class="form-item">
+                    <label data-page-node-id="iiwVA4SzJVcHx0nYtGG7QV" class="flabel"><span data-page-node-id="FwN4JVGY6B8urt5FUKysQE" class="req">*</span>报告人:</label>
+                    <div data-page-node-id="XinxenjEuxOJ4I0h1PanJj" class="fctrl">
+                      <div data-page-node-id="XjntBD9F6VJ5I8G8DfsGwp" class="ipt-wrap has-clear">
+                        <input data-page-node-id="mGXovPPLTGwaaHkxgcHee0" class="ipt" id="e_reporter" placeholder="请输入报告人">
+                        <button data-page-node-id="f7GOwvfwUz3EZ8mPXaPowo" class="clear" id="e_reporter_clear" title="清空" onclick="clearReporter()">×</button>
+                      </div>
+                    </div>
+                  </div>
+                  <div data-page-node-id="rmf5D4IOHSdt8X4VjY3WOk" class="form-item">
+                    <label data-page-node-id="MzpNh7ww2uWnJ7IJrzPBBR" class="flabel">系统建设方式:</label>
+                    <div data-page-node-id="cAYkyDTzXsGACuOpFu0tp7" class="fctrl"><select data-page-node-id="ZvoDDtHXJuSETIgpfGzRnw" class="ipt" id="e_build"></select></div>
+                  </div>
+                </div>
+                <div data-page-node-id="D86AC6zunbKStZwXaZFjot" class="form-row">
+                  <div data-page-node-id="73swN6AXGObeWcHsOAKyTd" class="form-item">
+                    <label data-page-node-id="UjaRBF9VgXZtWH0egGQdJC" class="flabel"><span data-page-node-id="vblBTFsiuQPJa9YAUu7odP" class="req">*</span>所属系统:</label>
+                    <div data-page-node-id="5otVvGvlEVZ1n3mqn9CWgA" class="fctrl"><select data-page-node-id="WNivLeJUlj0sl2ba0OXvuL" class="ipt" id="e_system" onchange="onSystemChange()"></select></div>
+                  </div>
+                  <div data-page-node-id="wMrEfCEv5uWuZJsFTdpU4F" class="form-item">
+                    <label data-page-node-id="i3HEjZWg7nDXKEZPH2e6CU" class="flabel"><span data-page-node-id="dH47lKSz8R3HBkilyjul1C" class="req">*</span>问题分类:</label>
+                    <div data-page-node-id="DRwyYlLDXWQFWLNnH7L00y" class="fctrl"><select data-page-node-id="1yot0VVLEXXotVJ5v5cKd2" class="ipt" id="e_cat"></select></div>
+                  </div>
+                </div>
+                <div data-page-node-id="sDr4ARGgGovQEjfB623Ta5" class="form-row">
+                  <div data-page-node-id="I4DlE1wSr1xBAlCW8Zht6U" class="form-item">
+                    <label data-page-node-id="udjwTRYziiC78n8fFerJlH" class="flabel"><span data-page-node-id="IhyTbAa6iRhVjtayMjJ1pZ" class="req">*</span>问题所属单位:</label>
+                    <div data-page-node-id="xoFu3WzlUWZlsNslForT8u" class="fctrl"><select data-page-node-id="N59RILfdi3XhLIaa592hB6" class="ipt" id="e_org"></select></div>
+                  </div>
+                  <div data-page-node-id="CCRQMLavHzu4yd3qsXAYPV" class="form-item">
+                    <label data-page-node-id="EIRly69pz4QCfGBCxmto9I" class="flabel"><span data-page-node-id="P5zKn2eu0ufcRLxMiG1qCm" class="req">*</span>二级单位:</label>
+                    <div data-page-node-id="GhDFtcb4WRJT4zWlmbAjkF" class="fctrl"><input data-page-node-id="kFQyf58uGCjG4R5l7tURSb" class="ipt" id="e_sub" disabled=""></div>
+                  </div>
+                </div>
+                <div data-page-node-id="Iwzf3Te2v95EYl2ljhroAV" class="form-row">
+                  <div data-page-node-id="sue24EbycgumqFwykc8GqJ" class="form-item">
+                    <label data-page-node-id="1sQC6r7qe1akltST8jxCMH" class="flabel"><span data-page-node-id="iyDqL7XoGihaNjecJeMfpe" class="req">*</span>问题发现时间:</label>
+                    <div data-page-node-id="H41g9izHIjqjqhl2jCuanX" class="fctrl">
+                      <div data-page-node-id="SrgHIDzCVTwQtOWnazWMkG" class="date-wrap">
+                        <span data-page-node-id="wl8tsrBlyxFwvoUtiiKoDB" class="cal-ic">
+                          <svg data-page-node-id="eanIeoL84TKDi1qql7Z3dU" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle data-page-node-id="Okb2A8VVZucB0q8XKM0o2q" cx="12" cy="12" r="8.5"></circle><path data-page-node-id="3qpqxTD2JMKk8c7IEojrGm" d="M12 7.5V12l3 1.8"></path></svg>
+                        </span>
+                        <input data-page-node-id="L8r9IN0wi3ErNkGmeKTXAq" class="ipt" id="e_time" placeholder="请选择问题发现时间">
+                      </div>
+                    </div>
+                  </div>
+                </div>
+                <div data-page-node-id="GY93r1yUpp5f34JlXhMgy6" class="form-row single">
+                  <div data-page-node-id="M73f7miLqf1hbtCuh2xqAo" class="form-item">
+                    <label data-page-node-id="vOCszgMyFbpLxB9GagGo6E" class="flabel">描述:</label>
+                    <div data-page-node-id="oyWJY4qWU4eTT0IX2HWUk6" class="fctrl">
+                      <div data-page-node-id="HEbCSUt7DbUP1v0C8w3dHt" class="richtext" id="editorWrap">
+                        <div data-page-node-id="QdGhOwmnmhqZvwAHg81J4C" class="rt-toolbar">
+                          <button data-page-node-id="pMhbUwZqB5Lz9qGm6y2Kvk" type="button" class="rt-tb" title="正文">正文<svg data-page-node-id="EB99s2PWIrHBK3KO1kHqyn" width="10" height="10" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path data-page-node-id="w1cxG6D1AeUe970Ap2uGHl" d="M2.5 4.5L6 8l3.5-3.5"></path></svg></button>
+                          <span data-page-node-id="twa9kFXZC93Miz6C5hzOVN" class="rt-sep"></span>
+                          <button data-page-node-id="N2rKRLjuOf1Og03VsAGGRR" type="button" class="rt-tb b" data-cmd="bold" title="加粗">B</button>
+                          <button data-page-node-id="dlnThoOJUGP2Rksr9OChd8" type="button" class="rt-tb i" data-cmd="italic" title="斜体">I</button>
+                          <button data-page-node-id="EZfWVyHjtRFGy2nZWDDnha" type="button" class="rt-tb u" data-cmd="underline" title="下划线">U</button>
+                          <button data-page-node-id="C5fAYUlNVsFfqGQ14UWaWD" type="button" class="rt-tb" title="字体颜色">A<svg data-page-node-id="dB8sqFHfQ7SUoniFdCQjVm" width="10" height="10" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path data-page-node-id="Gvc3Nd5i7hT2E9UhHonUPg" d="M2.5 4.5L6 8l3.5-3.5"></path></svg></button>
+                          <span data-page-node-id="ADJ3tzqfx0Zggjjfzo8uck" class="rt-sep"></span>
+                          <button data-page-node-id="sgXiL0asDBlDFE7VWjhn3U" type="button" class="rt-tb" title="字号">默认字号<svg data-page-node-id="XNtn64k15qrnYP2G6rq2V0" width="10" height="10" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path data-page-node-id="sjtUUEoTn8InURngAThmGl" d="M2.5 4.5L6 8l3.5-3.5"></path></svg></button>
+                          <button data-page-node-id="itXANoIMaOpy3f57PFKysT" type="button" class="rt-tb" title="字体">默认字体<svg data-page-node-id="bnfvTopX72bqvgcCtGcnA2" width="10" height="10" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path data-page-node-id="59lRlEB1HfP1FwRHTXMacC" d="M2.5 4.5L6 8l3.5-3.5"></path></svg></button>
+                          <button data-page-node-id="f7DV4Yj38ZePnk5F095SJi" type="button" class="rt-tb" title="行高">默认行高<svg data-page-node-id="JsssjnTNNwdtLMQtMWfGkX" width="10" height="10" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path data-page-node-id="SqXjVsn260AHMTC42FBd3U" d="M2.5 4.5L6 8l3.5-3.5"></path></svg></button>
+                          <span data-page-node-id="HYjixA2sFyfIOPLiu68OlJ" class="rt-sep"></span>
+                          <button data-page-node-id="Yifja7vaWU85pKKjxdzsJY" type="button" class="rt-tb" data-cmd="justifyLeft" title="左对齐">
+                            <svg data-page-node-id="SFxPSIbCiTNti2ICGuKrCl" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path data-page-node-id="KZg69Fn0an6NXlrBDUqOEb" d="M4 6h16M4 10h10M4 14h16M4 18h10"></path></svg>
+                          </button>
+                          <span data-page-node-id="ICk9DdxeghETzEwuIpJd7m" class="rt-sep"></span>
+                          <button data-page-node-id="CpAHZAYiLM73nUi8YtQ1Lw" type="button" class="rt-tb" title="插入图片">
+                            <svg data-page-node-id="bCWqNRVJ5XmvZzgJJ2dAM0" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect data-page-node-id="uWJ3hZbPhYm75euDk4rCOf" x="3" y="4" width="18" height="16" rx="2"></rect><circle data-page-node-id="a97Tvh2EftazEbEtFS3CnG" cx="8.5" cy="9.5" r="1.5"></circle><path data-page-node-id="h2xtsUIgmBWBGxlQ4iW0Zm" d="M21 15l-5-5L5 20"></path></svg>
+                          </button>
+                          <button data-page-node-id="SNEvsVhLMXx2CpsuoXTCA0" type="button" class="rt-tb" title="插入链接">
+                            <svg data-page-node-id="DgEF6lDubngtHHWT6KBSlc" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path data-page-node-id="me0wsXMnSg0Jsgj1Z5ujyR" d="M10 14a4.5 4.5 0 0 0 6.4 0l3-3a4.5 4.5 0 0 0-6.4-6.4l-1.4 1.4"></path><path data-page-node-id="9zDGiIvecFHlaQUnZ80abm" d="M14 10a4.5 4.5 0 0 0-6.4 0l-3 3a4.5 4.5 0 0 0 6.4 6.4l1.4-1.4"></path></svg>
+                          </button>
+                          <button data-page-node-id="jmct0MF3sXvQoT8XSETUz6" type="button" class="rt-tb" title="插入表格">
+                            <svg data-page-node-id="0Ik2st8DvhJwo7rdDUnfpO" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect data-page-node-id="Xqls82gIvLFYR2vVEIXS1R" x="3" y="4" width="18" height="16" rx="2"></rect><path data-page-node-id="wgamKOhu8hArNHWANLK1Sl" d="M3 10h18M3 15h18M9 4v16M15 4v16"></path></svg>
+                          </button>
+                          <span data-page-node-id="SG1e85L2vhzLps0VwsWFDv" class="rt-sep"></span>
+                          <button data-page-node-id="nXf2ZGL6EYbS6hLpo6OhFg" type="button" class="rt-tb" data-cmd="undo" title="撤销">
+                            <svg data-page-node-id="fCQt1XBhZHZjLG5Bn3DqBV" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path data-page-node-id="W8nZzJtwBMul0Zsfro3lEH" d="M9 7L4 12l5 5"></path><path data-page-node-id="R8S4OHas4UZEXqOMWLrKYh" d="M4 12h10a5 5 0 0 1 0 10h-2"></path></svg>
+                          </button>
+                          <button data-page-node-id="5ZgA5fg6BAD4ZwXO4MNFuL" type="button" class="rt-tb" data-cmd="redo" title="重做">
+                            <svg data-page-node-id="mPXcA0wM4XAFvHqZccWLrR" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path data-page-node-id="gIXzUfIt3XxsDVVz1EKnPZ" d="M15 7l5 5-5 5"></path><path data-page-node-id="zmBejBEvEyRmLSnGBFyzPF" d="M20 12H10a5 5 0 0 0 0 10h2"></path></svg>
+                          </button>
+                          <span data-page-node-id="BAPKBNiJNWqc2vd91H5ctL" class="rt-sep"></span>
+                          <button data-page-node-id="AZeqQcXFsRvQiSnYANV3ou" type="button" class="rt-tb" data-cmd="fullscreen" title="全屏">
+                            <svg data-page-node-id="Mn9CxUVTuo21x9XJM9YZZB" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path data-page-node-id="z4TA6R6lXttGGtxGjc0KTG" d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"></path></svg>
+                          </button>
+                        </div>
+                        <div data-page-node-id="PQXhtV8JYm7Oh5vmYMrF48" class="rt-body" id="e_desc"></div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- 智能巡查问题编辑表单（字段与人工巡查有出入） -->
+              <div data-page-node-id="lqtd9OSX2gwl6BRsiMeAPM" class="form hidden" id="editFormSmart">
+                <div data-page-node-id="huJc8BB6zDc7EkHb5n4cvD" class="form-row">
+                  <div data-page-node-id="jlMzDX1Ij3jdIUGUClaeOi" class="form-item">
+                    <label data-page-node-id="cariCYxfdmQCuFTcFeMVnM" class="flabel">问题编号:</label>
+                    <div data-page-node-id="qvHzE5DzwLrCnEhXdS3HWc" class="fctrl"><input data-page-node-id="T9fUhtFHGromLjaTKcFBY7" class="ipt" id="s_code_e" disabled=""></div>
+                  </div>
+                  <div data-page-node-id="5g99SeUeaVk2QVD04ozxlv" class="form-item">
+                    <label data-page-node-id="8cj8tBKVYzSuVymrA4MslY" class="flabel">问题所属单位:</label>
+                    <div data-page-node-id="vkvRl54LXvSMLlFXfeUDVT" class="fctrl"><input data-page-node-id="DXY5Li3DvIEDxRceMNUNxZ" class="ipt" id="s_org_e" disabled=""></div>
+                  </div>
+                </div>
+                <div data-page-node-id="gBLNMa6wlC9W09BDBmK9gJ" class="form-row single">
+                  <div data-page-node-id="jIaqoLz0LkqFZNLoFbJVg1" class="form-item">
+                    <label data-page-node-id="6LvJvkIF9rAc6RqWWdqUp0" class="flabel"><span data-page-node-id="sxSqKRVpKy7YOmnvdCcIFo" class="req">*</span>问题概要:</label>
+                    <div data-page-node-id="qUlXwiINtsPT78DqC9Z73j" class="fctrl"><textarea data-page-node-id="mCWcxMGPzGGxIQMjdHWOqK" class="ipt" id="s_summary_e" rows="3" placeholder="请输入问题概要"></textarea></div>
+                  </div>
+                </div>
+                <div data-page-node-id="Bt91VE6NKlCFZEiZvkoaID" class="form-row">
+                  <div data-page-node-id="aA4LyGBtcZmHG0LgNRsiBh" class="form-item">
+                    <label data-page-node-id="CnGxnLQ5k8YWwG2E8vblfi" class="flabel">二级单位:</label>
+                    <div data-page-node-id="D1OnQlyKjppyx0gv15yUt2" class="fctrl"><input data-page-node-id="dS5FaKKWpdJ6QSqEQogTZQ" class="ipt" id="s_sub_e" disabled=""></div>
+                  </div>
+                  <div data-page-node-id="RleEjavTic2Or4MOl94pG4" class="form-item">
+                    <label data-page-node-id="GblH0R3219g8S0M42IaZQT" class="flabel"><span data-page-node-id="d6RgT9NsvzaISEqGFID2XN" class="req">*</span>所属系统:</label>
+                    <div data-page-node-id="zXOvh9cQBJKDfJhNI0STys" class="fctrl"><select data-page-node-id="3ceNABnbCHpsYdf3pOLCpY" class="ipt" id="s_system_e" onchange="onSmartSystemChange()"></select></div>
+                  </div>
+                </div>
+                <div data-page-node-id="L6MIfaM9LJMRBsjfqT5I4x" class="form-row">
+                  <div data-page-node-id="4UtbTxJE4cjDn4AkSHN0m9" class="form-item">
+                    <label data-page-node-id="MPIqqFHh6CbnRk0iN6fJ8F" class="flabel"><span data-page-node-id="CcOC3ZP41Mj2eqDW40h9m3" class="req">*</span>问题分类:</label>
+                    <div data-page-node-id="rOU1lh2fjYhDFglfU3Yzrp" class="fctrl"><select data-page-node-id="qMFwbJzCqr26HbQKwLO8Xc" class="ipt" id="s_cat_e"></select></div>
+                  </div>
+                  <div data-page-node-id="Yk4ASr6IGZJsRSK4XwcLQP" class="form-item">
+                    <label data-page-node-id="BQvBEIrF9kLt4ADSpq1BE9" class="flabel">巡查层级:</label>
+                    <div data-page-node-id="I8zHXdCvhfpD8ffKHudvRj" class="fctrl"><input data-page-node-id="QKGfBlKqKBmmuv6R42wyBF" class="ipt" id="s_level_e" disabled=""></div>
+                  </div>
+                </div>
+                <div data-page-node-id="4xyGmF08Tk1ArfTEpfdePZ" class="form-row">
+                  <div data-page-node-id="5XsOZPaPaFfSvZAxdsKpfv" class="form-item">
+                    <label data-page-node-id="l0vNBUzjb13al0bVpmtMv9" class="flabel">关联规则:</label>
+                    <div data-page-node-id="HEew7LW9ggQ9zMzB6UBD8K" class="fctrl"><textarea data-page-node-id="9LriBGtqaSZE8FmL6hHldb" class="ipt" id="s_rule_e" rows="2" disabled=""></textarea></div>
+                  </div>
+                  <div data-page-node-id="XTngfZmoh8nviSz4oybLCE" class="form-item">
+                    <label data-page-node-id="YaZpFpaHMI26B47nFNmM78" class="flabel">关联任务:</label>
+                    <div data-page-node-id="g1Hjtu6OcNuUwcORNJuP9d" class="fctrl"><input data-page-node-id="CIx6CfOj1ygyVVqR9aLrHB" class="ipt" id="s_task_e" disabled=""></div>
+                  </div>
+                </div>
+                <div data-page-node-id="Tju9mLkp6bONwwtXobOwfb" class="form-row">
+                  <div data-page-node-id="WAWDfukveDZNtNrESsTika" class="form-item">
+                    <label data-page-node-id="PEC4DnkjVvyi4cFMOnFXwp" class="flabel">检查单位:</label>
+                    <div data-page-node-id="PCHYKspUGGhmNnOctVUHei" class="fctrl"><input data-page-node-id="vvIhrEdjY5ZoYBErE41Rle" class="ipt" id="s_check_e" disabled=""></div>
+                  </div>
+                  <div data-page-node-id="rcp4xdBmeuqHJJsunBUNeB" class="form-item">
+                    <label data-page-node-id="NDEjiTfSlcY8tbapIrDxAL" class="flabel">问题生成时间:</label>
+                    <div data-page-node-id="ugCHKaNXHA8phYqWnAZFqu" class="fctrl"><input data-page-node-id="LiLIzjqad7WDNZnMHphvZH" class="ipt" id="s_gentime_e" disabled=""></div>
+                  </div>
+                </div>
+                <div data-page-node-id="PAAdQXo2032liGn448i1a7" class="form-row">
+                  <div data-page-node-id="ufG47iXzC3Lr6HL9fvyHjO" class="form-item">
+                    <label data-page-node-id="9tFFGlYOVxxSJFBSiVCI9s" class="flabel">问题核验人:</label>
+                    <div data-page-node-id="hH1wM23cNHCISINiORXVq2" class="fctrl"><input data-page-node-id="FzqqOcJkAkElkCC2lxdf9b" class="ipt" id="s_verifier_e" disabled=""></div>
+                  </div>
+                  <div data-page-node-id="hRasFEc5CXNpmtHJyBn0av" class="form-item">
+                    <label data-page-node-id="EdGbKVEAPlZvHuWwaH5q6y" class="flabel">问题核验时间:</label>
+                    <div data-page-node-id="EPrgLC0flOncQN7JrJp6rs" class="fctrl"><input data-page-node-id="KYVUA6rvRRoTVb2bgji8zJ" class="ipt" id="s_verifytime_e" disabled=""></div>
+                  </div>
+                </div>
+                <div data-page-node-id="wODxSTBjB5yG8MQI5xrh9d" class="form-row">
+                  <div data-page-node-id="c0mNYFNGnknKQVEd3e9d36" class="form-item">
+                    <label data-page-node-id="MiFRaVSQCLY7ixJHawhNHN" class="flabel">逾期状态:</label>
+                    <div data-page-node-id="dmcH4aCjZNT1KQVYN3nCxC" class="fctrl"><input data-page-node-id="4z1Zt7LvT9n3VAsoveuzLm" class="ipt" id="s_overdue_e" disabled=""></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div data-page-node-id="xO0bI92xhXAJLUBn4pmmwu" class="view-footer">
+            <button data-page-node-id="cmwNjshT3qxoV4gvVkNv8K" class="btn" onclick="editBack()">返回</button>
+            <button data-page-node-id="1TiGx35mhQGjNzitzzM7OS" class="btn btn-primary" onclick="saveEdit()">保存</button>
+          </div>
+        </section>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div data-page-node-id="4ekObnsaAGWBjFMjulfiQx" class="modal-mask hidden" id="modalMask" onclick="if(event.target===this)closeModal()">
+  <div data-page-node-id="vDc7lCmr8LJdCAtqahW6kB" class="modal" id="modalBox" role="dialog" aria-modal="true">
+    <div data-page-node-id="9bTTo5J9ieGKzGsMA5455D" class="modal-head"><span data-page-node-id="x6CB8OGm8XJpDJvIFk3MHH" class="m-bar"></span><span data-page-node-id="2MQdGxPmpsnhZ5qJ6VtCP8" id="modalTitle">问题核验</span><span data-page-node-id="DFAsA778cl1LWOBbKUXtCa" class="modal-tag" id="modalTag"></span><button data-page-node-id="IOPqAG9XQ8uNg2ZWHhcvAc" class="modal-x" title="关闭" onclick="closeModal()">×</button></div>
+    <div data-page-node-id="4I6mGLz7Y4DGpq1tLWRiQ7" class="modal-body" id="modalBody"></div>
+    <div data-page-node-id="aJlqsYDimAINxALVTdCMOa" class="modal-foot"><span data-page-node-id="a600MjynXaklZNYH4R2Lbm" class="footer-note" id="modalFootNote"></span><div data-page-node-id="HbR41H3mopZmUpBLNnjcYx" class="modal-btns" id="modalFoot"></div></div>
+  </div>
+</div>
+<div data-page-node-id="GwTabjDjvX2yU3NlOOG1AT" id="toastBox"></div>
+
+<script data-page-node-id="3exYvyakM4YnjpPdxa4etl" data-pnid-children="BxLgNNjaEP1rZFwsgrpQeH">
+/* =========================================================
+   图标
+   ========================================================= */
+const ICON = {
+  eye: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>',
+  pencil: '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4 12.5-12.5z"/></svg>',
+  checkCircle: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M8.4 12.2l2.4 2.4 4.8-4.9"/></svg>',
+  docSearch: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><circle cx="11.3" cy="14" r="2.3"/><path d="M13 15.7l2 2"/></svg>',
+  undo: '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 14L4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 0 1 0 11H11"/></svg>',
+  info: '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 11v5"/><path d="M12 7.6h.01"/></svg>',
+  success: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M8.3 12.2l2.5 2.5 5-5.1"/></svg>',
+  warn: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7.5v5.5"/><path d="M12 16.6h.01"/></svg>'
+};
+
+/* =========================================================
+   基础数据
+   ========================================================= */
+const SYSTEMS = {
+  '重大危险源系统': [
+    '重大危险源系统/基础信息设置不规范',
+    '重大危险源系统/监测预警异常/接收待办消失',
+    '重大危险源系统/风险研判异常'
+  ],
+  '承包商HSE管理系统': [
+    '承包商HSE管理系统/伪造特种作业操作证/承包商伪造特种作业操作证',
+    '承包商HSE管理系统/资质审核不规范',
+    '承包商HSE管理系统/培训记录缺失'
+  ],
+  '非常规作业系统': [
+    '非常规作业系统/作业许可管理/问题接收后待办未消失',
+    '非常规作业系统/作业许可管理/待办消息提醒异常',
+    '非常规作业系统/作业票管理不规范'
+  ],
+  '双重预防系统': [
+    '双重预防系统/风险分级管控/风险清单未更新',
+    '双重预防系统/隐患排查治理/隐患整改超期'
+  ],
+  '智能巡检系统': [
+    '智能巡检系统/巡检计划管理/巡检任务未推进',
+    '智能巡检系统/巡检点位管理/点位信息错误'
+  ]
+};
+const OPT = {
+  问题类型: ['报备申请', '改进建议', '咨询问题'],
+  问题类别: ['系统应用', '基础管理', '其他'],
+  关联任务: ['', '日常巡查任务', '专项检查任务', '节假日专项检查'],
+  关联巡查对象: ['', '昊华气体', '光明院', '黎明化工院', '沈阳橡胶院'],
+  关联检查项: ['', '问题整改闭环', '系统应用情况', '基础信息维护', '待办消息处理'],
+  系统建设方式: ['统建系统', '自建系统', '自建统推'],
+  问题所属单位: ['昊华气体', '光明院', '黎明化工院', '沈阳橡胶院']
+};
+const SUBS = {
+  '中国中化': ['昊华气体', '光明院', '黎明化工院', '沈阳橡胶院'],
+  '昊华气体': ['昊华气体', '光明院', '黎明化工院', '沈阳橡胶院'],
+  '光明院': ['光明院'],
+  '黎明化工院': ['黎明化工院'],
+  '沈阳橡胶院': ['沈阳橡胶院']
+};
+const ALL_STATUS = ['待接收', '待核验', '待审核', '申诉中', '已整改', '已销项'];
+
+/* 角色与撤回权限：
+   - 研判分析人员、操作人员：可撤回「核验驳回且受检单位未处理」的问题；
+   - 受检单位人员：不可撤回。 */
+const ROLE_USER = {
+  '研判分析人员': { name: '张琳', avatar: '琳', operator: '张琳' },
+  '操作人员': { name: '韩写6', avatar: '6', operator: '韩写6' },
+  '受检单位人员': { name: '韩写4', avatar: '4', operator: '韩写4' }
+};
+function currentRole() { return state.role || '研判分析人员'; }
+function currentOperator() { return (ROLE_USER[currentRole()] || ROLE_USER['研判分析人员']).operator; }
+function canWithdrawRole() { const r = currentRole(); return r === '研判分析人员' || r === '操作人员'; }
+function isWithdrawable(it) {
+  // 核验驳回后问题退回受检单位，处置状态为「待接收」；受检单位尚未处理（未接收）时可撤回
+  return !!it && it.处置状态 === '待接收' && !!it.rejectInfo && !it.rejectInfo.processed;
+}
+function withdrawTargetLabel() {
+  // 撤回核验驳回后，问题状态统一流转至「申诉中」
+  return '申诉中';
+}
+
+/* 编辑权限规则：
+   A. 人工巡查问题：
+      1. 待核验：可全量编辑；
+      2. 待接收 / 待审核 / 申诉中：可编辑 问题概要、所属系统、问题分类、问题描述；
+      3. 其余状态（下发中、下发失败、整改中、已整改、已销项、问题关闭）：仅可编辑 所属系统、问题分类。
+   B. 智能巡查问题（字段与人工巡查有出入）：任何状态均仅可编辑 问题概要、所属系统、问题分类，
+      不支持修改问题描述及其余字段。 */
+const FULL_EDIT_FIELDS = ['问题类型', '问题类别', '关联任务', '问题概要', '报告人', '系统建设方式', '所属系统', '问题分类', '问题所属单位', '问题发现时间', '问题描述'];
+const MID_EDIT_STATUS = ['待接收', '待审核', '申诉中'];
+function isSmartSource(it) { return !!it && it.来源 === '智能巡查'; }
+function editableFieldsOf(status, it) {
+  if (isSmartSource(it)) return ['问题概要', '所属系统', '问题分类'];
+  if (status === '待核验') return FULL_EDIT_FIELDS.slice();
+  if (MID_EDIT_STATUS.indexOf(status) > -1) return ['问题概要', '所属系统', '问题分类', '问题描述'];
+  return ['所属系统', '问题分类'];
+}
+function editTipOf(status, it) {
+  if (isSmartSource(it)) return '编辑（智能巡查问题，仅可修改问题概要、所属系统、问题分类）';
+  if (status === '待核验') return '编辑（可修改全部字段）';
+  return '编辑（可修改' + editableFieldsOf(status, it).join('、') + '）';
+}
+
+function pad2(n) { return String(n).padStart(2, '0'); }
+function addMin(str, m) {
+  const d = new Date(str.replace(' ', 'T'));
+  d.setMinutes(d.getMinutes() + m);
+  return d.getFullYear() + '-' + pad2(d.getMonth() + 1) + '-' + pad2(d.getDate()) + ' ' +
+    pad2(d.getHours()) + ':' + pad2(d.getMinutes()) + ':' + pad2(d.getSeconds());
+}
+function fmtNow() {
+  const d = new Date();
+  return d.getFullYear() + '-' + pad2(d.getMonth() + 1) + '-' + pad2(d.getDate()) + ' ' +
+    pad2(d.getHours()) + ':' + pad2(d.getMinutes()) + ':' + pad2(d.getSeconds());
+}
+const CHIP_6 = '韩写6(13264093875)';
+const CHIP_5 = '韩写5(13520790426)';
+
+function genRecords(issue) {
+  const t0 = issue.问题发现时间;
+  const st = issue.处置状态;
+  const chipVerify = [{ t: '待核验人：' }, { chips: [CHIP_6] }];
+  const srcText = issue.来源 === '智能巡查' ? '智能巡查发现' : '人工巡查登记';
+  const rec = (min, action, status, note) => ({ time: addMin(t0, min), action, operator: issue.报告人, status, attach: '--', note });
+  if (st === '待接收') {
+    return [
+      rec(1, '问题回头看', '待接收', [{ t: '接收人：' }, { chips: [CHIP_6] }]),
+      rec(0, '问题登记', '待接收', [{ t: '检查单位：' + issue.检查单位 }])
+    ];
+  }
+  if (st === '待核验') {
+    return [
+      rec(9, '二级单位审核', '待核验', [{ t: '审核意见：问题属实，同意进入核验环节' }, { t: '审核人：' }, { chips: [CHIP_5] }]),
+      rec(6, '受检单位接收问题', '待核验', [{ t: '问题来源：' + srcText }, ...chipVerify]),
+      rec(0, '问题登记', '待核验', [{ t: '检查单位：' + issue.检查单位 }, { t: '问题类别：' + issue.问题类别 }])
+    ];
+  }
+  if (st === '申诉中') {
+    return [
+      rec(16, '二级单位审核', '申诉中', [{ t: '确认人：' }, { chips: [CHIP_6] }]),
+      rec(9, '受检单位接收问题', '待核验', [{ t: '申诉原因：对整改认定结果存在异议' }, { t: '待审批人：' }, { chips: [CHIP_6, CHIP_5] }]),
+      rec(3, '问题回头看', '待接收', [{ t: '整改意见：已完成整改' }, { t: '接收人：' }, { chips: [CHIP_6] }]),
+      rec(0, '问题登记', '待接收', [{ t: '检查单位：' + issue.检查单位 }])
+    ];
+  }
+  if (st === '已整改') {
+    return [
+      rec(26, '整改完成提交', '已整改', [{ t: '整改意见：已完成整改并上传佐证材料' }]),
+      rec(16, '整改通知下发', '待接收', [{ t: '整改期限：7个自然日' }]),
+      rec(12, '问题核验', '待核验', [{ t: '核验意见：情况属实，同意进入整改环节' }]),
+      rec(8, '受检单位接收问题', '待核验', [{ t: '问题来源：' + srcText }, ...chipVerify]),
+      rec(3, '待核验人指派', '待核验', [{ t: '指派待核验人：' }, { chips: [CHIP_6] }]),
+      rec(0, '问题登记', '待核验', [{ t: '检查单位：' + issue.检查单位 }])
+    ];
+  }
+  if (st === '待审核') {
+    return [
+      rec(12, '提交审核', '待审核', [{ t: '审核人：' }, { chips: [CHIP_5] }]),
+      rec(0, '问题登记', '待审核', [{ t: '检查单位：' + issue.检查单位 }, { t: '问题类别：' + issue.问题类别 }])
+    ];
+  }
+  // 已销项
+  return [
+    rec(72, '问题销项', '已销项', [{ t: '销项确认人：' }, { chips: [CHIP_6] }]),
+    rec(54, '整改复核通过', '已整改', [{ t: '复核意见：整改到位，同意销项' }, { t: '复核人：' }, { chips: [CHIP_5] }]),
+    rec(30, '整改完成提交', '已整改', [{ t: '整改意见：已完成整改并上传佐证材料' }]),
+    rec(22, '整改通知下发', '待接收', [{ t: '整改期限：7个自然日' }]),
+    rec(16, '问题核验', '待核验', [{ t: '核验意见：情况属实，同意进入整改环节' }]),
+    rec(8, '受检单位接收问题', '待核验', [{ t: '问题来源：' + srcText }, ...chipVerify]),
+    rec(3, '待核验人指派', '待核验', [{ t: '指派待核验人：' }, { chips: [CHIP_6] }]),
+    rec(0, '问题登记', '待核验', [{ t: '检查单位：' + issue.检查单位 }])
+  ];
+}
+
+function mkIssue(o) {
+  const issue = Object.assign({
+    问题类型: '报备申请', 问题类别: '系统应用',
+    关联任务: '', 关联巡查对象: '', 关联检查项: '',
+    问题概要: '', 问题所属单位: '', 二级单位: '中国昊华',
+    所属系统: '', 问题分类: '', 巡查层级: '企业自查',
+    检查单位: '', 报告人: '韩写6', 问题发现时间: '',
+    逾期状态: '未逾期', 问题核验类型: '误判问题', 系统建设方式: '自建系统',
+    问题描述: '', 改进提升建议: '', 附件: '', 是否隐患: '否',
+    来源: '人工巡查'
+  }, o);
+  issue.id = issue.问题编号;
+  if (!issue.检查单位) issue.检查单位 = issue.问题所属单位;
+  if (!issue.records) issue.records = genRecords(issue);
+  return issue;
+}
+
+let issues = [
+  mkIssue({
+    问题编号: 'RG20261211000002', 问题所属单位: '昊华气体', 所属系统: '非常规作业系统',
+    问题分类: '非常规作业系统/作业许可管理/待办消息提醒异常', 问题概要: '作业票待办提醒重复推送',
+    处置状态: '待接收', 问题类型: '改进建议', 问题类别: '系统应用', 问题发现时间: '2026-12-11 09:12:30', 检查单位: '中国中化',
+    报告人: '韩写6', 问题核验类型: '误判问题', 系统建设方式: '自建系统',
+    问题描述: '巡查发现：同一作业票待办在消息中心重复推送3次。',
+    rejectInfo: { prevStatus: '待核验', reason: '现场核查照片与问题描述不一致，需受检单位补充说明后重新核验', operator: '张琳', time: '2026-12-11 10:02:18', processed: false },
+    records: [
+      { time: '2026-12-11 10:02:18', action: '问题核验', operator: '张琳', status: '待接收', attach: '--', result: 'reject', note: [{ t: '核验意见：现场核查照片与问题描述不一致，需受检单位补充说明后重新核验' }] },
+      { time: '2026-12-11 09:48:05', action: '受检单位接收问题', operator: '韩写4', status: '待核验', attach: '--', note: [{ t: '问题来源：人工巡查登记' }, { t: '待核验人：' }, { chips: [CHIP_6] }] },
+      { time: '2026-12-11 09:40:12', action: '待核验人指派', operator: '韩写6', status: '待核验', attach: '--', note: [{ t: '指派待核验人：' }, { chips: [CHIP_6] }] },
+      { time: '2026-12-11 09:26:40', action: '问题审核', operator: '韩写5', status: '待审核', attach: '--', note: [{ t: '审核意见：问题描述完整，同意进入核验环节' }] },
+      { time: '2026-12-11 09:18:52', action: '问题登记', operator: '韩写6', status: '待审核', attach: '--', note: [{ t: '检查单位：中国中化' }, { t: '问题类别：系统应用' }] },
+      { time: '2026-12-11 09:12:30', action: '发现问题', operator: '韩写6', status: '待接收', attach: '--', note: [{ t: '问题来源：日常巡查任务' }] }
+    ]
+  }),
+  mkIssue({
+    问题编号: 'RG20261211000001', 问题所属单位: '昊华气体', 所属系统: '智能巡检系统', 来源: '智能巡查',
+    二级单位: '中国昊华', 问题标签: '巡检管理', 巡查层级: '中国中化总部巡查', 检查单位: '中国中化',
+    关联规则: '检查风险辨识中包括：构件有易燃风险或设备防腐内衬有易燃风险时，安全措施或补充措施未包括：在有可能构件和使用可燃物做防腐内衬的设备内部动火作业，已采取防火隔离措施',
+    关联任务: '智能体-搭建-1218xc规则36', 问题生成时间: '2026-12-08 09:00:00', 问题核验人: '', 问题核验时间: '',
+    问题分类: '智能巡检系统/巡检计划管理/巡检任务未推进', 问题概要: '【智能巡查】12月巡检任务未按计划下发，涉及各点位巡检计划推进异常，请核实处置',
+    处置状态: '待接收', 问题类型: '报备申请', 问题类别: '基础管理', 问题发现时间: '2026-12-08 09:00:00',
+    报告人: '韩写5', 问题核验类型: '属实问题', 系统建设方式: '统建系统',
+    问题描述: '巡查发现：12月月度巡检任务未按计划下发至各点位。',
+    rejectInfo: { prevStatus: '申诉中', reason: '申诉理由不充分，维持原核验结论，退回受检单位继续整改', operator: '韩写6', time: '2026-12-11 11:20:44', processed: false },
+    records: [
+      { time: '2026-12-11 11:20:44', action: '问题核验', operator: '韩写6', status: '待接收', attach: '--', result: 'reject', note: [{ t: '核验意见：申诉理由不充分，维持原核验结论，退回受检单位继续整改' }] },
+      { time: '2026-12-10 16:05:31', action: '二级单位审核', operator: '张琳', status: '申诉中', attach: '--', note: [{ t: '确认人：' }, { chips: [CHIP_6] }] },
+      { time: '2026-12-10 15:42:10', action: '受检单位接收问题', operator: '韩写5', status: '待核验', attach: '--', note: [{ t: '申诉原因：巡检任务已通过线下台账下发' }, { t: '待审批人：' }, { chips: [CHIP_6, CHIP_5] }] },
+      { time: '2026-12-10 14:20:08', action: '整改完成提交', operator: '韩写5', status: '已整改', attach: '--', note: [{ t: '整改意见：已补录巡检计划并下发' }] },
+      { time: '2026-12-09 17:30:00', action: '问题核验', operator: '张琳', status: '待核验', attach: '--', note: [{ t: '核验意见：确未按计划下发' }] },
+      { time: '2026-12-09 10:12:40', action: '受检单位接收问题', operator: '韩写5', status: '待核验', attach: '--', note: [{ t: '问题来源：智能巡查发现' }] },
+      { time: '2026-12-08 09:00:00', action: '问题登记', operator: '韩写5', status: '待接收', attach: '--', note: [{ t: '检查单位：昊华气体' }, { t: '问题类别：基础管理' }] }
+    ]
+  }),
+  mkIssue({
+    问题编号: 'ZN20261211000002', 问题所属单位: '光明院', 所属系统: '非常规作业系统', 来源: '智能巡查',
+    二级单位: '中国昊华', 问题标签: '动火作业', 巡查层级: '中国中化总部巡查', 检查单位: '中国中化',
+    关联规则: '检查风险辨识中包括：构件有易燃风险或设备防腐内衬有易燃风险时，安全措施或补充措施未包括：在有可能构件和使用可燃物做防腐内衬的设备内部动火作业，已采取防火隔离措施',
+    关联任务: '智能体-搭建-1218xc规则36', 问题生成时间: '2026-12-11 10:15:20', 问题核验人: '韩写6', 问题核验时间: '2026-12-11 14:20:08',
+    问题分类: '非常规作业系统/作业票填写不规范', 问题概要: '【动火作业】作业票风险辨识内容填写不完整，安全措施或补充措施未逐项确认',
+    处置状态: '待核验', 是否隐患: '是', 问题类型: '改进建议', 问题类别: '系统应用', 问题发现时间: '2026-12-11 10:15:20',
+    问题核验类型: '属实问题', 系统建设方式: '统建系统', 逾期状态: '未逾期',
+    问题描述: '智能巡查发现：动火作业票风险辨识内容与实际作业不符。'
+  }),
+  mkIssue({
+    问题编号: 'ZN20261210000001', 问题所属单位: '昊华气体', 所属系统: '智能巡检系统', 来源: '智能巡查',
+    二级单位: '中国昊华', 问题标签: '巡检管理', 巡查层级: '中国中化总部巡查', 检查单位: '中国中化',
+    关联规则: '检查风险辨识中包括：巡检计划未按周期执行或巡检点位漏检',
+    关联任务: '智能体-搭建-1218xc规则36', 问题生成时间: '2026-12-10 08:30:00', 问题核验人: '韩写6', 问题核验时间: '2026-12-10 11:05:12',
+    问题分类: '智能巡检系统/巡检计划管理/巡检任务未推进', 问题概要: '【智能巡查】巡检点位漏检，巡检记录未按计划生成',
+    处置状态: '已整改', 问题类型: '改进建议', 问题类别: '基础管理', 问题发现时间: '2026-12-10 08:30:00',
+    问题核验类型: '属实问题', 系统建设方式: '统建系统', 逾期状态: '未逾期',
+    问题描述: '智能巡查发现：12月10日巡检点位漏检。'
+  }),
+  mkIssue({
+    问题编号: 'ZN20261212000003', 问题所属单位: '黎明化工院', 所属系统: '非常规作业系统', 来源: '智能巡查',
+    二级单位: '中国昊华', 问题标签: '动火作业', 巡查层级: '中国中化总部巡查', 检查单位: '中国中化',
+    关联规则: '检查风险辨识中包括：动火作业前未清除周边易燃物，或未按规定配置消防器材',
+    关联任务: '智能体-搭建-1218xc规则36', 问题生成时间: '2026-12-12 09:26:18', 问题核验人: '韩写6', 问题核验时间: '2026-12-12 11:40:05',
+    问题分类: '非常规作业系统/作业许可管理/动火作业现场管控不到位', 问题概要: '【动火作业】现场动火点周边易燃物未清理，灭火器配置数量与作业票要求不一致',
+    处置状态: '待核验', 是否隐患: '是', 问题类型: '改进建议', 问题类别: '基础管理', 问题发现时间: '2026-12-12 09:26:18',
+    问题核验类型: '属实问题', 系统建设方式: '统建系统', 逾期状态: '未逾期',
+    问题描述: '智能巡查发现：动火作业现场周边易燃物未清理，消防器材配置不足。'
+  }),
+  mkIssue({
+    问题编号: 'ZN20261212000002', 问题所属单位: '沈阳橡胶院', 所属系统: '承包商HSE管理系统', 来源: '智能巡查',
+    二级单位: '中国昊华', 问题标签: '承包商管理', 巡查层级: '中国中化总部巡查', 检查单位: '中国中化',
+    关联规则: '检查承包商安全资格准入资料中，特种作业操作证是否在有效期内且与作业人员一致',
+    关联任务: '智能体-搭建-1218xc规则36', 问题生成时间: '2026-12-12 08:42:10', 问题核验人: '', 问题核验时间: '',
+    问题分类: '承包商HSE管理系统/承包商资质审核/特种作业证过期', 问题概要: '【承包商管理】承包商上传的特种作业操作证已过有效期，准入审核仍显示通过',
+    处置状态: '待接收', 是否隐患: '否', 问题类型: '报备申请', 问题类别: '系统应用', 问题发现时间: '2026-12-12 08:42:10',
+    问题核验类型: '误判问题', 系统建设方式: '统建系统', 逾期状态: '未逾期',
+    问题描述: '智能巡查发现：承包商特种作业操作证已过期，系统准入审核仍通过。'
+  }),
+  mkIssue({
+    问题编号: 'ZN20261212000001', 问题所属单位: '昊华气体', 所属系统: '重大危险源系统', 来源: '智能巡查',
+    二级单位: '中国昊华', 问题标签: '监测预警', 巡查层级: '中国中化总部巡查', 检查单位: '中国中化',
+    关联规则: '检查重大危险源监测数据是否按分钟级刷新，异常报警是否在规定时限内处置闭环',
+    关联任务: '智能体-搭建-1218xc规则36', 问题生成时间: '2026-12-12 07:58:36', 问题核验人: '韩写6', 问题核验时间: '2026-12-12 10:15:22',
+    问题分类: '重大危险源系统/监测数据管理/监测数据未按时刷新', 问题概要: '【重大危险源】储罐区液位监测数据超过30分钟未刷新，报警记录未填写处置说明',
+    处置状态: '待审核', 是否隐患: '是', 问题类型: '改进建议', 问题类别: '基础管理', 问题发现时间: '2026-12-12 07:58:36',
+    问题核验类型: '属实问题', 系统建设方式: '统建系统', 逾期状态: '未逾期',
+    问题描述: '智能巡查发现：重大危险源监测数据长时间未刷新且报警未闭环。'
+  }),
+  mkIssue({
+    问题编号: 'ZN20261211000005', 问题所属单位: '昊华气体', 所属系统: '智能巡检系统', 来源: '智能巡查',
+    二级单位: '中国昊华', 问题标签: '巡检管理', 巡查层级: '中国中化总部巡查', 检查单位: '中国中化',
+    关联规则: '检查巡检任务是否按计划周期执行，漏检点位是否在规定时间内补检并留痕',
+    关联任务: '智能体-搭建-1218xc规则36', 问题生成时间: '2026-12-11 15:06:44', 问题核验人: '韩写6', 问题核验时间: '2026-12-11 17:22:10',
+    问题分类: '智能巡检系统/巡检记录管理/漏检点位未补检', 问题概要: '【智能巡查】夜间巡检有3个点位显示漏检，未按要求完成补检及说明',
+    处置状态: '申诉中', 是否隐患: '否', 问题类型: '改进建议', 问题类别: '系统应用', 问题发现时间: '2026-12-11 15:06:44',
+    问题核验类型: '属实问题', 系统建设方式: '统建系统', 逾期状态: '未逾期',
+    问题描述: '智能巡查发现：夜间巡检存在漏检点位且未补检。'
+  }),
+  mkIssue({
+    问题编号: 'ZN20261211000004', 问题所属单位: '光明院', 所属系统: '非常规作业系统', 来源: '智能巡查',
+    二级单位: '中国昊华', 问题标签: '作业票管理', 巡查层级: '中国中化总部巡查', 检查单位: '中国中化',
+    关联规则: '检查作业票审批流程是否完整，作业结束后是否按期关闭并上传现场确认记录',
+    关联任务: '智能体-搭建-1218xc规则36', 问题生成时间: '2026-12-11 13:18:05', 问题核验人: '韩写6', 问题核验时间: '2026-12-11 15:02:38',
+    问题分类: '非常规作业系统/作业许可管理/作业票超期未关闭', 问题概要: '【作业票管理】受限空间作业已结束超过48小时，作业票仍未关闭且无现场确认记录',
+    处置状态: '已销项', 是否隐患: '否', 问题类型: '改进建议', 问题类别: '系统应用', 问题发现时间: '2026-12-11 13:18:05',
+    问题核验类型: '属实问题', 系统建设方式: '统建系统', 逾期状态: '未逾期',
+    问题描述: '智能巡查发现：受限空间作业票超期未关闭。'
+  }),
+  mkIssue({
+    问题编号: 'ZN20261210000003', 问题所属单位: '黎明化工院', 所属系统: '智能巡检系统', 来源: '智能巡查',
+    二级单位: '中国昊华', 问题标签: '巡检管理', 巡查层级: '中国中化总部巡查', 检查单位: '中国中化',
+    关联规则: '检查巡检路线配置是否覆盖全部风险点位，巡检项是否与风险清单保持一致',
+    关联任务: '智能体-搭建-1218xc规则36', 问题生成时间: '2026-12-10 14:36:27', 问题核验人: '韩写6', 问题核验时间: '2026-12-10 16:48:02',
+    问题分类: '智能巡检系统/巡检计划管理/巡检路线未覆盖风险点位', 问题概要: '【智能巡查】本月巡检路线未覆盖新增的2个重大风险点位，巡检计划配置不完整',
+    处置状态: '待核验', 是否隐患: '是', 问题类型: '改进建议', 问题类别: '基础管理', 问题发现时间: '2026-12-10 14:36:27',
+    问题核验类型: '属实问题', 系统建设方式: '统建系统', 逾期状态: '已逾期',
+    问题描述: '智能巡查发现：巡检路线未覆盖新增重大风险点位。'
+  }),
+  mkIssue({
+    问题编号: 'ZN20261210000002', 问题所属单位: '沈阳橡胶院', 所属系统: '双重预防系统', 来源: '智能巡查',
+    二级单位: '中国昊华', 问题标签: '隐患排查', 巡查层级: '中国中化总部巡查', 检查单位: '中国中化',
+    关联规则: '检查隐患排查任务是否按期完成，排查发现的隐患是否全部录入并跟踪整改',
+    关联任务: '智能体-搭建-1218xc规则36', 问题生成时间: '2026-12-10 10:52:15', 问题核验人: '韩写6', 问题核验时间: '2026-12-10 12:30:44',
+    问题分类: '双重预防系统/隐患排查治理/排查任务未按期完成', 问题概要: '【隐患排查】12月车间级隐患排查任务已到期未完成，完成率低于计划要求',
+    处置状态: '已整改', 是否隐患: '否', 问题类型: '改进建议', 问题类别: '基础管理', 问题发现时间: '2026-12-10 10:52:15',
+    问题核验类型: '属实问题', 系统建设方式: '统建系统', 逾期状态: '未逾期',
+    问题描述: '智能巡查发现：车间级隐患排查任务未按期完成。'
+  }),
+  mkIssue({
+    问题编号: 'RG20261209000001', 问题所属单位: '昊华气体', 所属系统: '重大危险源系统',
+    问题分类: '重大危险源系统/基础信息设置不规范', 问题概要: '接收待办消失', 处置状态: '申诉中',
+    问题类型: '改进建议', 问题类别: '系统应用', 问题发现时间: '2026-12-09 17:04:09',
+    报告人: '韩写6', 问题核验类型: '误判问题', 系统建设方式: '自建系统',
+    records: [
+      { time: '2026-12-09 17:07:06', action: '二级单位审核', operator: '韩写6', status: '申诉中', attach: '--', note: [{ t: '确认人：' }, { chips: [CHIP_6] }] },
+      { time: '2026-12-09 17:06:06', action: '受检单位接收问题', operator: '韩写6', status: '待核验', attach: '--', note: [{ t: '申诉原因：对整改认定结果存在异议，已完成整改并上传佐证材料' }, { t: '待审批人：' }, { chips: [CHIP_6, CHIP_5] }] },
+      { time: '2026-12-09 17:05:48', action: '问题回头看', operator: '韩写6', status: '待接收', attach: '--', note: [{ t: '整改意见：99' }, { t: '接收人：' }, { chips: [CHIP_6] }] }
+    ]
+  }),
+  mkIssue({
+    问题编号: 'RG20261205000001', 问题所属单位: '光明院', 所属系统: '承包商HSE管理系统',
+    问题分类: '承包商HSE管理系统/伪造特种作业操作证/承包商伪造特种作业操作证',
+    问题概要: '【测试数据00001】承包商伪造特种作业操作证', 处置状态: '待核验',
+    问题类型: '报备申请', 问题类别: '系统应用', 问题发现时间: '2026-12-05 07:59:48',
+    报告人: '韩写4', 系统建设方式: '统建系统',
+    问题描述: '巡查发现：伪造特种作业操作证-承包商伪造特种作业操作证。测试数据，用于导入功能验证，请勿作为实际业务数据。',
+    records: [
+      { time: '2026-12-05 08:10:20', action: '二级单位审核', operator: '韩写5', status: '待核验', attach: '--', note: [{ t: '审核意见：问题属实，同意进入核验环节' }, { t: '审核人：' }, { chips: [CHIP_5] }] },
+      { time: '2026-12-05 08:05:12', action: '受检单位接收问题', operator: '韩写4', status: '待核验', attach: '--', note: [{ t: '问题来源：导入模板批量导入' }, { t: '待核验人：' }, { chips: [CHIP_6] }] },
+      { time: '2026-12-05 07:59:48', action: '问题登记', operator: '韩写4', status: '待核验', attach: '--', note: [{ t: '检查单位：光明院' }, { t: '问题类别：系统应用' }] }
+    ]
+  }),
+  mkIssue({
+    问题编号: 'RG20261204000001', 问题所属单位: '昊华气体', 所属系统: '非常规作业系统',
+    问题分类: '非常规作业系统/作业许可管理/问题接收后待办未消失', 问题概要: '问题接收后待办未消失',
+    处置状态: '已整改', 问题发现时间: '2026-12-04 10:26:13', 报告人: '韩写6', 问题核验类型: '误判问题',
+    问题描述: '巡查发现：问题接收后待办消息未自动消失，需人工刷新页面。',
+    records: [
+      { time: '2026-12-04 16:30:20', action: '企业申诉成功', operator: '韩写5', status: '已整改', attach: '--', note: [{ t: '申诉结果：申诉成功' }, { t: '处理意见：经复核，原核验结论不予采纳，已退回巡查人员修正填报信息' }] },
+      { time: '2026-12-04 14:05:10', action: '问题核验', operator: '张琳', status: '申诉中', attach: '--', note: [{ t: '核验意见：属实' }] },
+      { time: '2026-12-04 11:20:32', action: '受检单位接收问题', operator: '韩写5', status: '待核验', attach: '--', note: [{ t: '申诉原因：待办消息实际已自动消失，系巡查人员操作延迟导致误判' }] },
+      { time: '2026-12-04 10:26:13', action: '问题登记', operator: '韩写6', status: '待审核', attach: '--', note: [{ t: '检查单位：昊华气体' }, { t: '问题类别：系统应用' }] }
+    ]
+  }),
+  mkIssue({
+    问题编号: 'RG20261203000001', 问题所属单位: '昊华气体', 所属系统: '双重预防系统',
+    问题分类: '双重预防系统/隐患排查治理/隐患整改超期', 问题概要: '1505',
+    处置状态: '待核验', 问题发现时间: '2026-12-03 09:18:40', 报告人: '韩写6', 问题核验类型: '属实问题',
+    问题描述: '巡查发现：隐患整改超期提醒未推送。'
+  }),
+  mkIssue({
+    问题编号: 'RG20261202000002', 问题所属单位: '昊华气体', 所属系统: '非常规作业系统',
+    问题分类: '非常规作业系统/作业许可管理/待办消息提醒异常', 问题概要: '1336',
+    处置状态: '已销项', 问题发现时间: '2026-12-02 16:40:22', 报告人: '韩写6', 问题核验类型: '属实问题',
+    问题描述: '巡查发现：作业许可到期后待办消息未提醒。'
+  }),
+  mkIssue({
+    问题编号: 'RG20261202000001', 问题所属单位: '昊华气体', 所属系统: '非常规作业系统',
+    问题分类: '非常规作业系统/作业票管理不规范', 问题概要: '1332',
+    处置状态: '已整改', 问题发现时间: '2026-12-02 11:05:18', 报告人: '韩写6', 问题核验类型: '属实问题',
+    问题描述: '巡查发现：作业票附件上传后未同步展示。'
+  }),
+  mkIssue({
+    问题编号: 'RG20261200000003', 问题所属单位: '光明院', 所属系统: '智能巡检系统',
+    问题分类: '智能巡检系统/巡检计划管理/巡检任务未推进', 问题概要: '【测试数据00002】未推进系统使用',
+    处置状态: '待核验', 问题发现时间: '2026-12-01 14:22:07', 报告人: '韩写4',
+    问题描述: '巡查发现：智能巡检系统巡检任务未按计划推进。'
+  }),
+  mkIssue({
+    问题编号: 'RG20261201000001', 问题所属单位: '昊华气体', 所属系统: '重大危险源系统',
+    问题分类: '重大危险源系统/监测预警异常/接收待办消失', 问题概要: '待办消息重复推送',
+    处置状态: '待接收', 问题发现时间: '2026-12-01 09:30:00', 报告人: '韩写6',
+    问题描述: '巡查发现：同一预警消息重复推送至待办列表。'
+  }),
+  mkIssue({
+    问题编号: 'RG20261130000002', 问题所属单位: '黎明化工院', 所属系统: '双重预防系统',
+    问题分类: '双重预防系统/风险分级管控/风险清单未更新', 问题概要: '风险清单未及时更新',
+    处置状态: '待核验', 是否隐患: '是', 问题发现时间: '2026-11-30 15:12:44', 报告人: '韩写5',
+    问题描述: '巡查发现：风险分级管控清单未随工艺变更及时更新。'
+  }),
+  mkIssue({
+    问题编号: 'RG20261130000001', 问题所属单位: '光明院', 所属系统: '承包商HSE管理系统',
+    问题分类: '承包商HSE管理系统/资质审核不规范', 问题概要: '承包商资质到期未提醒',
+    处置状态: '已整改', 问题发现时间: '2026-11-30 10:08:21', 报告人: '韩写4', 问题核验类型: '属实问题',
+    问题描述: '巡查发现：承包商资质到期前未发送提醒。'
+  }),
+  mkIssue({
+    问题编号: 'RG20261129000001', 问题所属单位: '昊华气体', 所属系统: '智能巡检系统',
+    问题分类: '智能巡检系统/巡检点位管理/点位信息错误', 问题概要: '巡检点位二维码无法识别',
+    处置状态: '待接收', 问题发现时间: '2026-11-29 16:02:10', 报告人: '韩写6',
+    问题描述: '巡查发现：现场巡检点位二维码无法识别。'
+  }),
+  mkIssue({
+    问题编号: 'RG20261128000001', 问题所属单位: '沈阳橡胶院', 所属系统: '非常规作业系统',
+    问题分类: '非常规作业系统/作业票管理不规范', 问题概要: '作业票审批流程卡顿',
+    处置状态: '申诉中', 问题发现时间: '2026-11-28 11:18:52', 报告人: '韩写5',
+    问题描述: '巡查发现：作业票审批流转至二级单位后页面卡顿。'
+  }),
+  mkIssue({
+    问题编号: 'RG20261127000002', 问题所属单位: '昊华气体', 所属系统: '承包商HSE管理系统',
+    问题分类: '承包商HSE管理系统/培训记录缺失', 问题概要: '培训记录缺失',
+    处置状态: '已销项', 问题发现时间: '2026-11-27 14:40:05', 报告人: '韩写6', 问题核验类型: '属实问题',
+    问题描述: '巡查发现：承包商入厂培训记录未上传至系统。'
+  }),
+  mkIssue({
+    问题编号: 'RG20261127000001', 问题所属单位: '黎明化工院', 所属系统: '重大危险源系统',
+    问题分类: '重大危险源系统/风险研判异常', 问题概要: '监测数据未实时刷新',
+    处置状态: '待核验', 是否隐患: '是', 问题发现时间: '2026-11-27 09:05:31', 报告人: '韩写5',
+    问题描述: '巡查发现：重大危险源监测数据未按分钟级刷新。'
+  }),
+  mkIssue({
+    问题编号: 'RG20261126000001', 问题所属单位: '光明院', 所属系统: '非常规作业系统',
+    问题分类: '非常规作业系统/作业许可管理/待办消息提醒异常', 问题概要: '作业许可到期未提醒',
+    处置状态: '已整改', 问题发现时间: '2026-11-26 13:52:18', 报告人: '韩写4', 问题核验类型: '属实问题',
+    问题描述: '巡查发现：作业许可到期前未向监护人发送提醒。'
+  }),
+  mkIssue({
+    问题编号: 'RG20261125000001', 问题所属单位: '昊华气体', 所属系统: '双重预防系统',
+    问题分类: '双重预防系统/隐患排查治理/隐患整改超期', 问题概要: '隐患排查任务未生成',
+    处置状态: '待核验', 问题发现时间: '2026-11-25 10:26:40', 报告人: '韩写6',
+    问题描述: '巡查发现：月度隐患排查任务未自动生成。'
+  }),
+  mkIssue({
+    问题编号: 'RG20261124000001', 问题所属单位: '沈阳橡胶院', 所属系统: '智能巡检系统',
+    问题分类: '智能巡检系统/巡检计划管理/巡检任务未推进', 问题概要: '巡检任务未按计划推进',
+    处置状态: '已销项', 问题发现时间: '2026-11-24 15:48:20', 报告人: '韩写5', 问题类型: '改进建议', 问题核验类型: '属实问题',
+    问题描述: '巡查发现：巡检计划下发后任务未推进至执行人。'
+  }),
+  mkIssue({
+    问题编号: 'RG20261123000001', 问题所属单位: '黎明化工院', 所属系统: '承包商HSE管理系统',
+    问题分类: '承包商HSE管理系统/资质审核不规范', 问题概要: '承包商入厂培训未闭环',
+    处置状态: '待审核', 问题发现时间: '2026-11-23 09:40:11', 报告人: '韩写5',
+    问题描述: '巡查发现：承包商入厂培训考试未闭环即允许入厂。'
+  })
+];
+
+/* =========================================================
+   状态与工具
+   ========================================================= */
+const state = {
+  currentId: null,
+  from: 'list',
+  draft: null,
+  page: 1,
+  pageSize: 10,
+  expanded: false,
+  applied: { org: '昊华气体', sub: true, code: '', check: '', summary: '', status: '', system: '', level: '', hazard: '', misjudge: '', type: '', cat: '', reporter: '' },
+  view: 'list',
+  role: '研判分析人员',
+  listTab: '人工巡查',
+  recPage: 1,
+  recPageSize: 5,
+  verifyDraft: null,
+  withdrawDraft: null
+};
+const currentIssue = () => issues.find(i => i.id === state.currentId);
+
+function esc(s) {
+  return String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+}
+function plain(html) {
+  const d = document.createElement('div');
+  d.innerHTML = html || '';
+  return (d.textContent || '').replace(/\u00a0/g, ' ').replace(/\s+/g, ' ').trim();
+}
+function truncate(s, n) {
+  s = String(s == null ? '' : s);
+  return s.length > n ? s.slice(0, n) + '…' : s;
+}
+function joinTask(o) {
+  return [o.关联任务, o.关联巡查对象, o.关联检查项].filter(Boolean).join(' / ');
+}
+function statusTag(st) {
+  return '<span class="tag st-' + st + '"><i class="dot"></i>' + st + '</span>';
+}
+function isMisjudgeItem(it) {
+  const recs = (it && it.records) || [];
+  return recs.some(r => {
+    const text = (r.note || []).map(b => b && b.t ? b.t : '').join('');
+    if (r.action === '企业申诉成功' || r.action === '申诉成功') return true;
+    if (/申诉成功|申诉通过/.test(text)) return true;
+    if (r.action === '问题核验' && (r.result === 'reject' || r.status === '待接收' || /核验结果：驳回/.test(text))) return true;
+    return false;
+  });
+}
+function misjudgeTag(it) {
+  const yes = isMisjudgeItem(it);
+  return '<span class="mj-tag ' + (yes ? 'yes' : 'no') + '">' + (yes ? '是' : '否') + '</span>';
+}
+function $(id) { return document.getElementById(id); }
+
+/* =========================================================
+   Toast / 通用
+   ========================================================= */
+let toastTimer = null;
+function toast(msg, type) {
+  type = type || 'success';
+  const box = $('toastBox');
+  const ic = type === 'success' ? ICON.success : (type === 'error' || type === 'warn') ? ICON.warn : ICON.info;
+  box.innerHTML = '<div class="toast ' + type + '">' + ic + '<span>' + esc(msg) + '</span></div>';
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => { box.innerHTML = ''; }, 2800);
+}
+function prototypeTip() { toast('原型仅还原「问题管理」相关页面与本次编辑需求', 'info'); }
+
+function toggleSidebar() { $('sidebar').classList.toggle('collapsed'); }
+function toggleMenu(el) {
+  el.classList.toggle('open');
+  $('submenu-smart').classList.toggle('collapsed', !el.classList.contains('open'));
+}
+function showView(name) {
+  state.view = name;
+  ['list', 'detail', 'edit'].forEach(v => $('view-' + v).classList.toggle('hidden', v !== name));
+  const sc = document.querySelector('#view-' + name + ' .view-scroll');
+  if (sc) sc.scrollTop = 0;
+}
+
+/* =========================================================
+   列表页
+   ========================================================= */
+function isSmartTab() { return (state.listTab || '人工巡查') === '智能巡查'; }
+
+function toggleFilterExpand() {
+  state.expanded = !state.expanded;
+  const grid = isSmartTab() ? $('smartFilterGrid') : $('filterGrid');
+  const btn = isSmartTab() ? $('sBtnExpand') : $('btnExpand');
+  grid.classList.toggle('expanded', state.expanded);
+  btn.classList.toggle('open', state.expanded);
+}
+
+function readFilter(tab) {
+  tab = tab || state.listTab || '人工巡查';
+  if (tab === '智能巡查') {
+    return {
+      org: $('s_org').value, sub: $('s_sub').checked, code: $('s_code').value.trim(),
+      check: $('s_check').value, summary: $('s_summary').value.trim(), status: $('s_status').value,
+      system: $('s_system').value, level: $('s_level').value, hazard: $('s_hazard').value,
+      tag: $('s_tag').value, subOrg: $('s_suborg').value
+    };
+  }
+  return {
+    org: $('q_org').value, sub: $('q_sub').checked, code: $('q_code').value.trim(),
+    check: $('q_check').value, summary: $('q_summary').value.trim(), status: $('q_status').value,
+    system: $('q_system').value, level: $('q_level').value, hazard: $('q_hazard').value,
+    misjudge: $('q_misjudge').value,
+    type: $('q_type').value, cat: $('q_cat').value, reporter: $('q_reporter').value.trim()
+  };
+}
+function applyFilter() {
+  state.applied = readFilter();
+  state.page = 1;
+  renderList();
+}
+function resetFilter() {
+  if (isSmartTab()) {
+    $('s_org').value = '';
+    $('s_sub').checked = true;
+    ['s_code', 's_summary'].forEach(id => $(id).value = '');
+    ['s_check', 's_status', 's_system', 's_level', 's_hazard', 's_tag', 's_suborg'].forEach(id => $(id).value = '');
+  } else {
+    $('q_org').value = '';
+    $('q_sub').checked = true;
+    ['q_code', 'q_summary', 'q_reporter'].forEach(id => $(id).value = '');
+    ['q_check', 'q_status', 'q_system', 'q_level', 'q_hazard', 'q_misjudge', 'q_type', 'q_cat'].forEach(id => $(id).value = '');
+  }
+  state.applied = readFilter();
+  state.page = 1;
+  renderList();
+}
+
+function getFiltered() {
+  const f = state.applied;
+  const tabSource = state.listTab || '人工巡查';
+  return issues.filter(it => {
+    if ((it.来源 || '人工巡查') !== tabSource) return false;
+    if (f.org) {
+      if (f.sub) {
+        if (!(SUBS[f.org] || [f.org]).includes(it.问题所属单位)) return false;
+      } else if (it.问题所属单位 !== f.org) return false;
+    }
+    if (f.code && !it.问题编号.toLowerCase().includes(f.code.toLowerCase())) return false;
+    if (f.check && it.检查单位 !== f.check) return false;
+    if (f.summary && !it.问题概要.toLowerCase().includes(f.summary.toLowerCase())) return false;
+    if (f.status && it.处置状态 !== f.status) return false;
+    if (f.system && it.所属系统 !== f.system) return false;
+    if (f.level && it.巡查层级 !== f.level) return false;
+    if (f.hazard && it.是否隐患 !== f.hazard) return false;
+    if (f.misjudge && (isMisjudgeItem(it) ? '是' : '否') !== f.misjudge) return false;
+    if (f.type && it.问题类型 !== f.type) return false;
+    if (f.cat && it.问题类别 !== f.cat) return false;
+    if (f.reporter && !it.报告人.includes(f.reporter)) return false;
+    if (f.tag && (it.问题标签 || '') !== f.tag) return false;
+    if (f.subOrg && (it.二级单位 || '中国昊华') !== f.subOrg) return false;
+    return true;
+  });
+}
+
+function rowOps(it) {
+  const st = it.处置状态;
+  const full = st === '待核验' && !isSmartSource(it);
+  const tip = editTipOf(st, it);
+  let html = '';
+  html += '<button class="act-btn" title="查看详情" onclick="openDetail(\'' + it.id + '\')">' + ICON.eye + '</button>';
+  html += '<button class="act-btn' + (full ? '' : ' is-new') + '" title="' + esc(tip) + '" onclick="openEdit(\'' + it.id + '\',\'list\')">' + ICON.pencil + '</button>';
+  if (st === '待核验' || st === '申诉中') {
+    html += '<button class="act-btn" title="核验" onclick="openVerify(\'' + it.id + '\',\'list\')">' + ICON.checkCircle + '</button>';
+  } else if (isWithdrawable(it)) {
+    if (canWithdrawRole()) {
+      const wtip = '撤回核验驳回（撤回后状态流转至「申诉中」）';
+      html += '<button class="act-btn act-withdraw" title="' + esc(wtip) + '" onclick="openWithdraw(\'' + it.id + '\',\'list\')">' + ICON.undo + '</button>';
+    }
+  } else if (st === '已整改') {
+    html += '<button class="act-btn" title="查看整改记录" onclick="openDetail(\'' + it.id + '\',{scrollRecords:true})">' + ICON.docSearch + '</button>';
+  }
+  return '<div class="ops">' + html + '</div>';
+}
+
+function renderPager(el, total, pages) {
+  let pg = '<span>共' + total + '条记录</span><span>第' + state.page + '/' + pages + '页</span>';
+  pg += '<button class="pg-btn" ' + (state.page <= 1 ? 'disabled' : '') + ' onclick="goPage(' + (state.page - 1) + ')" title="上一页">‹</button>';
+  for (let p = 1; p <= pages; p++) {
+    pg += '<button class="pg-btn' + (p === state.page ? ' active' : '') + '" onclick="goPage(' + p + ')">' + p + '</button>';
+  }
+  pg += '<button class="pg-btn" ' + (state.page >= pages ? 'disabled' : '') + ' onclick="goPage(' + (state.page + 1) + ')" title="下一页">›</button>';
+  pg += '<select class="pg-size" onchange="changePageSize(this.value)">' +
+    [10, 20, 50].map(n => '<option value="' + n + '"' + (n === state.pageSize ? ' selected' : '') + '>' + n + '条/页</option>').join('') +
+    '</select>';
+  pg += '<span>前往</span><input class="pg-jump" value="' + state.page + '" onkeydown="if(event.key===\'Enter\')jumpPage(this.value)"><span>页</span>';
+  el.innerHTML = pg;
+}
+
+function renderList() {
+  const smart = isSmartTab();
+  $('filterGrid').classList.toggle('hidden', smart);
+  $('smartFilterGrid').classList.toggle('hidden', !smart);
+  $('tableCardManual').classList.toggle('hidden', smart);
+  $('smartTableCard').classList.toggle('hidden', !smart);
+
+  const tipEl = document.querySelector('#tableCardManual .tb-tip');
+  if (tipEl && tipEl.firstChild) tipEl.firstChild.nodeValue = smart ? '目前提供近3个月及处置中的智能巡查问题清单，更多数据请点击' : '目前提供近半年及处置中的巡查问题清单，更多数据请点击';
+  const smartTipEl = document.querySelector('#smartTableCard .tb-tip');
+  if (smartTipEl && smartTipEl.firstChild) smartTipEl.firstChild.nodeValue = '目前提供近3个月及处置中的智能巡查问题清单，更多数据请点击';
+
+  const list = getFiltered();
+  const total = list.length;
+  const pages = Math.max(1, Math.ceil(total / state.pageSize));
+  if (state.page > pages) state.page = pages;
+  const start = (state.page - 1) * state.pageSize;
+  const rows = list.slice(start, start + state.pageSize);
+
+  if (smart) {
+    const tbody = $('smartTbody');
+    if (!rows.length) {
+      tbody.innerHTML = '<tr class="empty-row"><td colspan="10">暂无符合条件的问题数据</td></tr>';
+    } else {
+      tbody.innerHTML = rows.map((it, idx) => {
+        const summary = esc(it.问题概要);
+        return '<tr>' +
+          '<td class="c"><input type="checkbox" class="row-check"></td>' +
+          '<td class="c">' + (start + idx + 1) + '</td>' +
+          '<td class="ellip" title="' + esc(it.二级单位 || '中国昊华') + '">' + esc(it.二级单位 || '中国昊华') + '</td>' +
+          '<td class="ellip" title="' + esc(it.问题所属单位) + '">' + esc(it.问题所属单位) + '</td>' +
+          '<td class="ellip" title="' + esc(it.问题编号) + '">' + esc(it.问题编号) + '</td>' +
+          '<td><div class="ellip" title="' + esc(it.所属系统) + '">' + esc(it.所属系统) + '</div></td>' +
+          '<td><div class="ellip" title="' + summary + '">' + summary + '</div></td>' +
+          '<td class="c">' + esc(it.是否隐患) + '</td>' +
+          '<td class="c">' + statusTag(it.处置状态) + '</td>' +
+          '<td>' + rowOps(it) + '</td>' +
+          '</tr>';
+      }).join('');
+    }
+    renderPager($('smartPagination'), total, pages);
+    return;
+  }
+
+  const tbody = $('tbody');
+  if (!rows.length) {
+    tbody.innerHTML = '<tr class="empty-row"><td colspan="8">暂无符合条件的问题数据</td></tr>';
+  } else {
+    tbody.innerHTML = rows.map(it => {
+      const summary = esc(it.问题概要);
+      return '<tr>' +
+        '<td class="ellip" title="' + esc(it.问题所属单位) + '">' + esc(it.问题所属单位) + '</td>' +
+        '<td class="ellip" title="' + esc(it.问题编号) + '">' + esc(it.问题编号) + '</td>' +
+        '<td><div class="ellip" title="' + esc(it.所属系统) + '">' + esc(it.所属系统) + '</div></td>' +
+        '<td><div class="ellip" title="' + summary + '">' + summary + '</div></td>' +
+        '<td class="c">' + esc(it.是否隐患) + '</td>' +
+        '<td class="c">' + misjudgeTag(it) + '</td>' +
+        '<td class="c">' + statusTag(it.处置状态) + '</td>' +
+        '<td>' + rowOps(it) + '</td>' +
+        '</tr>';
+    }).join('');
+  }
+  renderPager($('pagination'), total, pages);
+}
+function toggleAllSmartRows(cb) {
+  document.querySelectorAll('#smartTbody .row-check').forEach(el => { el.checked = cb.checked; });
+}
+function goPage(p) {
+  const total = getFiltered().length;
+  const pages = Math.max(1, Math.ceil(total / state.pageSize));
+  state.page = Math.min(Math.max(1, p), pages);
+  renderList();
+}
+function jumpPage(v) {
+  const n = parseInt(v, 10);
+  if (!isNaN(n)) goPage(n);
+}
+function changePageSize(v) {
+  state.pageSize = parseInt(v, 10) || 10;
+  state.page = 1;
+  renderList();
+}
+
+function switchListTab(tab) {
+  if (tab !== '智能巡查' && tab !== '人工巡查') return;
+  state.listTab = tab;
+  state.page = 1;
+  state.expanded = false;
+  document.querySelectorAll('#listSubtabs .subtab').forEach(el => {
+    el.classList.toggle('active', el.textContent.trim() === tab);
+  });
+  // 切换来源后按该来源的默认筛选条件重置
+  ['filterGrid', 'smartFilterGrid'].forEach(id => $(id).classList.remove('expanded'));
+  ['btnExpand', 'sBtnExpand'].forEach(id => $(id).classList.remove('open'));
+  if (tab === '智能巡查') {
+    $('s_org').value = '中国中化';
+    $('s_sub').checked = true;
+    ['s_code', 's_summary'].forEach(id => $(id).value = '');
+    ['s_check', 's_status', 's_system', 's_level', 's_hazard', 's_tag', 's_suborg'].forEach(id => $(id).value = '');
+  } else {
+    $('q_org').value = '昊华气体';
+    $('q_sub').checked = true;
+    ['q_code', 'q_summary', 'q_reporter'].forEach(id => $(id).value = '');
+    ['q_check', 'q_status', 'q_system', 'q_level', 'q_hazard', 'q_misjudge', 'q_type', 'q_cat'].forEach(id => $(id).value = '');
+  }
+  state.applied = readFilter();
+  renderList();
+}
+
+function goList() {
+  state.currentId = null;
+  showView('list');
+  renderList();
+}
+
+/* =========================================================
+   详情页
+   ========================================================= */
+function scrollToRecords() {
+  requestAnimationFrame(() => {
+    const sc = $('detailScroll');
+    const el = $('recordsCard');
+    if (!sc || !el) return;
+    const delta = el.getBoundingClientRect().top - sc.getBoundingClientRect().top - 12;
+    sc.scrollTop = sc.scrollTop + delta;
+  });
+}
+function openDetail(id, opts) {
+  opts = opts || {};
+  state.currentId = id;
+  state.recPage = 1;
+  renderDetail(opts);
+  showView('detail');
+  initRecChgToggles();
+  if (opts.scrollRecords) scrollToRecords();
+}
+
+function smartDetailInfoHTML(it) {
+  const items = [
+    ['问题编号', esc(it.问题编号)],
+    ['问题概要', esc(it.问题概要), 'full'],
+    ['问题所属单位', esc(it.问题所属单位)],
+    ['二级单位', esc(it.二级单位 || '中国昊华')],
+    ['所属系统', esc(it.所属系统)],
+    ['问题分类', esc(it.问题分类)],
+    ['关联规则', '<div class="smart-rule">' + esc(it.关联规则 || '--') + '</div>'],
+    ['关联任务', it.关联任务 ? '<span class="smart-link" onclick="prototypeTip()">' + esc(it.关联任务) + '</span>' : '--'],
+    ['巡查层级', esc(it.巡查层级 || '--')],
+    ['检查单位', esc(it.检查单位 || '--')],
+    ['问题生成时间', esc(it.问题生成时间 || it.问题发现时间 || '--')],
+    ['问题核验人', esc(it.问题核验人 || '--')],
+    ['问题核验时间', esc(it.问题核验时间 || '--')],
+    ['逾期状态', esc(it.逾期状态 || '未逾期')]
+  ];
+  return items.map(([lb, val, type]) => {
+    const cls = 'info-item' + (type ? ' full' : '');
+    return '<div class="' + cls + '"><span class="lb">' + lb + '：</span><div class="vl">' + val + '</div></div>';
+  }).join('');
+}
+
+function detailInfoHTML(it) {
+  if (isSmartSource(it)) return smartDetailInfoHTML(it);
+  const items = [
+    ['问题编号', esc(it.问题编号), 'full'],
+    ['问题概要', esc(it.问题概要), 'full'],
+    ['问题类型', esc(it.问题类型)],
+    ['问题类别', esc(it.问题类别)],
+    ['问题所属单位', esc(it.问题所属单位)],
+    ['二级单位', esc(it.二级单位)],
+    ['关联任务', esc(joinTask(it))],
+    ['所属系统', esc(it.所属系统)],
+    ['问题分类', esc(it.问题分类)],
+    ['巡查层级', esc(it.巡查层级)],
+    ['检查单位', esc(it.检查单位)],
+    ['报告人', esc(it.报告人)],
+    ['问题发现时间', esc(it.问题发现时间)],
+    ['逾期状态', esc(it.逾期状态)],
+    ['问题核验类型', esc(it.问题核验类型)],
+    ['系统建设方式', esc(it.系统建设方式)],
+    ['问题描述', it.问题描述 || '', 'full rich'],
+    ['改进提升建议', esc(it.改进提升建议 || ''), 'full'],
+    ['附件', esc(it.附件 || ''), 'full']
+  ];
+  return items.map(([lb, val, type]) => {
+    const cls = 'info-item' + (type ? ' full' : '');
+    const vlCls = type === 'full rich' ? 'vl rich' : 'vl';
+    return '<div class="' + cls + '"><span class="lb">' + lb + '：</span><div class="' + vlCls + '">' + val + '</div></div>';
+  }).join('');
+}
+
+function noteHTML(r) {
+  if (r.changes && r.changes.length) {
+    let h = '<div class="chg-block"><div class="chg-title">变更内容：</div><div class="chg-body">';
+    r.changes.forEach(c => {
+      const from = c.from === '' ? '（空）' : c.from;
+      const to = c.to === '' ? '（空）' : c.to;
+      h += '<div class="chg-line">' +
+        '<span class="chg-field">' + esc(c.field) + '</span>' +
+        '<span class="chg-old">' + esc(from) + '</span>' +
+        '<span class="chg-arrow">→</span>' +
+        '<span class="chg-new">' + esc(to) + '</span>' +
+        '</div>';
+    });
+    h += '</div><button type="button" class="chg-toggle" style="display:none" onclick="toggleRecChg(this)">' +
+      '<span class="chg-toggle-txt">展开</span><i class="caret"></i></button></div>';
+    return h;
+  }
+  return (r.note || []).map(b => {
+    let h = '<div>' + esc(b.t || '');
+    if (b.chips) h += b.chips.map(c => '<span class="chip">' + esc(c) + '</span>').join('');
+    h += '</div>';
+    return h;
+  }).join('');
+}
+
+function renderDetail(opts) {
+  opts = opts || {};
+  const it = currentIssue();
+  if (!it) return;
+  const st = it.处置状态;
+  const full = st === '待核验' && !isSmartSource(it);
+  const tip = editTipOf(st, it);
+
+  $('detailHeadRight').innerHTML = statusTag(st);
+
+  $('detailInfo').innerHTML = detailInfoHTML(it);
+
+  renderRecords(opts.highlight);
+
+  const canVerify = (st === '待核验' || st === '申诉中');
+  const editBtn = $('detailEditBtn');
+  editBtn.title = tip;
+  editBtn.innerHTML = ICON.pencil + '编辑';
+  editBtn.onclick = () => openEdit(it.id, 'detail');
+
+  const verifyBtn = $('detailVerifyBtn');
+  verifyBtn.classList.toggle('hidden', !canVerify);
+  verifyBtn.onclick = () => openVerify(it.id, 'detail');
+
+  // 撤回按钮：仅核验驳回后退回受检单位未处理、且当前角色为研判分析人员/操作人员时显示
+  const wb = $('detailWithdrawBtn');
+  const showWithdraw = isWithdrawable(it) && canWithdrawRole();
+  wb.classList.toggle('hidden', !showWithdraw);
+  if (showWithdraw) {
+    wb.innerHTML = ICON.undo + '撤回';
+    wb.title = '撤回核验驳回，撤回后状态流转至「申诉中」';
+    wb.onclick = () => openWithdraw(it.id, 'detail');
+  }
+}
+
+/* 编辑记录变更内容：超过3行折叠，支持展开/收起 */
+function initRecChgToggles() {
+  document.querySelectorAll('#recordBody .chg-block').forEach(block => {
+    const body = block.querySelector('.chg-body');
+    const btn = block.querySelector('.chg-toggle');
+    if (!body || !btn) return;
+    body.classList.remove('is-collapsed');
+    const lh = parseFloat(getComputedStyle(body).lineHeight) || 23;
+    const maxH = lh * 3 + 1;
+    if (body.scrollHeight > maxH) {
+      body.classList.add('is-collapsed');
+      btn.style.display = 'inline-flex';
+      btn.classList.remove('is-open');
+      btn.querySelector('.chg-toggle-txt').textContent = '展开';
+    } else {
+      btn.style.display = 'none';
+    }
+  });
+}
+function toggleRecChg(btn) {
+  const block = btn.closest('.chg-block');
+  const body = block.querySelector('.chg-body');
+  const collapsed = body.classList.toggle('is-collapsed');
+  btn.classList.toggle('is-open', !collapsed);
+  btn.querySelector('.chg-toggle-txt').textContent = collapsed ? '展开' : '收起';
+}
+
+/* 问题处理记录（支持翻页） */
+function renderRecords(highlightFirst) {
+  const it = currentIssue();
+  if (!it) return;
+  const all = it.records || [];
+  const size = state.recPageSize;
+  const pages = Math.max(1, Math.ceil(all.length / size));
+  if (state.recPage > pages) state.recPage = pages;
+  if (state.recPage < 1) state.recPage = 1;
+  const start = (state.recPage - 1) * size;
+  const rows = all.slice(start, start + size);
+
+  $('recordBody').innerHTML = rows.length ? rows.map((r, idx) => {
+    const hl = (highlightFirst && state.recPage === 1 && idx === 0) ? ' class="new-record"' : '';
+    return '<tr' + hl + '>' +
+      '<td>' + esc(r.time) + '</td>' +
+      '<td>' + esc(r.action) + '</td>' +
+      '<td>' + esc(r.operator) + '</td>' +
+      '<td>' + statusTag(r.status) + '</td>' +
+      '<td>' + esc(r.attach || '--') + '</td>' +
+      '<td class="note">' + noteHTML(r) + '</td>' +
+      '</tr>';
+  }).join('') : '<tr class="empty-row"><td colspan="6">暂无处理记录</td></tr>';
+  initRecChgToggles();
+
+  let pg = '<span>共 ' + all.length + ' 条记录</span><span>第 ' + state.recPage + '/' + pages + ' 页</span>';
+  pg += '<button class="pg-btn" ' + (state.recPage <= 1 ? 'disabled' : '') + ' onclick="recGoPage(' + (state.recPage - 1) + ')" title="上一页">‹</button>';
+  for (let p = 1; p <= pages; p++) {
+    pg += '<button class="pg-btn' + (p === state.recPage ? ' active' : '') + '" onclick="recGoPage(' + p + ')">' + p + '</button>';
+  }
+  pg += '<button class="pg-btn" ' + (state.recPage >= pages ? 'disabled' : '') + ' onclick="recGoPage(' + (state.recPage + 1) + ')" title="下一页">›</button>';
+  pg += '<select class="pg-size" onchange="changeRecPageSize(this.value)">' +
+    [5, 10, 20].map(n => '<option value="' + n + '"' + (n === size ? ' selected' : '') + '>' + n + '条/页</option>').join('') +
+    '</select>';
+  $('recordPager').innerHTML = pg;
+}
+function recGoPage(p) {
+  const it = currentIssue();
+  if (!it) return;
+  const pages = Math.max(1, Math.ceil((it.records || []).length / state.recPageSize));
+  state.recPage = Math.min(Math.max(1, p), pages);
+  renderRecords(false);
+  scrollToRecords();
+}
+function changeRecPageSize(v) {
+  state.recPageSize = parseInt(v, 10) || 5;
+  state.recPage = 1;
+  renderRecords(false);
+  scrollToRecords();
+}
+
+/* =========================================================
+   编辑页
+   ========================================================= */
+function fillOptions(sel, list, value) {
+  sel.innerHTML = list.map(v => '<option value="' + esc(v) + '">' + (v === '' ? '请选择' : esc(v)) + '</option>').join('');
+  sel.value = value || '';
+  if (sel.value !== (value || '')) sel.selectedIndex = 0;
+}
+function fillCategory(system, selected) {
+  const cats = (SYSTEMS[system] || []).slice();
+  if (selected && !cats.includes(selected)) cats.unshift(selected);
+  fillOptions($('e_cat'), cats, selected || cats[0] || '');
+}
+function onSystemChange() {
+  fillCategory($('e_system').value, null);
+}
+function fillSmartCategory(system, selected) {
+  const cats = (SYSTEMS[system] || []).slice();
+  if (selected && !cats.includes(selected)) cats.unshift(selected);
+  fillOptions($('s_cat_e'), cats, selected || cats[0] || '');
+}
+function onSmartSystemChange() {
+  fillSmartCategory($('s_system_e').value, null);
+}
+
+function setDisabled(el, disabled) { el.disabled = !!disabled; }
+
+function updateReporterClear() {
+  const el = $('e_reporter');
+  const btn = $('e_reporter_clear');
+  const show = !el.disabled && el.value.length > 0;
+  btn.classList.toggle('show', show);
+}
+function clearReporter() {
+  $('e_reporter').value = '';
+  updateReporterClear();
+}
+
+function openEdit(id, from) {
+  state.currentId = id;
+  state.from = from || 'list';
+  const it = currentIssue();
+  if (!it) return;
+  const st = it.处置状态;
+  const smart = isSmartSource(it);
+  const full = st === '待核验' && !smart;
+  const allowed = editableFieldsOf(st, it);
+  const can = k => allowed.indexOf(k) > -1;
+  state.draft = { full: full, allowed: allowed, id: id };
+
+  $('editTitle').textContent = full ? '问题登记编辑' : '问题信息编辑';
+
+  if (smart) {
+    $('editFormManual').classList.add('hidden');
+    $('editFormSmart').classList.remove('hidden');
+    $('s_code_e').value = it.问题编号 || '';
+    $('s_org_e').value = it.问题所属单位 || '';
+    $('s_summary_e').value = it.问题概要 || '';
+    $('s_sub_e').value = it.二级单位 || '中国昊华';
+    fillOptions($('s_system_e'), Object.keys(SYSTEMS), it.所属系统);
+    fillSmartCategory(it.所属系统, it.问题分类);
+    $('s_level_e').value = it.巡查层级 || '';
+    $('s_rule_e').value = it.关联规则 || '';
+    $('s_task_e').value = it.关联任务 || '';
+    $('s_check_e').value = it.检查单位 || '';
+    $('s_gentime_e').value = it.问题生成时间 || it.问题发现时间 || '';
+    $('s_verifier_e').value = it.问题核验人 || '--';
+    $('s_verifytime_e').value = it.问题核验时间 || '--';
+    $('s_overdue_e').value = it.逾期状态 || '未逾期';
+    setDisabled($('s_summary_e'), !can('问题概要'));
+    setDisabled($('s_system_e'), !can('所属系统'));
+    setDisabled($('s_cat_e'), !can('问题分类'));
+    showView('edit');
+    return;
+  }
+  $('editFormManual').classList.remove('hidden');
+  $('editFormSmart').classList.add('hidden');
+
+  // 基础下拉
+  fillOptions($('e_type'), OPT.问题类型, it.问题类型);
+  fillOptions($('e_cate'), OPT.问题类别, it.问题类别);
+  fillOptions($('e_task'), OPT.关联任务, it.关联任务 || '');
+  fillOptions($('e_taskObj'), OPT.关联巡查对象, it.关联巡查对象 || '');
+  fillOptions($('e_taskItem'), OPT.关联检查项, it.关联检查项 || '');
+  fillOptions($('e_build'), OPT.系统建设方式, it.系统建设方式);
+  fillOptions($('e_org'), OPT.问题所属单位, it.问题所属单位);
+  fillOptions($('e_system'), Object.keys(SYSTEMS), it.所属系统);
+  fillCategory(it.所属系统, it.问题分类);
+
+  $('e_summary').value = it.问题概要 || '';
+  $('e_reporter').value = it.报告人 || '';
+  $('e_sub').value = it.二级单位 || '中国昊华';
+  $('e_time').value = it.问题发现时间 || '';
+  $('e_desc').innerHTML = it.问题描述 || '';
+
+  // 可编辑 / 置灰规则
+  const lock = !full;
+  setDisabled($('e_type'), lock);
+  setDisabled($('e_cate'), lock);
+  setDisabled($('e_task'), lock);
+  setDisabled($('e_taskObj'), lock);
+  setDisabled($('e_taskItem'), lock);
+  setDisabled($('e_reporter'), lock);
+  setDisabled($('e_build'), lock);
+  setDisabled($('e_org'), lock);
+  setDisabled($('e_time'), lock);
+  setDisabled($('e_sub'), true);
+  setDisabled($('e_summary'), !can('问题概要'));
+  setDisabled($('e_system'), !can('所属系统'));
+  setDisabled($('e_cat'), !can('问题分类'));
+
+  // 描述富文本：仅允许编辑时启用，否则整体置灰
+  const descOn = can('问题描述');
+  const wrap = $('editorWrap');
+  wrap.classList.remove('fullscreen');
+  wrap.classList.toggle('disabled', !descOn);
+  $('e_desc').contentEditable = descOn ? 'true' : 'false';
+  wrap.querySelectorAll('.rt-tb').forEach(b => { b.disabled = !descOn; });
+
+  updateReporterClear();
+  showView('edit');
+}
+
+function editBack() {
+  if (state.from === 'detail') openDetail(state.currentId);
+  else goList();
+}
+
+function getEditValues() {
+  const cur = currentIssue();
+  if (isSmartSource(cur)) {
+    return {
+      问题概要: $('s_summary_e').value.trim(),
+      所属系统: $('s_system_e').value,
+      问题分类: $('s_cat_e').value
+    };
+  }
+  return {
+    问题类型: $('e_type').value,
+    问题类别: $('e_cate').value,
+    关联任务: $('e_task').value,
+    关联巡查对象: $('e_taskObj').value,
+    关联检查项: $('e_taskItem').value,
+    问题概要: $('e_summary').value.trim(),
+    报告人: $('e_reporter').value.trim(),
+    系统建设方式: $('e_build').value,
+    所属系统: $('e_system').value,
+    问题分类: $('e_cat').value,
+    问题所属单位: $('e_org').value,
+    二级单位: $('e_sub').value,
+    问题发现时间: $('e_time').value.trim(),
+    问题描述: $('e_desc').innerHTML.trim()
+  };
+}
+
+function saveEdit() {
+  const it = currentIssue();
+  if (!it) return;
+  const st = it.处置状态;
+  const full = st === '待核验' && !isSmartSource(it); // 仅人工巡查的「待核验」可全量编辑
+  const allowed = editableFieldsOf(st, it).slice();
+  const can = k => allowed.indexOf(k) > -1;
+  const val = getEditValues();
+
+  // 校验（仅校验当前可编辑字段）
+  if (can('问题概要') && !val.问题概要) {
+    toast('请填写问题概要', 'error');
+    (isSmartSource(it) ? $('s_summary_e') : $('e_summary')).focus();
+    return;
+  }
+  if (can('所属系统') && !val.所属系统) { toast('请选择所属系统', 'error'); return; }
+  if (can('问题分类') && !val.问题分类) { toast('请选择问题分类', 'error'); return; }
+  if (full) {
+    if (!val.报告人) { toast('请填写报告人', 'error'); $('e_reporter').focus(); return; }
+    if (!val.问题所属单位) { toast('请选择问题所属单位', 'error'); return; }
+    if (!val.问题发现时间) { toast('请填写问题发现时间', 'error'); $('e_time').focus(); return; }
+  }
+
+  const labelOf = {
+    问题类型: '问题类型', 问题类别: '问题类别', 关联任务: '关联任务',
+    问题概要: '问题概要', 报告人: '报告人', 系统建设方式: '系统建设方式',
+    所属系统: '所属系统', 问题分类: '问题分类', 问题所属单位: '问题所属单位',
+    问题发现时间: '问题发现时间', 问题描述: '问题描述'
+  };
+  // allowed 已按状态规则得出：待核验全量；待接收/待审核/申诉中4项；其余仅所属系统、问题分类
+
+  const valOf = (src, key) => {
+    if (key === '关联任务') return joinTask(src);
+    if (key === '问题描述') return plain(src.问题描述);
+    return String(src[key] == null ? '' : src[key]);
+  };
+
+  const changes = [];
+  allowed.forEach(key => {
+    const before = valOf(it, key);
+    const after = valOf(val, key);
+    if (before !== after) changes.push({ field: labelOf[key], from: before, to: after });
+  });
+
+  if (!changes.length) {
+    toast('未检测到字段变更，无需保存', 'warn');
+    return;
+  }
+
+  // 写回问题数据
+  allowed.forEach(key => {
+    if (key === '问题描述') it.问题描述 = val.问题描述;
+    else it[key] = val[key];
+  });
+
+  // 生成处置记录（字段变更内容）
+  it.records.unshift({
+    time: fmtNow(),
+    action: '编辑问题',
+    operator: currentOperator(),
+    status: it.处置状态,
+    attach: '--',
+    changes: changes
+  });
+
+  state.recPage = 1;
+  toast('保存成功，字段变更已记入问题处理记录', 'success');
+  openDetail(it.id, { highlight: true, scrollRecords: true });
+}
+
+/* =========================================================
+   核验驳回 / 撤回
+   ========================================================= */
+function openModal(title, bodyHtml, footHtml, opts) {
+  opts = opts || {};
+  $('modalBox').classList.toggle('wide', !!opts.wide);
+  $('modalTitle').textContent = title;
+  $('modalTag').innerHTML = opts.tagHTML || '';
+  $('modalFootNote').innerHTML = opts.footNote || '';
+  $('modalBody').innerHTML = bodyHtml;
+  $('modalBody').scrollTop = 0;
+  $('modalFoot').innerHTML = footHtml;
+  $('modalMask').classList.remove('hidden');
+}
+function closeModal() {
+  $('modalMask').classList.add('hidden');
+  state.verifyDraft = null;
+  state.withdrawDraft = null;
+}
+function afterKernelAction(from, id) {
+  if (from === 'detail') openDetail(id, { highlight: true, scrollRecords: true });
+  else goList();
+}
+function stepHTML(stateCls, name, badge, rows) {
+  const dot = stateCls === 'done' ? '✓' : '<span class="v-dot-inner"></span>';
+  return '<div class="v-step ' + stateCls + '">' +
+    '<div class="v-step-dot">' + dot + '</div>' +
+    '<div class="v-step-name">' + esc(name) + '</div>' +
+    '<div class="v-step-detail">' + rows.map(r =>
+      '<div class="row"><span class="label">' + esc(r[0]) + '</span><span class="val">' + esc(r[1]) + '</span></div>'
+    ).join('') + '</div>' +
+    '</div>';
+}
+function verifyFlowHTML(it) {
+  // 核验流程统一为：受检单位 → 二级单位审核 → 检查单位核验
+  const recs = it.records || [];
+  const recv = recs.find(r => r.action === '受检单位接收问题') || {};
+  const appr = recs.find(r => r.action === '二级单位审核') || {};
+  const steps = [
+    stepHTML('done', '受检单位接收问题', '已接收', [
+      ['接收人', recv.operator || it.报告人],
+      ['时间', recv.time || it.问题发现时间]
+    ]),
+    stepHTML('done', '二级单位审核', '已通过', [
+      ['审核人', appr.operator || recv.operator || it.报告人],
+      ['审核意见', (function(){ for (const b of (appr.note || [])) { if (b.t && b.t.indexOf('审核意见：') === 0) return b.t.slice(5); } return '问题属实，同意进入核验环节'; })()],
+      ['时间', appr.time || recv.time || it.问题发现时间]
+    ]),
+    stepHTML('current', '检查单位核验', '待核验', [['待核验人', '韩写6']])
+  ];
+  return '<div class="v-stepper">' + steps.join('') + '</div>';
+}
+function appealInfoOf(it) {
+  for (const r of (it.records || [])) {
+    for (const b of (r.note || [])) {
+      if (b.t && b.t.indexOf('申诉原因：') === 0) {
+        return { text: b.t.slice(5) || '--', by: r.operator || it.报告人, time: r.time || '--' };
+      }
+    }
+  }
+  return { text: '对核验结论存在异议，申请复核', by: it.报告人, time: it.问题发现时间 };
+}
+function openVerify(id, from) {
+  const it = issues.find(i => i.id === id);
+  if (!it) return;
+  if (!(it.处置状态 === '待核验' || it.处置状态 === '申诉中')) {
+    toast('仅「待核验」「申诉中」状态的问题可进行核验', 'warn');
+    return;
+  }
+  state.verifyDraft = { id: id, from: from || 'list', result: null };
+  const appeal = it.处置状态 === '申诉中' ? appealInfoOf(it) : null;
+  const atts = [
+    { name: '现场佐证照片1.png', meta: 'PNG · 256 KB', green: false },
+    { name: '现场佐证照片2.png', meta: 'PNG · 312 KB', green: true }
+  ];
+  const attHTML = '<div class="v-attgrid">' + atts.map(a =>
+    '<div class="v-attcard" onclick="toast(\'预览附件（原型演示）\', \'info\')">' +
+      '<span class="v-atticon' + (a.green ? ' g' : '') + '">' + ICON.eye + '</span>' +
+      '<div class="v-atinfo"><div class="v-attname">' + esc(a.name) + '</div><div class="v-attsize">' + esc(a.meta) + '</div></div>' +
+      '<span class="v-attact">预览</span>' +
+    '</div>'
+  ).join('') + '</div>';
+
+  const body =
+    '<div class="v-section">' +
+      '<div class="v-readonly">问题概要</div>' +
+      '<div class="v-info-box">' + esc(it.问题概要) +
+        '<div class="v-meta">问题编号：' + esc(it.问题编号) + ' · 检查单位：' + esc(it.检查单位) + ' · 发现时间：' + esc(it.问题发现时间) + '</div>' +
+      '</div>' +
+      (appeal ? (
+        '<div class="v-readonly" style="margin-top:16px">申诉原因</div>' +
+        '<div class="v-appeal">' + esc(appeal.text) +
+          '<div class="v-meta">申诉人：' + esc(appeal.by) + ' · ' + esc(appeal.time) + '</div>' +
+        '</div>'
+      ) : '') +
+      '<div style="margin-top:12px">' + attHTML + '</div>' +
+    '</div>' +
+    '<div class="v-section">' +
+      '<div class="v-title">核验流程</div>' +
+      verifyFlowHTML(it) +
+    '</div>' +
+    '<div class="v-section">' +
+      '<div class="v-title">核验结论</div>' +
+      '<div class="v-field-label" style="margin-bottom:8px"><span class="req">*</span>核验结果</div>' +
+      '<div class="v-result-cards">' +
+        '<div class="v-result-card pass" id="vCardPass" onclick="selectKernelResult(\'pass\')">' +
+          '<div class="v-result-icon">✓</div>' +
+          '<div><div class="v-result-name">核验通过</div></div>' +
+        '</div>' +
+        '<div class="v-result-card reject" id="vCardReject" onclick="selectKernelResult(\'reject\')">' +
+          '<div class="v-result-icon">✕</div>' +
+          '<div><div class="v-result-name">核验不通过</div></div>' +
+        '</div>' +
+      '</div>' +
+      '<div class="v-field-error" id="vResultError">请选择核验结果</div>' +
+      '<div class="v-field">' +
+        '<div class="v-field-label"><span class="req">*</span>核验意见</div>' +
+        '<div class="v-comment-wrap">' +
+          '<textarea class="v-comment" id="vComment" maxlength="500" placeholder="请输入核验意见" oninput="updateKernelCount()"></textarea>' +
+          '<span class="v-char-count"><span id="vCharNum">0</span>/500</span>' +
+        '</div>' +
+        '<div class="v-field-error" id="vCommentError">选择「核验不通过」时，核验意见为必填项</div>' +
+      '</div>' +
+    '</div>';
+  const foot =
+    '<button class="btn" onclick="closeModal()">取消</button>' +
+    '<button class="btn btn-primary" onclick="submitVerify()">提交核验</button>';
+  openModal('问题核验', body, foot, {
+    wide: true,
+    tagHTML: statusTag(it.处置状态)
+  });
+}
+function selectKernelResult(type) {
+  if (!state.verifyDraft) return;
+  state.verifyDraft.result = type;
+  $('vCardPass').classList.toggle('selected', type === 'pass');
+  $('vCardReject').classList.toggle('selected', type === 'reject');
+  $('vCommentError').style.display = 'none';
+  $('vComment').classList.remove('error');
+  $('vResultError').style.display = 'none';
+}
+function updateKernelCount() {
+  $('vCharNum').textContent = $('vComment').value.length;
+}
+function submitVerify() {
+  const d = state.verifyDraft;
+  if (!d) return;
+  const it = issues.find(i => i.id === d.id);
+  if (!it) return;
+  if (!d.result) {
+    $('vResultError').style.display = 'block';
+    toast('请选择核验结果', 'error');
+    return;
+  }
+  const comment = ($('vComment').value || '').trim();
+  if (d.result === 'reject' && !comment) {
+    $('vCommentError').style.display = 'block';
+    $('vComment').classList.add('error');
+    $('vComment').focus();
+    return;
+  }
+  if (d.result === 'pass') {
+    closeModal();
+    toast('核验通过分支本次未调整，原型聚焦「核验驳回 → 撤回」能力', 'info');
+    return;
+  }
+  const st = it.处置状态;
+  const now = fmtNow();
+  const op = currentOperator();
+  it.records.unshift({
+    time: now, action: '问题核验', operator: op, status: '待接收', attach: '--', result: 'reject',
+    note: [
+      { t: '核验意见：' + comment }
+    ]
+  });
+  it.rejectInfo = { prevStatus: st, reason: comment, operator: op, time: now, processed: false };
+  it.处置状态 = '待接收';
+  const from = d.from;
+  closeModal();
+  state.recPage = 1;
+  toast('已驳回并退回受检单位；受检单位处理前，研判分析人员、操作人员可撤回', 'success');
+  afterKernelAction(from, it.id);
+}
+function openWithdraw(id, from) {
+  const it = issues.find(i => i.id === id);
+  if (!isWithdrawable(it)) {
+    toast('当前问题不可撤回（仅核验驳回后退回受检单位、尚未处理的问题支持撤回）', 'warn');
+    return;
+  }
+  if (!canWithdrawRole()) {
+    toast('当前角色为「' + currentRole() + '」，仅研判分析人员、操作人员可撤回', 'warn');
+    return;
+  }
+  state.withdrawDraft = { id: id, from: from || 'list' };
+  const ri = it.rejectInfo;
+  const body =
+    '<div class="notice modal-notice">' + ICON.info +
+      '<div>该问题于 <b>' + esc(ri.time) + '</b> 由 <b>' + esc(ri.operator) + '</b> 核验驳回，核验意见：' + esc(ri.reason) + '。</div>' +
+    '</div>' +
+    '<div class="form-field">' +
+      '<div class="ff-label"><span class="req">*</span>撤回说明：</div>' +
+      '<textarea class="ipt" id="wReason" rows="3" placeholder="请输入撤回说明，将记录到问题处理记录中"></textarea>' +
+      '<div class="v-field-error" id="wError">请填写撤回说明</div>' +
+    '</div>';
+  const foot =
+    '<button class="btn" onclick="closeModal()">取消</button>' +
+    '<button class="btn btn-primary" onclick="submitWithdraw()">' + ICON.undo + '确认撤回</button>';
+  openModal('撤回核验', body, foot);
+  const ta = $('wReason');
+  if (ta) {
+    ta.addEventListener('input', () => {
+      if (ta.value.trim()) $('wError').style.display = 'none';
+    });
+    setTimeout(() => ta.focus(), 30);
+  }
+}
+function submitWithdraw() {
+  const d = state.withdrawDraft;
+  if (!d) return;
+  const it = issues.find(i => i.id === d.id);
+  if (!isWithdrawable(it)) { closeModal(); toast('当前问题不可撤回', 'warn'); return; }
+  if (!canWithdrawRole()) { closeModal(); toast('当前角色无撤回权限', 'warn'); return; }
+  const ri = it.rejectInfo;
+  const prev = withdrawTargetLabel();
+  const reason = ($('wReason').value || '').trim();
+  if (!reason) {
+    $('wError').style.display = 'block';
+    $('wReason').focus();
+    return;
+  }
+  const now = fmtNow();
+  it.records.unshift({
+    time: now, action: '撤回核验', operator: currentOperator(), status: prev, attach: '--',
+    note: [
+      { t: '撤回说明：' + reason }
+    ]
+  });
+  it.处置状态 = prev;
+  delete it.rejectInfo;
+  const from = d.from;
+  closeModal();
+  state.recPage = 1;
+  toast('撤回成功，可操作核验', 'success');
+  afterKernelAction(from, it.id);
+}
+function onRoleChange() {
+  state.role = $('roleSel').value;
+  const u = ROLE_USER[state.role] || ROLE_USER['研判分析人员'];
+  $('userAvatar').textContent = u.avatar;
+  $('userName').textContent = u.name;
+  if (state.view === 'list') renderList();
+  else if (state.view === 'detail') renderDetail();
+  toast('已切换演示角色：' + state.role + '（' + u.name + '）', 'info');
+}
+
+/* =========================================================
+   富文本工具栏
+   ========================================================= */
+function initEditor() {
+  const wrap = $('editorWrap');
+  const body = $('e_desc');
+  wrap.querySelectorAll('.rt-tb[data-cmd]').forEach(btn => {
+    btn.addEventListener('mousedown', e => {
+      if (wrap.classList.contains('disabled') || btn.disabled) return;
+      e.preventDefault();
+      const cmd = btn.dataset.cmd;
+      if (cmd === 'fullscreen') {
+        wrap.classList.toggle('fullscreen');
+        return;
+      }
+      body.focus();
+      try { document.execCommand(cmd, false, null); } catch (err) {}
+      syncEditorState();
+    });
+  });
+  body.addEventListener('keyup', syncEditorState);
+  body.addEventListener('mouseup', syncEditorState);
+  document.addEventListener('keydown', e => {
+    if (e.key !== 'Escape') return;
+    if (wrap.classList.contains('fullscreen')) wrap.classList.remove('fullscreen');
+    if (!$('modalMask').classList.contains('hidden')) closeModal();
+  });
+}
+function syncEditorState() {
+  if ($('editorWrap').classList.contains('disabled')) return;
+  const map = { bold: 'bold', italic: 'italic', underline: 'underline', justifyLeft: 'justifyLeft' };
+  document.querySelectorAll('#editorWrap .rt-tb[data-cmd]').forEach(btn => {
+    const cmd = btn.dataset.cmd;
+    if (!map[cmd]) return;
+    let on = false;
+    try { on = document.queryCommandState(cmd); } catch (err) {}
+    btn.classList.toggle('active', !!on);
+  });
+}
+
+/* =========================================================
+   初始化
+   ========================================================= */
+(function init() {
+  fillOptions($('e_type'), OPT.问题类型);
+  fillOptions($('e_cate'), OPT.问题类别);
+  fillOptions($('e_task'), OPT.关联任务);
+  fillOptions($('e_taskObj'), OPT.关联巡查对象);
+  fillOptions($('e_taskItem'), OPT.关联检查项);
+  fillOptions($('e_build'), OPT.系统建设方式);
+
+  $('q_code').addEventListener('keydown', e => { if (e.key === 'Enter') applyFilter(); });
+  $('q_summary').addEventListener('keydown', e => { if (e.key === 'Enter') applyFilter(); });
+  $('q_reporter').addEventListener('keydown', e => { if (e.key === 'Enter') applyFilter(); });
+  $('s_code').addEventListener('keydown', e => { if (e.key === 'Enter') applyFilter(); });
+  $('s_summary').addEventListener('keydown', e => { if (e.key === 'Enter') applyFilter(); });
+  $('e_reporter').addEventListener('input', updateReporterClear);
+
+  initEditor();
+  renderList();
+})();
+</script>
+
+
+</body></html>
