@@ -239,12 +239,9 @@
   .batch-btn:hover { border-color: #296cff; color: #296cff; background: #fff; }
   .batch-btn-main { background: #1d4f91; border-color: #1d4f91; color: #fff; }
   .batch-btn-main:hover { background: #17437c; border-color: #17437c; color: #fff; }
-  .batch-clear { border: 0; background: transparent; font-size: 12.5px; color: #6b7387; cursor: pointer; padding: 0 8px; height: 28px; border-radius: 4px; white-space: nowrap; transition: background-color .15s, color .15s; }
-  .batch-clear:hover { color: #296cff; background: #eef4ff; }
   .batch-btn:disabled, .batch-btn:disabled:hover { border-color: #e5e9f0; color: #a3aab8; background: #f7f8fb; cursor: not-allowed; transform: none; }
   .batch-btn-main:disabled, .batch-btn-main:disabled:hover { border-color: #e5e9f0; background: #f4f6f9; color: #a3aab8; }
-  .batch-clear:disabled, .batch-clear:disabled:hover { color: #b8bec9; background: transparent; cursor: not-allowed; }
-  .batch-btn:focus-visible, .batch-clear:focus-visible { outline: 2px solid #296cff; outline-offset: 2px; }
+  .batch-btn:focus-visible { outline: 2px solid #296cff; outline-offset: 2px; }
   .row-check { width: 14px; height: 14px; accent-color: #296cff; cursor: pointer; vertical-align: middle; }
   .data-table tbody tr.is-selected td { background: #f2f7ff; }
   .data-table tbody tr.is-selected:hover td { background: #e9f2ff; }
@@ -868,8 +865,6 @@
                     <button type="button" class="btn batch-btn" onclick="batchMisjudge('是')" disabled>标记为误判项</button>
                     <button type="button" class="btn batch-btn" onclick="batchMisjudge('否')" disabled>取消标记</button>
                   </div>
-                  <span class="batch-divider"></span>
-                  <button type="button" class="batch-clear" onclick="clearManualSelection()" disabled>清空选择</button>
                 </div>
                 <div data-page-node-id="SjVkRQe8hspTtBKz7iEJR2" class="tb-right">
                   <div data-page-node-id="XUiX4BgVOh3bmnaLHzFmIm" class="tb-btns">
@@ -1760,21 +1755,12 @@ function toggleAllManualRows(cb) {
   });
   syncManualBatchUI();
 }
-function clearManualSelection() {
-  state.manualSelected.clear();
-  document.querySelectorAll('#tbody tr[data-id]').forEach(tr => {
-    tr.classList.remove('is-selected');
-    const ck = tr.querySelector('.manual-row-check');
-    if (ck) ck.checked = false;
-  });
-  syncManualBatchUI();
-}
 function syncManualBatchUI() {
   const n = state.manualSelected.size;
   const bar = $('manualBatchBar');
   if (bar) {
     bar.classList.toggle('has-sel', n > 0);
-    bar.querySelectorAll('.batch-btn, .batch-clear').forEach(btn => { btn.disabled = n === 0; });
+    bar.querySelectorAll('.batch-btn').forEach(btn => { btn.disabled = n === 0; });
   }
   const cnt = $('manualSelCount');
   if (cnt) cnt.textContent = n;
