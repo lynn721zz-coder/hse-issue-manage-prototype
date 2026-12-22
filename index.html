@@ -657,7 +657,7 @@
             <div data-page-node-id="tICeQtszcODK4sUuFEEDyH" class="subtabs" id="listSubtabs">
               <div data-page-node-id="ifG85hHznAwefyTBzIOkDb" class="subtab" onclick="switchListTab('智能巡查')">智能巡查</div>
               <div data-page-node-id="FNZtRopQglpJHfTLwJIPlM" class="subtab active" onclick="switchListTab('人工巡查')">人工巡查</div>
-              <div data-page-node-id="ewoMbKCllrBbM4Z59fawFx" class="subtab" onclick="prototypeTip()">AI视频</div>
+              <div data-page-node-id="ewoMbKCllrBbM4Z59fawFx" class="subtab" onclick="switchListTab('AI视频')">AI视频</div>
             </div>
             <div data-page-node-id="Mm7t6w0a3K6Bcb533bTNtn" class="card filter-card">
               <div data-page-node-id="LbWBuTeR03ctN3ymY40MNP" class="filter-grid" id="filterGrid">
@@ -907,15 +907,21 @@
             </div>
 
             <div data-page-node-id="0X7Us44HP0G4hI7UJeu8FW" class="card table-card hidden" id="smartTableCard">
-              <div data-page-node-id="LMIHE5C2xrFQGzQouNJ8ns" class="table-toolbar">
+              <div data-page-node-id="LMIHE5C2xrFQGzQouNJ8ns" class="table-toolbar has-batch">
                 <div data-page-node-id="Rd8TwCLsoEC05o36MINGLO" class="tb-title">巡查问题清单</div>
+                <span data-page-node-id="Hw349EEfGDbqn58zU38kC4" class="tb-tip">目前提供近3个月及处置中的智能巡查问题清单，更多数据请点击<span data-page-node-id="kif8UV75o1cgWhsGpGI3g3" class="link" onclick="prototypeTip()">查看&gt;&gt;</span></span>
+                <div class="batch-bar" id="smartBatchBar">
+                  <div class="batch-left">
+                    <span class="batch-count">已选<b id="smartSelCount">0</b>项</span>
+                    <span class="batch-divider"></span>
+                    <button type="button" class="btn batch-btn batch-btn-main" onclick="prototypeTip()" disabled>批量核验</button>
+                  </div>
+                </div>
                 <div data-page-node-id="1VwGQrdY9Dc6hsSGqizAyf" class="tb-right">
-                  <span data-page-node-id="Hw349EEfGDbqn58zU38kC4" class="tb-tip">目前提供近3个月及处置中的智能巡查问题清单，更多数据请点击<span data-page-node-id="kif8UV75o1cgWhsGpGI3g3" class="link" onclick="prototypeTip()">查看&gt;&gt;</span></span>
                   <div data-page-node-id="tNfKt7XhrutNHTjYRA69Hv" class="tb-btns">
                     <button data-page-node-id="RfGzKzdtgee0SN3jcyuigd" class="btn btn-sm" onclick="prototypeTip()">
                       <svg data-page-node-id="7Ptp9mpLb1hAIEzSzKP1B3" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path data-page-node-id="5srFFnicGJbXGYx3bUxZ8h" d="M12 4v11"></path><path data-page-node-id="JWGPu3JfG9xJrAQeHA10DP" d="M7.5 11.5L12 16l4.5-4.5"></path><path data-page-node-id="wHXQDch2LWOMOM6NQr47mO" d="M5 20h14"></path></svg>导出
                     </button>
-                    <button data-page-node-id="KXoZyVi6MazRTdSw994o3r" class="btn btn-sm" onclick="prototypeTip()">批量核验</button>
                   </div>
                 </div>
               </div>
@@ -934,7 +940,7 @@
                 </colgroup>
                 <thead data-page-node-id="ZDQgBwizdiCZocJy7j42LE">
                   <tr data-page-node-id="QWF9nRhKREPsTiFdsxBS1f">
-                    <th data-page-node-id="HiXemmt2SafEJl8vqLeONj" class="c"><input data-page-node-id="aXhHER6NyAWydHiWG8D5eg" type="checkbox" class="row-check" title="全选" onclick="toggleAllSmartRows(this)"></th>
+                    <th data-page-node-id="HiXemmt2SafEJl8vqLeONj" class="c"><input data-page-node-id="aXhHER6NyAWydHiWG8D5eg" type="checkbox" class="row-check" id="smartCheckAll" title="全选" onclick="toggleAllSmartRows(this)"></th>
                     <th data-page-node-id="jsdGe4oPk11Q6CmUaAcCTk" class="c">序号</th>
                     <th data-page-node-id="wHm4uhvMYGrbRVQvmJgQJF">二级单位</th>
                     <th data-page-node-id="OPmzrNV27cnqOH6CArOOoE">问题所属单位</th>
@@ -1318,7 +1324,7 @@ function withdrawTargetLabel() {
       不支持修改问题描述及其余字段。 */
 const FULL_EDIT_FIELDS = ['问题类型', '问题类别', '关联任务', '问题概要', '报告人', '系统建设方式', '所属系统', '问题分类', '问题所属单位', '问题发现时间', '问题描述'];
 const MID_EDIT_STATUS = ['待接收', '待审核', '申诉中'];
-function isSmartSource(it) { return !!it && it.来源 === '智能巡查'; }
+function isSmartSource(it) { return !!it && (it.来源 === '智能巡查' || it.来源 === 'AI视频'); }
 function editableFieldsOf(status, it) {
   if (isSmartSource(it)) return ['问题概要', '所属系统', '问题分类'];
   if (status === '待核验') return FULL_EDIT_FIELDS.slice();
@@ -1326,7 +1332,7 @@ function editableFieldsOf(status, it) {
   return ['所属系统', '问题分类'];
 }
 function editTipOf(status, it) {
-  if (isSmartSource(it)) return '编辑（智能巡查问题，仅可修改问题概要、所属系统、问题分类）';
+  if (isSmartSource(it)) return '编辑（' + (it.来源 === 'AI视频' ? 'AI视频' : '智能巡查') + '问题，仅可修改问题概要、所属系统、问题分类）';
   if (status === '待核验') return '编辑（可修改全部字段）';
   return '编辑（可修改' + editableFieldsOf(status, it).join('、') + '）';
 }
@@ -1350,7 +1356,7 @@ function genRecords(issue) {
   const t0 = issue.问题发现时间;
   const st = issue.处置状态;
   const chipVerify = [{ t: '待核验人：' }, { chips: [CHIP_6] }];
-  const srcText = issue.来源 === '智能巡查' ? '智能巡查发现' : '人工巡查登记';
+  const srcText = issue.来源 === 'AI视频' ? 'AI视频发现' : (issue.来源 === '智能巡查' ? '智能巡查发现' : '人工巡查登记');
   const rec = (min, action, status, note) => ({ time: addMin(t0, min), action, operator: issue.报告人, status, attach: '--', note });
   if (st === '待接收') {
     return [
@@ -1672,6 +1678,66 @@ let issues = [
     问题分类: '承包商HSE管理系统/资质审核不规范', 问题概要: '承包商入厂培训未闭环',
     处置状态: '待审核', 问题发现时间: '2026-11-23 09:40:11', 报告人: '韩写5',
     问题描述: '巡查发现：承包商入厂培训考试未闭环即允许入厂。'
+  }),
+  mkIssue({
+    问题编号: 'SP20261212000001', 问题所属单位: '昊华气体', 所属系统: '非常规作业系统', 来源: 'AI视频',
+    二级单位: '中国昊华', 问题标签: '动火作业', 巡查层级: '中国中化总部巡查', 检查单位: '中国中化',
+    关联规则: '视频智能识别：动火作业期间监护人需全程在岗并配备灭火器材',
+    关联任务: 'AI视频-搭建-1218sp规则12', 问题生成时间: '2026-12-12 09:20:00', 问题核验人: '', 问题核验时间: '',
+    问题分类: '非常规作业系统/作业现场管理/动火作业监护缺失', 问题概要: '【AI视频】动火作业现场监护人不在岗，未按规定全程旁站监护',
+    处置状态: '待接收', 是否隐患: '是', 问题类型: '报备申请', 问题类别: '基础管理', 问题发现时间: '2026-12-12 09:20:00',
+    报告人: '韩写5', 问题核验类型: '属实问题', 系统建设方式: '统建系统', 逾期状态: '未逾期',
+    问题描述: 'AI视频识别：动火作业画面中监护人离开现场超过5分钟，未履行旁站监护职责。'
+  }),
+  mkIssue({
+    问题编号: 'SP20261212000002', 问题所属单位: '光明院', 所属系统: '非常规作业系统', 来源: 'AI视频',
+    二级单位: '中国昊华', 问题标签: '动火作业', 巡查层级: '中国中化总部巡查', 检查单位: '中国中化',
+    关联规则: '视频智能识别：作业人员须正确佩戴劳动防护用品',
+    关联任务: 'AI视频-搭建-1218sp规则12', 问题生成时间: '2026-12-12 08:45:00', 问题核验人: '韩写6', 问题核验时间: '2026-12-12 11:10:00',
+    问题分类: '非常规作业系统/作业现场管理/劳保用品穿戴不规范', 问题概要: '【AI视频】受限空间作业人员未佩戴安全带，安全防护措施不到位',
+    处置状态: '待核验', 是否隐患: '是', 问题类型: '改进建议', 问题类别: '系统应用', 问题发现时间: '2026-12-12 08:45:00',
+    报告人: '韩写5', 问题核验类型: '属实问题', 系统建设方式: '统建系统', 逾期状态: '未逾期',
+    问题描述: 'AI视频识别：受限空间作业入口画面中作业人员未系挂安全带。'
+  }),
+  mkIssue({
+    问题编号: 'SP20261211000001', 问题所属单位: '黎明化工院', 所属系统: '智能巡检系统', 来源: 'AI视频',
+    二级单位: '中国昊华', 问题标签: '巡检管理', 巡查层级: '中国中化总部巡查', 检查单位: '中国中化',
+    关联规则: '视频智能识别：重点部位巡检人员需按路线逐点打卡',
+    关联任务: 'AI视频-搭建-1218sp规则08', 问题生成时间: '2026-12-11 15:30:00', 问题核验人: '', 问题核验时间: '',
+    问题分类: '智能巡检系统/巡检记录管理/漏检点位未补检', 问题概要: '【AI视频】夜间巡检人员未按路线到达指定点位，存在漏检情况',
+    处置状态: '待审核', 是否隐患: '否', 问题类型: '改进建议', 问题类别: '基础管理', 问题发现时间: '2026-12-11 15:30:00',
+    报告人: '韩写5', 问题核验类型: '属实问题', 系统建设方式: '统建系统', 逾期状态: '未逾期',
+    问题描述: 'AI视频识别：巡检通道视频画面中未出现巡检人员经过指定点位。'
+  }),
+  mkIssue({
+    问题编号: 'SP20261211000002', 问题所属单位: '昊华气体', 所属系统: '重大危险源系统', 来源: 'AI视频',
+    二级单位: '中国昊华', 问题标签: '重大危险源', 巡查层级: '中国中化总部巡查', 检查单位: '中国中化',
+    关联规则: '视频智能识别：重大危险源区域人员出入需完成登记并穿戴定位设备',
+    关联任务: 'AI视频-搭建-1218sp规则15', 问题生成时间: '2026-12-11 10:05:00', 问题核验人: '韩写6', 问题核验时间: '2026-12-11 11:40:00',
+    问题分类: '重大危险源系统/现场管理/人员出入未登记', 问题概要: '【AI视频】重大危险源区域有人员进入，未按管理要求完成出入登记',
+    处置状态: '整改中', 是否隐患: '是', 问题类型: '改进建议', 问题类别: '基础管理', 问题发现时间: '2026-12-11 10:05:00',
+    报告人: '韩写5', 问题核验类型: '属实问题', 系统建设方式: '统建系统', 逾期状态: '未逾期',
+    问题描述: 'AI视频识别：重大危险源罐区入口画面中有人员进入，门禁登记记录为空。'
+  }),
+  mkIssue({
+    问题编号: 'SP20261210000001', 问题所属单位: '沈阳橡胶院', 所属系统: '承包商HSE管理系统', 来源: 'AI视频',
+    二级单位: '中国昊华', 问题标签: '承包商管理', 巡查层级: '中国中化总部巡查', 检查单位: '中国中化',
+    关联规则: '视频智能识别：承包商作业人员入厂需持有效证件并接受入厂教育',
+    关联任务: 'AI视频-搭建-1218sp规则05', 问题生成时间: '2026-12-10 14:15:00', 问题核验人: '韩写6', 问题核验时间: '2026-12-10 16:00:00',
+    问题分类: '承包商HSE管理系统/资质审核不规范/人员证件过期', 问题概要: '【AI视频】承包商作业人员证件已过期，仍进入厂区开展作业',
+    处置状态: '已整改', 是否隐患: '否', 问题类型: '改进建议', 问题类别: '系统应用', 问题发现时间: '2026-12-10 14:15:00',
+    报告人: '韩写5', 问题核验类型: '属实问题', 系统建设方式: '统建系统', 逾期状态: '未逾期',
+    问题描述: 'AI视频识别：门岗画面中承包商人员出示证件已超过有效期。'
+  }),
+  mkIssue({
+    问题编号: 'SP20261210000002', 问题所属单位: '昊华气体', 所属系统: '双重预防系统', 来源: 'AI视频',
+    二级单位: '中国昊华', 问题标签: '隐患排查', 巡查层级: '中国中化总部巡查', 检查单位: '中国中化',
+    关联规则: '视频智能识别：生产现场排查发现隐患后需及时设置警戒并整改闭环',
+    关联任务: 'AI视频-搭建-1218sp规则21', 问题生成时间: '2026-12-10 09:35:00', 问题核验人: '韩写6', 问题核验时间: '2026-12-10 10:50:00',
+    问题分类: '双重预防系统/隐患排查治理/现场隐患未及时处置', 问题概要: '【AI视频】作业现场物料堆放占用消防通道，隐患未及时清理整改',
+    处置状态: '已销项', 是否隐患: '是', 问题类型: '改进建议', 问题类别: '基础管理', 问题发现时间: '2026-12-10 09:35:00',
+    报告人: '韩写5', 问题核验类型: '属实问题', 系统建设方式: '统建系统', 逾期状态: '未逾期',
+    问题描述: 'AI视频识别：车间消防通道画面中堆放物料，通道被占用。'
   })
 ];
 
@@ -1694,7 +1760,9 @@ const state = {
   verifyDraft: null,
   withdrawDraft: null,
   manualSelected: new Set(),
-  manualRows: []
+  manualRows: [],
+  smartSelected: new Set(),
+  smartRows: []
 };
 const currentIssue = () => issues.find(i => i.id === state.currentId);
 
@@ -1823,7 +1891,10 @@ function showView(name) {
 /* =========================================================
    列表页
    ========================================================= */
-function isSmartTab() { return (state.listTab || '人工巡查') === '智能巡查'; }
+function isSmartTab() {
+  const t = state.listTab || '人工巡查';
+  return t === '智能巡查' || t === 'AI视频';
+}
 
 function toggleFilterExpand() {
   state.expanded = !state.expanded;
@@ -1835,7 +1906,7 @@ function toggleFilterExpand() {
 
 function readFilter(tab) {
   tab = tab || state.listTab || '人工巡查';
-  if (tab === '智能巡查') {
+  if (tab === '智能巡查' || tab === 'AI视频') {
     return {
       org: $('s_org').value, sub: $('s_sub').checked, code: $('s_code').value.trim(),
       check: $('s_check').value, summary: $('s_summary').value.trim(), status: $('s_status').value,
@@ -1855,6 +1926,7 @@ function applyFilter() {
   state.applied = readFilter();
   state.page = 1;
   state.manualSelected.clear();
+  state.smartSelected.clear();
   renderList();
 }
 function resetFilter() {
@@ -1872,6 +1944,7 @@ function resetFilter() {
   state.applied = readFilter();
   state.page = 1;
   state.manualSelected.clear();
+  state.smartSelected.clear();
   renderList();
 }
 
@@ -1943,10 +2016,11 @@ function renderList() {
   $('tableCardManual').classList.toggle('hidden', smart);
   $('smartTableCard').classList.toggle('hidden', !smart);
 
+  const tabName = state.listTab === 'AI视频' ? 'AI视频' : '智能巡查';
   const tipEl = document.querySelector('#tableCardManual .tb-tip');
-  if (tipEl && tipEl.firstChild) tipEl.firstChild.nodeValue = smart ? '目前提供近3个月及处置中的智能巡查问题清单，更多数据请点击' : '目前提供近半年及处置中的巡查问题清单，更多数据请点击';
+  if (tipEl && tipEl.firstChild) tipEl.firstChild.nodeValue = smart ? '目前提供近3个月及处置中的' + tabName + '问题清单，更多数据请点击' : '目前提供近半年及处置中的巡查问题清单，更多数据请点击';
   const smartTipEl = document.querySelector('#smartTableCard .tb-tip');
-  if (smartTipEl && smartTipEl.firstChild) smartTipEl.firstChild.nodeValue = '目前提供近3个月及处置中的智能巡查问题清单，更多数据请点击';
+  if (smartTipEl && smartTipEl.firstChild) smartTipEl.firstChild.nodeValue = '目前提供近3个月及处置中的' + tabName + '问题清单，更多数据请点击';
 
   const list = getFiltered();
   const total = list.length;
@@ -1957,13 +2031,18 @@ function renderList() {
 
   if (smart) {
     const tbody = $('smartTbody');
+    state.smartRows = rows.map(it => it.id);
+    const smartIdSet = new Set(state.smartRows);
+    [...state.smartSelected].forEach(id => { if (!smartIdSet.has(id)) state.smartSelected.delete(id); });
     if (!rows.length) {
       tbody.innerHTML = '<tr class="empty-row"><td colspan="10">暂无符合条件的问题数据</td></tr>';
     } else {
       tbody.innerHTML = rows.map((it, idx) => {
         const summary = esc(it.问题概要);
-        return '<tr>' +
-          '<td class="c"><input type="checkbox" class="row-check"></td>' +
+        const picked = state.smartSelected.has(it.id);
+        return '<tr data-id="' + esc(it.id) + '"' + (picked ? ' class="is-selected"' : '') + '>' +
+          '<td class="c"><input type="checkbox" class="row-check smart-row-check"' + (picked ? ' checked' : '') +
+            ' onclick="toggleSmartRow(\'' + it.id + '\', this.checked)"></td>' +
           '<td class="c">' + (start + idx + 1) + '</td>' +
           '<td class="ellip" title="' + esc(it.二级单位 || '中国昊华') + '">' + esc(it.二级单位 || '中国昊华') + '</td>' +
           '<td class="ellip" title="' + esc(it.问题所属单位) + '">' + esc(it.问题所属单位) + '</td>' +
@@ -1976,6 +2055,7 @@ function renderList() {
           '</tr>';
       }).join('');
     }
+    syncSmartBatchUI();
     renderPager($('smartPagination'), total, pages);
     return;
   }
@@ -2008,13 +2088,47 @@ function renderList() {
   renderPager($('pagination'), total, pages);
 }
 function toggleAllSmartRows(cb) {
-  document.querySelectorAll('#smartTbody .row-check').forEach(el => { el.checked = cb.checked; });
+  const ids = state.smartRows || [];
+  state.smartSelected.clear();
+  if (cb.checked) ids.forEach(id => state.smartSelected.add(id));
+  document.querySelectorAll('#smartTbody tr[data-id]').forEach(tr => {
+    const id = tr.getAttribute('data-id');
+    const on = state.smartSelected.has(id);
+    tr.classList.toggle('is-selected', on);
+    const ck = tr.querySelector('.smart-row-check');
+    if (ck) ck.checked = on;
+  });
+  syncSmartBatchUI();
+}
+function toggleSmartRow(id, checked) {
+  if (checked) state.smartSelected.add(id); else state.smartSelected.delete(id);
+  const tr = document.querySelector('#smartTbody tr[data-id="' + id + '"]');
+  if (tr) tr.classList.toggle('is-selected', checked);
+  syncSmartBatchUI();
+}
+function syncSmartBatchUI() {
+  const n = state.smartSelected.size;
+  const bar = $('smartBatchBar');
+  if (bar) {
+    bar.classList.toggle('has-sel', n > 0);
+    bar.querySelectorAll('.batch-btn').forEach(btn => { btn.disabled = n === 0; });
+  }
+  const cnt = $('smartSelCount');
+  if (cnt) cnt.textContent = n;
+  const all = $('smartCheckAll');
+  if (all) {
+    const ids = state.smartRows || [];
+    const picked = ids.filter(id => state.smartSelected.has(id)).length;
+    all.checked = ids.length > 0 && picked === ids.length;
+    all.indeterminate = picked > 0 && picked < ids.length;
+  }
 }
 function goPage(p) {
   const total = getFiltered().length;
   const pages = Math.max(1, Math.ceil(total / state.pageSize));
   state.page = Math.min(Math.max(1, p), pages);
   state.manualSelected.clear();
+  state.smartSelected.clear();
   renderList();
 }
 function jumpPage(v) {
@@ -2025,22 +2139,24 @@ function changePageSize(v) {
   state.pageSize = parseInt(v, 10) || 10;
   state.page = 1;
   state.manualSelected.clear();
+  state.smartSelected.clear();
   renderList();
 }
 
 function switchListTab(tab) {
-  if (tab !== '智能巡查' && tab !== '人工巡查') return;
+  if (tab !== '智能巡查' && tab !== '人工巡查' && tab !== 'AI视频') return;
   state.listTab = tab;
   state.page = 1;
   state.expanded = false;
   state.manualSelected.clear();
+  state.smartSelected.clear();
   document.querySelectorAll('#listSubtabs .subtab').forEach(el => {
     el.classList.toggle('active', el.textContent.trim() === tab);
   });
   // 切换来源后按该来源的默认筛选条件重置
   ['filterGrid', 'smartFilterGrid'].forEach(id => $(id).classList.remove('expanded'));
   ['btnExpand', 'sBtnExpand'].forEach(id => $(id).classList.remove('open'));
-  if (tab === '智能巡查') {
+  if (tab === '智能巡查' || tab === 'AI视频') {
     $('s_org').value = '中国中化';
     $('s_sub').checked = true;
     ['s_code', 's_summary'].forEach(id => $(id).value = '');
