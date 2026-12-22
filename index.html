@@ -1801,21 +1801,16 @@ function misjudgeTag(it) {
     ' onclick="openMisjudgeConfirm(\'' + it.id + '\')">' +
     '<span class="mj-knob"></span><span class="mj-txt">' + (yes ? '是' : '否') + '</span></button>';
 }
-/* 误判项单条 / 批量标记均需二次确认并填写备注（必填），确认后写入处理记录 */
+/* 误判项单条 / 批量标记均需二次确认，备注选填，确认后写入处理记录 */
 function misjudgeConfirmBody() {
   return '<div class="form-field">' +
-      '<div class="ff-label"><span class="req">*</span>备注：</div>' +
-      '<textarea class="ipt" id="mjReason" rows="3" aria-required="true" aria-describedby="mjError" placeholder="请填写备注，将记录到问题处理记录中"></textarea>' +
-      '<div class="v-field-error" id="mjError" role="alert">请填写备注</div>' +
+      '<div class="ff-label">备注（选填）：</div>' +
+      '<textarea class="ipt" id="mjReason" rows="3" placeholder="可填写备注，将记录到问题处理记录中"></textarea>' +
     '</div>';
 }
 function bindMisjudgeReason() {
   const ta = $('mjReason');
-  if (!ta) return;
-  ta.addEventListener('input', () => {
-    if (ta.value.trim() && $('mjError')) $('mjError').style.display = 'none';
-  });
-  setTimeout(() => ta.focus(), 30);
+  if (ta) setTimeout(() => ta.focus(), 30);
 }
 function openMisjudgeConfirm(id) {
   const it = issues.find(i => i.id === id);
@@ -1833,11 +1828,6 @@ function submitMisjudge() {
   const d = state.misjudgeDraft;
   if (!d) return;
   const reason = ($('mjReason')?.value || '').trim();
-  if (!reason) {
-    const e = $('mjError'); if (e) e.style.display = 'block';
-    const ta = $('mjReason'); if (ta) ta.focus();
-    return;
-  }
   const ids = d.mode === 'batch' ? (d.ids || []) : [d.id];
   const now = fmtNow();
   let changed = 0;
@@ -1849,7 +1839,7 @@ function submitMisjudge() {
     it.records.unshift({
       time: now, action: d.target === '是' ? '标记为误判项' : '取消误判项标记',
       operator: currentOperator(), status: it.处置状态, attach: '--',
-      note: [{ t: '备注：' + reason }]
+      note: [{ t: reason ? '备注：' + reason : '备注：未填写' }]
     });
     changed++;
   });
