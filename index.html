@@ -219,28 +219,31 @@
   .tb-tip .link { color: #296cff; cursor: pointer; }
   .tb-tip .link:hover { text-decoration: underline; }
   .tb-btns { display: flex; align-items: center; gap: 8px; margin-left: 6px; }
-  .table-toolbar.has-batch { flex-wrap: nowrap; container-type: inline-size; container-name: manual-toolbar; }
-  @container manual-toolbar (max-width: 1110px) {
+  .table-toolbar.has-batch { flex-wrap: nowrap; gap: 10px; container-type: inline-size; container-name: manual-toolbar; }
+  .table-toolbar.has-batch .tb-right { margin-left: 0; flex-wrap: nowrap; }
+  .table-toolbar.has-batch .tb-btns { margin-left: 0; }
+  @container manual-toolbar (max-width: 1100px) {
     .tb-tip { display: none; }
   }
   .batch-bar {
-    display: flex; align-items: center; gap: 6px; flex: 0 0 auto;
-    height: 30px; padding: 0 4px 0 10px; box-sizing: border-box;
-    background: #f2f7ff; border: 1px solid #cfe0ff; border-radius: 4px;
+    display: flex; align-items: center; gap: 4px; flex: 0 0 auto; margin-left: auto;
+    height: 30px;
   }
   .batch-left { display: flex; align-items: center; gap: 6px; flex-wrap: nowrap; }
-  .batch-count { font-size: 12.5px; color: #3a578f; white-space: nowrap; line-height: 1; }
-  .batch-count b { color: #1d4f91; font-weight: 600; font-size: 13px; margin: 0 2px; }
-  .batch-divider { width: 1px; height: 14px; background: #cfe0ff; flex-shrink: 0; margin: 0 1px; }
-  .batch-btn { height: 24px; padding: 0 9px; font-size: 12px; border-color: #b9cdf7; color: #1d4f91; background: #fff; }
+  .batch-count { font-size: 12.5px; color: #9aa3b5; white-space: nowrap; line-height: 1; transition: color .15s; }
+  .batch-count b { color: #7c8699; font-weight: 600; font-size: 13px; margin: 0 2px; transition: color .15s; }
+  .batch-bar.has-sel .batch-count { color: #3a578f; }
+  .batch-bar.has-sel .batch-count b { color: #1d4f91; }
+  .batch-divider { width: 1px; height: 14px; background: #e3e7ef; flex-shrink: 0; margin: 0 4px; }
+  .batch-btn { height: 30px; padding: 0 12px; font-size: 12.5px; border-color: #dcdfe6; color: #3a4152; background: #fff; }
   .batch-btn:hover { border-color: #296cff; color: #296cff; background: #fff; }
   .batch-btn-main { background: #1d4f91; border-color: #1d4f91; color: #fff; }
   .batch-btn-main:hover { background: #17437c; border-color: #17437c; color: #fff; }
-  .batch-clear { border: 0; background: transparent; font-size: 12px; color: #6b7387; cursor: pointer; padding: 0 6px; height: 24px; border-radius: 4px; white-space: nowrap; transition: background-color .15s, color .15s; }
-  .batch-clear:hover { color: #296cff; background: #e5efff; }
-  .batch-btn:disabled, .batch-btn:disabled:hover { border-color: #b9cdf7; color: #1d4f91; background: #fff; opacity: .45; cursor: not-allowed; transform: none; }
-  .batch-btn-main:disabled, .batch-btn-main:disabled:hover { border-color: #1d4f91; background: #1d4f91; color: #fff; }
-  .batch-clear:disabled, .batch-clear:disabled:hover { color: #9aa3b5; background: transparent; opacity: .55; cursor: not-allowed; }
+  .batch-clear { border: 0; background: transparent; font-size: 12.5px; color: #6b7387; cursor: pointer; padding: 0 8px; height: 28px; border-radius: 4px; white-space: nowrap; transition: background-color .15s, color .15s; }
+  .batch-clear:hover { color: #296cff; background: #eef4ff; }
+  .batch-btn:disabled, .batch-btn:disabled:hover { border-color: #e5e9f0; color: #a3aab8; background: #f7f8fb; cursor: not-allowed; transform: none; }
+  .batch-btn-main:disabled, .batch-btn-main:disabled:hover { border-color: #e5e9f0; background: #f4f6f9; color: #a3aab8; }
+  .batch-clear:disabled, .batch-clear:disabled:hover { color: #b8bec9; background: transparent; cursor: not-allowed; }
   .batch-btn:focus-visible, .batch-clear:focus-visible { outline: 2px solid #296cff; outline-offset: 2px; }
   .row-check { width: 14px; height: 14px; accent-color: #296cff; cursor: pointer; vertical-align: middle; }
   .data-table tbody tr.is-selected td { background: #f2f7ff; }
@@ -856,6 +859,7 @@
           <div data-page-node-id="jthJZ3wlsLAwLFVUCaRaoU" id="tableCardManual" class="card table-card">
               <div data-page-node-id="uPvHwHAqUBBz3bmWLENlzF" class="table-toolbar has-batch">
                 <div data-page-node-id="Sse7vL0KDqR4iTxF4gUKKq" class="tb-title">巡查问题清单</div>
+                <span data-page-node-id="2jCaxJ0UBBVWskpljcKVO6" class="tb-tip">目前提供近半年及处置中的人工巡查问题清单，更多数据请点击<span data-page-node-id="KF0h7bgub2jJjJb4JurH2j" class="link" onclick="prototypeTip()">查看&gt;&gt;</span></span>
                 <div class="batch-bar" id="manualBatchBar">
                   <div class="batch-left">
                     <span class="batch-count">已选<b id="manualSelCount">0</b>项</span>
@@ -868,7 +872,6 @@
                   <button type="button" class="batch-clear" onclick="clearManualSelection()" disabled>清空选择</button>
                 </div>
                 <div data-page-node-id="SjVkRQe8hspTtBKz7iEJR2" class="tb-right">
-                  <span data-page-node-id="2jCaxJ0UBBVWskpljcKVO6" class="tb-tip">目前提供近半年及处置中的人工巡查问题清单，更多数据请点击<span data-page-node-id="KF0h7bgub2jJjJb4JurH2j" class="link" onclick="prototypeTip()">查看&gt;&gt;</span></span>
                   <div data-page-node-id="XUiX4BgVOh3bmnaLHzFmIm" class="tb-btns">
                     <button data-page-node-id="46d8JanRFf5XxEJWU5XECF" class="btn btn-sm" onclick="prototypeTip()">
                       <svg data-page-node-id="8ppYi06FbzUQkOLsennfKM" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path data-page-node-id="AAM7nb3Z6yNAkYrUO3y80O" d="M12 4v11"></path><path data-page-node-id="30nMMpNOCGVExHAvTOi2mr" d="M7.5 11.5L12 16l4.5-4.5"></path><path data-page-node-id="sLNPTa1IwubUUzHAnzPOHA" d="M5 20h14"></path></svg>导出
@@ -1769,7 +1772,10 @@ function clearManualSelection() {
 function syncManualBatchUI() {
   const n = state.manualSelected.size;
   const bar = $('manualBatchBar');
-  if (bar) bar.querySelectorAll('.batch-btn, .batch-clear').forEach(btn => { btn.disabled = n === 0; });
+  if (bar) {
+    bar.classList.toggle('has-sel', n > 0);
+    bar.querySelectorAll('.batch-btn, .batch-clear').forEach(btn => { btn.disabled = n === 0; });
+  }
   const cnt = $('manualSelCount');
   if (cnt) cnt.textContent = n;
   const all = $('manualCheckAll');
