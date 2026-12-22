@@ -1802,14 +1802,8 @@ function misjudgeTag(it) {
     '<span class="mj-knob"></span><span class="mj-txt">' + (yes ? '是' : '否') + '</span></button>';
 }
 /* 误判项单条 / 批量标记均需二次确认并填写备注（必填），确认后写入处理记录 */
-function misjudgeConfirmBody(target, count, label) {
-  const from = target === '是' ? '否' : '是';
-  const scope = count > 1 ? '所选的 <b>' + count + '</b> 个问题' : '编号为 <b>' + esc(label || '') + '</b> 的问题';
-  return '<div class="notice modal-notice">' + ICON.info +
-      '<div>即将把' + scope + '，将其「是否为误判项」由「<b>' + from + '</b>」改为「<b>' + target + '</b>」。' +
-      '误判项标记仅由人工维护，确认后本操作将记入问题处理记录。</div>' +
-    '</div>' +
-    '<div class="form-field">' +
+function misjudgeConfirmBody() {
+  return '<div class="form-field">' +
       '<div class="ff-label"><span class="req">*</span>备注：</div>' +
       '<textarea class="ipt" id="mjReason" rows="3" aria-required="true" aria-describedby="mjError" placeholder="请填写备注，将记录到问题处理记录中"></textarea>' +
       '<div class="v-field-error" id="mjError" role="alert">请填写备注</div>' +
@@ -1832,7 +1826,7 @@ function openMisjudgeConfirm(id) {
   const foot = '<button type="button" class="btn" onclick="closeModal()">取消</button>' +
     '<button type="button" class="btn btn-primary" onclick="submitMisjudge()">' +
       (target === '是' ? ICON.checkCircle : ICON.undo) + (target === '是' ? '确认标记' : '确认取消') + '</button>';
-  openModal(title, misjudgeConfirmBody(target, 1, it.问题编号), foot);
+  openModal(title, misjudgeConfirmBody(), foot);
   bindMisjudgeReason();
 }
 function submitMisjudge() {
@@ -1916,7 +1910,7 @@ function batchMisjudge(val) {
   const foot = '<button type="button" class="btn" onclick="closeModal()">取消</button>' +
     '<button type="button" class="btn btn-primary" onclick="submitMisjudge()">' +
       (target === '是' ? ICON.checkCircle : ICON.undo) + (target === '是' ? '确认标记' : '确认取消') + '</button>';
-  openModal(title, misjudgeConfirmBody(target, ids.length), foot);
+  openModal(title, misjudgeConfirmBody(), foot);
   bindMisjudgeReason();
 }
 function $(id) { return document.getElementById(id); }
