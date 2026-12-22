@@ -162,6 +162,8 @@
   .tag.st-待审核 { background: #e6f7f4; color: #12a594; }
   .tag.st-已整改 { background: #e8f6e2; color: #3fae3f; }
   .tag.st-已销项 { background: #ededed; color: #8c8c8c; }
+  .tag.mj-yes { background: #fdeceb; color: #e0483a; }
+  .tag.mj-no { background: #f2f3f6; color: #8a92a3; }
   .mj-switch {
     position: relative; display: inline-flex; align-items: center; width: 44px; height: 22px;
     padding: 0; border: 0; border-radius: 11px; background: #c3c9d4; cursor: pointer;
@@ -1419,7 +1421,7 @@ function mkIssue(o) {
     检查单位: '', 报告人: '韩写6', 问题发现时间: '',
     逾期状态: '未逾期', 问题核验类型: '误判问题', 系统建设方式: '自建系统',
     问题描述: '', 改进提升建议: '', 附件: '', 是否隐患: '否',
-    是否误判项: '否',
+    是否误判项: '否', 误判项备注: '',
     来源: '人工巡查'
   }, o);
   issue.id = issue.问题编号;
@@ -1791,6 +1793,10 @@ function isMisjudgeItem(it) {
   // 是否为误判项一律由人工手动标记（是/否），不做任何自动判定
   return !!it && it.是否误判项 === '是';
 }
+function misjudgeTagView(it) {
+  const yes = isMisjudgeItem(it);
+  return '<span class="tag ' + (yes ? 'mj-yes' : 'mj-no') + '"><i class="dot"></i>' + (yes ? '是' : '否') + '</span>';
+}
 function misjudgeTag(it) {
   const yes = isMisjudgeItem(it);
   const hint = yes ? '点击取消误判项标记（需二次确认并填写备注）' : '点击标记为误判项（需二次确认并填写备注）';
@@ -1830,6 +1836,7 @@ function submitMisjudge() {
   closeModal();
   if (!it) return;
   it.是否误判项 = d.target;
+  it.误判项备注 = reason || '未填写';
   it.records.unshift({
     time: fmtNow(), action: d.target === '是' ? '标记为误判项' : '取消误判项标记',
     operator: currentOperator(), status: it.处置状态, attach: '--',
@@ -2228,7 +2235,9 @@ function smartDetailInfoHTML(it) {
     ['问题生成时间', esc(it.问题生成时间 || it.问题发现时间 || '--')],
     ['问题核验人', esc(it.问题核验人 || '--')],
     ['问题核验时间', esc(it.问题核验时间 || '--')],
-    ['逾期状态', esc(it.逾期状态 || '未逾期')]
+    ['逾期状态', esc(it.逾期状态 || '未逾期')],
+    ['是否为误判项', misjudgeTagView(it)],
+    ['备注', esc(it.误判项备注 || '未填写'), 'full']
   ];
   return items.map(([lb, val, type]) => {
     const cls = 'info-item' + (type ? ' full' : '');
@@ -2254,9 +2263,11 @@ function detailInfoHTML(it) {
     ['问题发现时间', esc(it.问题发现时间)],
     ['逾期状态', esc(it.逾期状态)],
     ['问题核验类型', esc(it.问题核验类型)],
+    ['是否为误判项', misjudgeTagView(it)],
     ['系统建设方式', esc(it.系统建设方式)],
     ['问题描述', it.问题描述 || '', 'full rich'],
     ['改进提升建议', esc(it.改进提升建议 || ''), 'full'],
+    ['备注', esc(it.误判项备注 || '未填写'), 'full'],
     ['附件', esc(it.附件 || ''), 'full']
   ];
   return items.map(([lb, val, type]) => {
