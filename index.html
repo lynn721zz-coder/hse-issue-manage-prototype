@@ -1810,9 +1810,9 @@ function misjudgeConfirmBody(target, count, label) {
       '误判项标记仅由人工维护，确认后本操作将记入问题处理记录。</div>' +
     '</div>' +
     '<div class="form-field">' +
-      '<div class="ff-label"><span class="req">*</span>操作备注：</div>' +
-      '<textarea class="ipt" id="mjReason" rows="3" aria-required="true" aria-describedby="mjError" placeholder="请填写标记原因，将记录到问题处理记录中"></textarea>' +
-      '<div class="v-field-error" id="mjError" role="alert">请填写操作备注</div>' +
+      '<div class="ff-label"><span class="req">*</span>备注：</div>' +
+      '<textarea class="ipt" id="mjReason" rows="3" aria-required="true" aria-describedby="mjError" placeholder="请填写备注，将记录到问题处理记录中"></textarea>' +
+      '<div class="v-field-error" id="mjError" role="alert">请填写备注</div>' +
     '</div>';
 }
 function bindMisjudgeReason() {
@@ -1855,7 +1855,7 @@ function submitMisjudge() {
     it.records.unshift({
       time: now, action: d.target === '是' ? '标记为误判项' : '取消误判项标记',
       operator: currentOperator(), status: it.处置状态, attach: '--',
-      note: [{ t: '操作备注：' + reason }]
+      note: [{ t: '备注：' + reason }]
     });
     changed++;
   });
