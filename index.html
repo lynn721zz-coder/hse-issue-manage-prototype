@@ -2819,21 +2819,15 @@ function openWithdraw(id, from) {
       '<div>该问题于 <b>' + esc(ri.time) + '</b> 由 <b>' + esc(ri.operator) + '</b> 核验驳回，核验意见：' + esc(ri.reason) + '。</div>' +
     '</div>' +
     '<div class="form-field">' +
-      '<div class="ff-label"><span class="req">*</span>撤回说明：</div>' +
-      '<textarea class="ipt" id="wReason" rows="3" placeholder="请输入撤回说明，将记录到问题处理记录中"></textarea>' +
-      '<div class="v-field-error" id="wError">请填写撤回说明</div>' +
+      '<div class="ff-label">撤回说明（选填）：</div>' +
+      '<textarea class="ipt" id="wReason" rows="3" placeholder="可填写撤回说明，将记录到问题处理记录中"></textarea>' +
     '</div>';
   const foot =
     '<button class="btn" onclick="closeModal()">取消</button>' +
     '<button class="btn btn-primary" onclick="submitWithdraw()">' + ICON.undo + '确认撤回</button>';
   openModal('撤回核验', body, foot);
   const ta = $('wReason');
-  if (ta) {
-    ta.addEventListener('input', () => {
-      if (ta.value.trim()) $('wError').style.display = 'none';
-    });
-    setTimeout(() => ta.focus(), 30);
-  }
+  if (ta) setTimeout(() => ta.focus(), 30);
 }
 function submitWithdraw() {
   const d = state.withdrawDraft;
@@ -2844,16 +2838,11 @@ function submitWithdraw() {
   const ri = it.rejectInfo;
   const prev = withdrawTargetLabel();
   const reason = ($('wReason').value || '').trim();
-  if (!reason) {
-    $('wError').style.display = 'block';
-    $('wReason').focus();
-    return;
-  }
   const now = fmtNow();
   it.records.unshift({
     time: now, action: '撤回核验', operator: currentOperator(), status: prev, attach: '--',
     note: [
-      { t: '撤回说明：' + reason }
+      { t: reason ? '撤回说明：' + reason : '撤回说明：未填写' }
     ]
   });
   it.处置状态 = prev;
