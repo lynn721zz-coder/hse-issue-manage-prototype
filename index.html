@@ -219,20 +219,24 @@
   .tb-tip .link { color: #296cff; cursor: pointer; }
   .tb-tip .link:hover { text-decoration: underline; }
   .tb-btns { display: flex; align-items: center; gap: 8px; margin-left: 6px; }
+  .table-toolbar.has-batch { flex-wrap: nowrap; container-type: inline-size; container-name: manual-toolbar; }
+  @container manual-toolbar (max-width: 1110px) {
+    .tb-tip { display: none; }
+  }
   .batch-bar {
-    display: flex; align-items: center; justify-content: space-between; gap: 12px;
-    min-height: 40px; padding: 6px 12px; margin-bottom: 10px; box-sizing: border-box;
+    display: flex; align-items: center; gap: 6px; flex: 0 0 auto;
+    height: 30px; padding: 0 4px 0 10px; box-sizing: border-box;
     background: #f2f7ff; border: 1px solid #cfe0ff; border-radius: 4px;
   }
-  .batch-left { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
-  .batch-count { font-size: 13px; color: #3a578f; white-space: nowrap; line-height: 1; }
-  .batch-count b { color: #1d4f91; font-weight: 600; font-size: 14px; margin: 0 3px; }
-  .batch-divider { width: 1px; height: 16px; background: #cfe0ff; flex-shrink: 0; margin: 0 2px; }
-  .batch-btn { height: 28px; padding: 0 12px; font-size: 12.5px; border-color: #b9cdf7; color: #1d4f91; background: #fff; }
+  .batch-left { display: flex; align-items: center; gap: 6px; flex-wrap: nowrap; }
+  .batch-count { font-size: 12.5px; color: #3a578f; white-space: nowrap; line-height: 1; }
+  .batch-count b { color: #1d4f91; font-weight: 600; font-size: 13px; margin: 0 2px; }
+  .batch-divider { width: 1px; height: 14px; background: #cfe0ff; flex-shrink: 0; margin: 0 1px; }
+  .batch-btn { height: 24px; padding: 0 9px; font-size: 12px; border-color: #b9cdf7; color: #1d4f91; background: #fff; }
   .batch-btn:hover { border-color: #296cff; color: #296cff; background: #fff; }
   .batch-btn-main { background: #1d4f91; border-color: #1d4f91; color: #fff; }
   .batch-btn-main:hover { background: #17437c; border-color: #17437c; color: #fff; }
-  .batch-clear { border: 0; background: transparent; font-size: 12.5px; color: #6b7387; cursor: pointer; padding: 0 8px; height: 28px; border-radius: 4px; white-space: nowrap; transition: background-color .15s, color .15s; }
+  .batch-clear { border: 0; background: transparent; font-size: 12px; color: #6b7387; cursor: pointer; padding: 0 6px; height: 24px; border-radius: 4px; white-space: nowrap; transition: background-color .15s, color .15s; }
   .batch-clear:hover { color: #296cff; background: #e5efff; }
   .batch-btn:disabled, .batch-btn:disabled:hover { border-color: #b9cdf7; color: #1d4f91; background: #fff; opacity: .45; cursor: not-allowed; transform: none; }
   .batch-btn-main:disabled, .batch-btn-main:disabled:hover { border-color: #1d4f91; background: #1d4f91; color: #fff; }
@@ -850,8 +854,19 @@
           </div>
 
           <div data-page-node-id="jthJZ3wlsLAwLFVUCaRaoU" id="tableCardManual" class="card table-card">
-              <div data-page-node-id="uPvHwHAqUBBz3bmWLENlzF" class="table-toolbar">
+              <div data-page-node-id="uPvHwHAqUBBz3bmWLENlzF" class="table-toolbar has-batch">
                 <div data-page-node-id="Sse7vL0KDqR4iTxF4gUKKq" class="tb-title">巡查问题清单</div>
+                <div class="batch-bar" id="manualBatchBar">
+                  <div class="batch-left">
+                    <span class="batch-count">已选<b id="manualSelCount">0</b>项</span>
+                    <span class="batch-divider"></span>
+                    <button type="button" class="btn batch-btn batch-btn-main" onclick="prototypeTip()" disabled>批量核验</button>
+                    <button type="button" class="btn batch-btn" onclick="batchMisjudge('是')" disabled>标记为误判项</button>
+                    <button type="button" class="btn batch-btn" onclick="batchMisjudge('否')" disabled>取消标记</button>
+                  </div>
+                  <span class="batch-divider"></span>
+                  <button type="button" class="batch-clear" onclick="clearManualSelection()" disabled>清空选择</button>
+                </div>
                 <div data-page-node-id="SjVkRQe8hspTtBKz7iEJR2" class="tb-right">
                   <span data-page-node-id="2jCaxJ0UBBVWskpljcKVO6" class="tb-tip">目前提供近半年及处置中的人工巡查问题清单，更多数据请点击<span data-page-node-id="KF0h7bgub2jJjJb4JurH2j" class="link" onclick="prototypeTip()">查看&gt;&gt;</span></span>
                   <div data-page-node-id="XUiX4BgVOh3bmnaLHzFmIm" class="tb-btns">
@@ -862,16 +877,6 @@
                     <button data-page-node-id="UeNMh4NFsYSEtBHXT3pMGh" class="btn btn-sm btn-primary" onclick="prototypeTip()">新增</button>
                   </div>
                 </div>
-              </div>
-              <div class="batch-bar" id="manualBatchBar">
-                <div class="batch-left">
-                  <span class="batch-count">已选<b id="manualSelCount">0</b>项</span>
-                  <span class="batch-divider"></span>
-                  <button type="button" class="btn batch-btn batch-btn-main" onclick="prototypeTip()" disabled>批量核验</button>
-                  <button type="button" class="btn batch-btn" onclick="batchMisjudge('是')" disabled>标记为误判项</button>
-                  <button type="button" class="btn batch-btn" onclick="batchMisjudge('否')" disabled>取消标记</button>
-                </div>
-                <button type="button" class="batch-clear" onclick="clearManualSelection()" disabled>清空选择</button>
               </div>
               <table data-page-node-id="grjtRQqipTWBIh34TRIpa2" class="data-table">
                 <colgroup data-page-node-id="PnDpFeiqYRGYTqruOCuXLC">
