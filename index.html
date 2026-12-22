@@ -219,11 +219,21 @@
   .tb-tip .link { color: #296cff; cursor: pointer; }
   .tb-tip .link:hover { text-decoration: underline; }
   .tb-btns { display: flex; align-items: center; gap: 8px; margin-left: 6px; }
-  .tb-batch { display: none; align-items: center; gap: 8px; margin-left: 6px; }
+  .tb-batch {
+    display: none; align-items: center; gap: 6px; margin-left: 8px; height: 30px;
+    padding: 0 6px 0 10px; background: #f2f7ff; border: 1px solid #cfe0ff; border-radius: 4px;
+    box-sizing: border-box; white-space: nowrap;
+  }
   .tb-batch.show { display: inline-flex; }
-  .tb-sel { font-size: 12.5px; color: #5b6376; white-space: nowrap; }
+  .table-toolbar.is-selecting .tb-tip { display: none; }
+  .tb-sel { font-size: 12.5px; color: #3a578f; line-height: 1; white-space: nowrap; }
   .tb-sel b { color: #296cff; font-weight: 600; margin: 0 2px; }
-  .tb-sel-clear { font-size: 12.5px; height: 30px; padding: 0 2px; color: #6b7387; }
+  .tb-batch-btn { height: 24px; padding: 0 9px; font-size: 12px; border-color: #cfe0ff; background: #fff; color: #1d4f91; }
+  .tb-batch-btn:hover { border-color: #296cff; color: #296cff; background: #eaf2ff; }
+  .tb-batch-btn:active { transform: none; }
+  .tb-divider { width: 1px; height: 14px; background: #d3e2ff; flex-shrink: 0; margin: 0 1px; }
+  .tb-sel-clear { font-size: 12px; height: 24px; padding: 0 2px; color: #5b6f96; }
+  .tb-sel-clear:hover { color: #296cff; }
   .row-check { width: 14px; height: 14px; accent-color: #296cff; cursor: pointer; vertical-align: middle; }
   .data-table tbody tr.is-selected td { background: #f2f7ff; }
   .data-table tbody tr.is-selected:hover td { background: #e9f2ff; }
@@ -840,8 +850,11 @@
                 <div data-page-node-id="Sse7vL0KDqR4iTxF4gUKKq" class="tb-title">巡查问题清单</div>
                 <div class="tb-batch" id="manualBatchBar">
                   <span class="tb-sel">已选<b id="manualSelCount">0</b>项</span>
-                  <button type="button" class="btn btn-sm" onclick="batchMisjudge('是')">标记为误判项</button>
-                  <button type="button" class="btn btn-sm" onclick="batchMisjudge('否')">取消标记</button>
+                  <span class="tb-divider"></span>
+                  <button type="button" class="btn btn-sm tb-batch-btn" onclick="prototypeTip()">批量核验</button>
+                  <button type="button" class="btn btn-sm tb-batch-btn" onclick="batchMisjudge('是')">标记为误判项</button>
+                  <button type="button" class="btn btn-sm tb-batch-btn" onclick="batchMisjudge('否')">取消标记</button>
+                  <span class="tb-divider"></span>
                   <button type="button" class="btn-text tb-sel-clear" onclick="clearManualSelection()">清空选择</button>
                 </div>
                 <div data-page-node-id="SjVkRQe8hspTtBKz7iEJR2" class="tb-right">
@@ -850,7 +863,6 @@
                     <button data-page-node-id="46d8JanRFf5XxEJWU5XECF" class="btn btn-sm" onclick="prototypeTip()">
                       <svg data-page-node-id="8ppYi06FbzUQkOLsennfKM" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path data-page-node-id="AAM7nb3Z6yNAkYrUO3y80O" d="M12 4v11"></path><path data-page-node-id="30nMMpNOCGVExHAvTOi2mr" d="M7.5 11.5L12 16l4.5-4.5"></path><path data-page-node-id="sLNPTa1IwubUUzHAnzPOHA" d="M5 20h14"></path></svg>导出
                     </button>
-                    <button data-page-node-id="0HiypPIyuVUtNeWST9fWm4" class="btn btn-sm" onclick="prototypeTip()">批量核验</button>
                     <button data-page-node-id="VEfvOGLH4MaPi4J3VV3gjp" class="btn btn-sm btn-primary" onclick="prototypeTip()">导入</button>
                     <button data-page-node-id="UeNMh4NFsYSEtBHXT3pMGh" class="btn btn-sm btn-primary" onclick="prototypeTip()">新增</button>
                   </div>
@@ -1747,7 +1759,11 @@ function clearManualSelection() {
 function syncManualBatchUI() {
   const n = state.manualSelected.size;
   const bar = $('manualBatchBar');
-  if (bar) bar.classList.toggle('show', n > 0);
+  if (bar) {
+    bar.classList.toggle('show', n > 0);
+    const wrap = bar.closest('.table-toolbar');
+    if (wrap) wrap.classList.toggle('is-selecting', n > 0);
+  }
   const cnt = $('manualSelCount');
   if (cnt) cnt.textContent = n;
   const all = $('manualCheckAll');
