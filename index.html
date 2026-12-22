@@ -162,12 +162,28 @@
   .tag.st-待审核 { background: #e6f7f4; color: #12a594; }
   .tag.st-已整改 { background: #e8f6e2; color: #3fae3f; }
   .tag.st-已销项 { background: #ededed; color: #8c8c8c; }
-  .mj-tag { display: inline-flex; align-items: center; justify-content: center; height: 22px; min-width: 34px; padding: 0 8px; border-radius: 11px; font-size: 12px; line-height: 1; white-space: nowrap; }
-  .mj-tag.yes { background: #ffeceb; color: #e0483a; font-weight: 600; }
-  .mj-tag.no { background: #f2f4f8; color: #7a8396; }
-  .mj-cell { display: inline-flex; align-items: center; justify-content: center; gap: 6px; }
-  .mj-btn { border: 0; background: none; padding: 0; font-size: 12px; line-height: 1; color: #296cff; cursor: pointer; white-space: nowrap; }
-  .mj-btn:hover { text-decoration: underline; }
+  .mj-switch {
+    position: relative; display: inline-flex; align-items: center; width: 44px; height: 22px;
+    padding: 0; border: 0; border-radius: 11px; background: #c3c9d4; cursor: pointer;
+    vertical-align: middle; transition: background-color .2s ease; -webkit-tap-highlight-color: transparent;
+  }
+  .mj-switch:hover { background: #b3bac7; }
+  .mj-switch:active .mj-knob { transform: scale(.92); }
+  .mj-switch:focus-visible { outline: 2px solid #296cff; outline-offset: 2px; }
+  .mj-switch.is-on { background: #e0483a; }
+  .mj-switch.is-on:hover { background: #d13d30; }
+  .mj-knob {
+    position: absolute; left: 2px; top: 2px; width: 18px; height: 18px; border-radius: 50%;
+    background: #fff; box-shadow: 0 1px 2px rgba(25,45,90,.28);
+    transition: transform .2s ease;
+  }
+  .mj-switch.is-on .mj-knob { transform: translateX(22px); }
+  .mj-switch.is-on:active .mj-knob { transform: translateX(22px) scale(.92); }
+  .mj-txt {
+    position: absolute; top: 0; right: 7px; font-size: 11px; font-weight: 600; line-height: 22px;
+    color: #fff; pointer-events: none; user-select: none;
+  }
+  .mj-switch.is-on .mj-txt { right: auto; left: 7px; }
 
   /* ============ 列表页 ============ */
   .subtabs { display: flex; align-items: center; gap: 28px; background: #fff; border-radius: 4px 4px 0 0; padding: 0 20px; margin-bottom: 10px; border-bottom: 1px solid #eef0f4; box-shadow: 0 1px 2px rgba(25,45,90,.05); }
@@ -1668,10 +1684,11 @@ function isMisjudgeItem(it) {
 }
 function misjudgeTag(it) {
   const yes = isMisjudgeItem(it);
-  return '<span class="mj-cell">' +
-    '<span class="mj-tag ' + (yes ? 'yes' : 'no') + '">' + (yes ? '是' : '否') + '</span>' +
-    '<button class="mj-btn" title="' + (yes ? '取消误判项标记' : '标记为误判项') + '" onclick="toggleMisjudge(\'' + it.id + '\')">' + (yes ? '取消' : '标记') + '</button>' +
-    '</span>';
+  const hint = yes ? '点击取消误判项标记' : '点击标记为误判项';
+  return '<button type="button" role="switch" aria-checked="' + yes + '" aria-label="是否为误判项"' +
+    ' class="mj-switch' + (yes ? ' is-on' : '') + '" title="' + hint + '"' +
+    ' onclick="toggleMisjudge(\'' + it.id + '\')">' +
+    '<span class="mj-knob"></span><span class="mj-txt">' + (yes ? '是' : '否') + '</span></button>';
 }
 function toggleMisjudge(id) {
   const it = issues.find(i => i.id === id);
