@@ -1763,6 +1763,7 @@ const state = {
   recPageSize: 5,
   verifyDraft: null,
   withdrawDraft: null,
+  misjudgeDraft: null,
   manualSelected: new Set(),
   manualRows: [],
   smartSelected: new Set(),
@@ -1794,19 +1795,81 @@ function isMisjudgeItem(it) {
 }
 function misjudgeTag(it) {
   const yes = isMisjudgeItem(it);
-  const hint = yes ? '点击取消误判项标记' : '点击标记为误判项';
-  return '<button type="button" role="switch" aria-checked="' + yes + '" aria-label="是否为误判项"' +
+  const hint = yes ? '点击取消误判项标记（需二次确认并填写备注）' : '点击标记为误判项（需二次确认并填写备注）';
+  return '<button type="button" role="switch" aria-checked="' + yes + '" aria-label="是否为误判项，切换需二次确认并填写备注"' +
     ' class="mj-switch' + (yes ? ' is-on' : '') + '" title="' + hint + '"' +
-    ' onclick="toggleMisjudge(\'' + it.id + '\')">' +
+    ' onclick="openMisjudgeConfirm(\'' + it.id + '\')">' +
     '<span class="mj-knob"></span><span class="mj-txt">' + (yes ? '是' : '否') + '</span></button>';
 }
-function toggleMisjudge(id) {
+/* 误判项单条 / 批量标记均需二次确认并填写备注（必填），确认后写入处理记录 */
+function misjudgeConfirmBody(target, count, label) {
+  const from = target === '是' ? '否' : '是';
+  const scope = count > 1 ? '所选的 <b>' + count + '</b> 个问题' : '编号为 <b>' + esc(label || '') + '</b> 的问题';
+  return '<div class="notice modal-notice">' + ICON.info +
+      '<div>即将把' + scope + '，将其「是否为误判项」由「<b>' + from + '</b>」改为「<b>' + target + '</b>」。' +
+      '误判项标记仅由人工维护，确认后本操作将记入问题处理记录。</div>' +
+    '</div>' +
+    '<div class="form-field">' +
+      '<div class="ff-label"><span class="req">*</span>操作备注：</div>' +
+      '<textarea class="ipt" id="mjReason" rows="3" aria-required="true" aria-describedby="mjError" placeholder="请填写标记原因，将记录到问题处理记录中"></textarea>' +
+      '<div class="v-field-error" id="mjError" role="alert">请填写操作备注</div>' +
+    '</div>';
+}
+function bindMisjudgeReason() {
+  const ta = $('mjReason');
+  if (!ta) return;
+  ta.addEventListener('input', () => {
+    if (ta.value.trim() && $('mjError')) $('mjError').style.display = 'none';
+  });
+  setTimeout(() => ta.focus(), 30);
+}
+function openMisjudgeConfirm(id) {
   const it = issues.find(i => i.id === id);
   if (!it) return;
-  const yes = it.是否误判项 === '是';
-  it.是否误判项 = yes ? '否' : '是';
-  toast(yes ? '已取消误判项标记' : '已标记为误判项', 'success');
+  const target = it.是否误判项 === '是' ? '否' : '是';
+  state.misjudgeDraft = { mode: 'single', id: id, target: target };
+  const title = target === '是' ? '标记为误判项' : '取消误判项标记';
+  const foot = '<button type="button" class="btn" onclick="closeModal()">取消</button>' +
+    '<button type="button" class="btn btn-primary" onclick="submitMisjudge()">' +
+      (target === '是' ? ICON.checkCircle : ICON.undo) + (target === '是' ? '确认标记' : '确认取消') + '</button>';
+  openModal(title, misjudgeConfirmBody(target, 1, it.问题编号), foot);
+  bindMisjudgeReason();
+}
+function submitMisjudge() {
+  const d = state.misjudgeDraft;
+  if (!d) return;
+  const reason = ($('mjReason')?.value || '').trim();
+  if (!reason) {
+    const e = $('mjError'); if (e) e.style.display = 'block';
+    const ta = $('mjReason'); if (ta) ta.focus();
+    return;
+  }
+  const ids = d.mode === 'batch' ? (d.ids || []) : [d.id];
+  const now = fmtNow();
+  let changed = 0;
+  ids.forEach(id => {
+    const it = issues.find(x => x.id === id);
+    if (!it) return;
+    if ((it.是否误判项 === '是' ? '是' : '否') === d.target) return;
+    it.是否误判项 = d.target;
+    it.records.unshift({
+      time: now, action: d.target === '是' ? '标记为误判项' : '取消误判项标记',
+      operator: currentOperator(), status: it.处置状态, attach: '--',
+      note: [{ t: '操作备注：' + reason }]
+    });
+    changed++;
+  });
+  closeModal();
+  state.manualSelected.clear();
   renderList();
+  if (!changed) {
+    toast(d.target === '是' ? '所选问题均已是误判项' : '所选问题均未标记为误判项', 'info');
+  } else {
+    const msg = d.mode === 'batch'
+      ? (d.target === '是' ? '已将 ' + changed + ' 个问题标记为误判项' : '已取消 ' + changed + ' 个问题的误判项标记')
+      : (d.target === '是' ? '已标记为误判项' : '已取消误判项标记');
+    toast(msg, 'success');
+  }
 }
 function toggleManualRow(id, checked) {
   if (checked) state.manualSelected.add(id); else state.manualSelected.delete(id);
@@ -1848,21 +1911,13 @@ function batchMisjudge(val) {
   const ids = [...state.manualSelected];
   if (!ids.length) return;
   const target = val === '是' ? '是' : '否';
-  let changed = 0;
-  ids.forEach(id => {
-    const it = issues.find(x => x.id === id);
-    if (it && (it.是否误判项 === '是' ? '是' : '否') !== target) {
-      it.是否误判项 = target;
-      changed++;
-    }
-  });
-  state.manualSelected.clear();
-  renderList();
-  if (!changed) {
-    toast(target === '是' ? '所选问题均已是误判项' : '所选问题均未标记为误判项', 'info');
-  } else {
-    toast(target === '是' ? '已将 ' + ids.length + ' 个问题标记为误判项' : '已取消 ' + ids.length + ' 个问题的误判项标记', 'success');
-  }
+  state.misjudgeDraft = { mode: 'batch', ids: ids, target: target };
+  const title = target === '是' ? '批量标记为误判项' : '批量取消误判项标记';
+  const foot = '<button type="button" class="btn" onclick="closeModal()">取消</button>' +
+    '<button type="button" class="btn btn-primary" onclick="submitMisjudge()">' +
+      (target === '是' ? ICON.checkCircle : ICON.undo) + (target === '是' ? '确认标记' : '确认取消') + '</button>';
+  openModal(title, misjudgeConfirmBody(target, ids.length), foot);
+  bindMisjudgeReason();
 }
 function $(id) { return document.getElementById(id); }
 
@@ -2637,6 +2692,7 @@ function closeModal() {
   $('modalMask').classList.add('hidden');
   state.verifyDraft = null;
   state.withdrawDraft = null;
+  state.misjudgeDraft = null;
 }
 function afterKernelAction(from, id) {
   if (from === 'detail') openDetail(id, { highlight: true, scrollRecords: true });
