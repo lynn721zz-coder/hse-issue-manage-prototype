@@ -165,6 +165,9 @@
   .mj-tag { display: inline-flex; align-items: center; justify-content: center; height: 22px; min-width: 34px; padding: 0 8px; border-radius: 11px; font-size: 12px; line-height: 1; white-space: nowrap; }
   .mj-tag.yes { background: #ffeceb; color: #e0483a; font-weight: 600; }
   .mj-tag.no { background: #f2f4f8; color: #7a8396; }
+  .mj-cell { display: inline-flex; align-items: center; justify-content: center; gap: 6px; }
+  .mj-btn { border: 0; background: none; padding: 0; font-size: 12px; line-height: 1; color: #296cff; cursor: pointer; white-space: nowrap; }
+  .mj-btn:hover { text-decoration: underline; }
 
   /* ============ 列表页 ============ */
   .subtabs { display: flex; align-items: center; gap: 28px; background: #fff; border-radius: 4px 4px 0 0; padding: 0 20px; margin-bottom: 10px; border-bottom: 1px solid #eef0f4; box-shadow: 0 1px 2px rgba(25,45,90,.05); }
@@ -1356,6 +1359,7 @@ function mkIssue(o) {
     检查单位: '', 报告人: '韩写6', 问题发现时间: '',
     逾期状态: '未逾期', 问题核验类型: '误判问题', 系统建设方式: '自建系统',
     问题描述: '', 改进提升建议: '', 附件: '', 是否隐患: '否',
+    是否误判项: '否',
     来源: '人工巡查'
   }, o);
   issue.id = issue.问题编号;
@@ -1369,7 +1373,7 @@ let issues = [
     问题编号: 'RG20261211000002', 问题所属单位: '昊华气体', 所属系统: '非常规作业系统',
     问题分类: '非常规作业系统/作业许可管理/待办消息提醒异常', 问题概要: '作业票待办提醒重复推送',
     处置状态: '待接收', 问题类型: '改进建议', 问题类别: '系统应用', 问题发现时间: '2026-12-11 09:12:30', 检查单位: '中国中化',
-    报告人: '韩写6', 问题核验类型: '误判问题', 系统建设方式: '自建系统',
+    报告人: '韩写6', 问题核验类型: '误判问题', 是否误判项: '是', 系统建设方式: '自建系统',
     问题描述: '巡查发现：同一作业票待办在消息中心重复推送3次。',
     rejectInfo: { prevStatus: '待核验', reason: '现场核查照片与问题描述不一致，需受检单位补充说明后重新核验', operator: '张琳', time: '2026-12-11 10:02:18', processed: false },
     records: [
@@ -1518,7 +1522,7 @@ let issues = [
   mkIssue({
     问题编号: 'RG20261204000001', 问题所属单位: '昊华气体', 所属系统: '非常规作业系统',
     问题分类: '非常规作业系统/作业许可管理/问题接收后待办未消失', 问题概要: '问题接收后待办未消失',
-    处置状态: '已整改', 问题发现时间: '2026-12-04 10:26:13', 报告人: '韩写6', 问题核验类型: '误判问题',
+    处置状态: '已整改', 问题发现时间: '2026-12-04 10:26:13', 报告人: '韩写6', 问题核验类型: '误判问题', 是否误判项: '是',
     问题描述: '巡查发现：问题接收后待办消息未自动消失，需人工刷新页面。',
     records: [
       { time: '2026-12-04 16:30:20', action: '企业申诉成功', operator: '韩写5', status: '已整改', attach: '--', note: [{ t: '申诉结果：申诉成功' }, { t: '处理意见：经复核，原核验结论不予采纳，已退回巡查人员修正填报信息' }] },
@@ -1659,18 +1663,23 @@ function statusTag(st) {
   return '<span class="tag st-' + st + '"><i class="dot"></i>' + st + '</span>';
 }
 function isMisjudgeItem(it) {
-  const recs = (it && it.records) || [];
-  return recs.some(r => {
-    const text = (r.note || []).map(b => b && b.t ? b.t : '').join('');
-    if (r.action === '企业申诉成功' || r.action === '申诉成功') return true;
-    if (/申诉成功|申诉通过/.test(text)) return true;
-    if (r.action === '问题核验' && (r.result === 'reject' || r.status === '待接收' || /核验结果：驳回/.test(text))) return true;
-    return false;
-  });
+  // 是否为误判项一律由人工手动标记（是/否），不做任何自动判定
+  return !!it && it.是否误判项 === '是';
 }
 function misjudgeTag(it) {
   const yes = isMisjudgeItem(it);
-  return '<span class="mj-tag ' + (yes ? 'yes' : 'no') + '">' + (yes ? '是' : '否') + '</span>';
+  return '<span class="mj-cell">' +
+    '<span class="mj-tag ' + (yes ? 'yes' : 'no') + '">' + (yes ? '是' : '否') + '</span>' +
+    '<button class="mj-btn" title="' + (yes ? '取消误判项标记' : '标记为误判项') + '" onclick="toggleMisjudge(\'' + it.id + '\')">' + (yes ? '取消' : '标记') + '</button>' +
+    '</span>';
+}
+function toggleMisjudge(id) {
+  const it = issues.find(i => i.id === id);
+  if (!it) return;
+  const yes = it.是否误判项 === '是';
+  it.是否误判项 = yes ? '否' : '是';
+  toast(yes ? '已取消误判项标记' : '已标记为误判项', 'success');
+  renderList();
 }
 function $(id) { return document.getElementById(id); }
 
