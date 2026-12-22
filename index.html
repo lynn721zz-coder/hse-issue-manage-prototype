@@ -219,6 +219,14 @@
   .tb-tip .link { color: #296cff; cursor: pointer; }
   .tb-tip .link:hover { text-decoration: underline; }
   .tb-btns { display: flex; align-items: center; gap: 8px; margin-left: 6px; }
+  .tb-batch { display: none; align-items: center; gap: 8px; margin-left: 6px; }
+  .tb-batch.show { display: inline-flex; }
+  .tb-sel { font-size: 12.5px; color: #5b6376; white-space: nowrap; }
+  .tb-sel b { color: #296cff; font-weight: 600; margin: 0 2px; }
+  .tb-sel-clear { font-size: 12.5px; height: 30px; padding: 0 2px; color: #6b7387; }
+  .row-check { width: 14px; height: 14px; accent-color: #296cff; cursor: pointer; vertical-align: middle; }
+  .data-table tbody tr.is-selected td { background: #f2f7ff; }
+  .data-table tbody tr.is-selected:hover td { background: #e9f2ff; }
 
   .data-table { width: 100%; border-collapse: collapse; table-layout: fixed; }
   .data-table th {
@@ -830,6 +838,12 @@
           <div data-page-node-id="jthJZ3wlsLAwLFVUCaRaoU" id="tableCardManual" class="card table-card">
               <div data-page-node-id="uPvHwHAqUBBz3bmWLENlzF" class="table-toolbar">
                 <div data-page-node-id="Sse7vL0KDqR4iTxF4gUKKq" class="tb-title">巡查问题清单</div>
+                <div class="tb-batch" id="manualBatchBar">
+                  <span class="tb-sel">已选<b id="manualSelCount">0</b>项</span>
+                  <button type="button" class="btn btn-sm" onclick="batchMisjudge('是')">标记为误判项</button>
+                  <button type="button" class="btn btn-sm" onclick="batchMisjudge('否')">取消标记</button>
+                  <button type="button" class="btn-text tb-sel-clear" onclick="clearManualSelection()">清空选择</button>
+                </div>
                 <div data-page-node-id="SjVkRQe8hspTtBKz7iEJR2" class="tb-right">
                   <span data-page-node-id="2jCaxJ0UBBVWskpljcKVO6" class="tb-tip">目前提供近半年及处置中的人工巡查问题清单，更多数据请点击<span data-page-node-id="KF0h7bgub2jJjJb4JurH2j" class="link" onclick="prototypeTip()">查看&gt;&gt;</span></span>
                   <div data-page-node-id="XUiX4BgVOh3bmnaLHzFmIm" class="tb-btns">
@@ -844,17 +858,19 @@
               </div>
               <table data-page-node-id="grjtRQqipTWBIh34TRIpa2" class="data-table">
                 <colgroup data-page-node-id="PnDpFeiqYRGYTqruOCuXLC">
-                  <col data-page-node-id="7VTT1N9u9AN0bKJMRnEoaH" style="width:12%">
-                  <col data-page-node-id="pDsGxp4U2d3xiVtlIGpFpN" style="width:16.5%">
-                  <col data-page-node-id="rHTexMDfFxElx65TcFEUpN" style="width:15.5%">
+                  <col style="width:4%">
+                  <col data-page-node-id="7VTT1N9u9AN0bKJMRnEoaH" style="width:11.5%">
+                  <col data-page-node-id="pDsGxp4U2d3xiVtlIGpFpN" style="width:15%">
+                  <col data-page-node-id="rHTexMDfFxElx65TcFEUpN" style="width:14%">
                   <col data-page-node-id="4xqJyEt2cYkbhrKqIGYDYJ" style="width:auto">
-                  <col data-page-node-id="TgMG7fCRTFB8KeXAbJMirZ" style="width:7.5%">
-                  <col data-page-node-id="nH5gHY9mhe8k1vxzMKnlHC" style="width:8%">
+                  <col data-page-node-id="TgMG7fCRTFB8KeXAbJMirZ" style="width:7%">
+                  <col data-page-node-id="nH5gHY9mhe8k1vxzMKnlHC" style="width:7.5%">
                   <col data-page-node-id="bjQKHATUIF90YJDaLOiKP8" style="width:10%">
                   <col data-page-node-id="KT47StUYd5bLmoUtFRBYvw" style="width:13%">
                 </colgroup>
                 <thead data-page-node-id="bfEyLCS0pNoBaJekE9wIE5">
                   <tr data-page-node-id="GYWzEx4WmThaNu6aeIXwej">
+                    <th class="c"><input type="checkbox" class="row-check" id="manualCheckAll" title="全选本页" onclick="toggleAllManualRows(this)"></th>
                     <th data-page-node-id="XgUD3SVTl0AWyjOOugA6MZ">问题所属单位</th>
                     <th data-page-node-id="QEUX3HQqKXHZsubUNX1dYG">问题编号</th>
                     <th data-page-node-id="kFOLpPj1Q7Pl7OPVbfoBRK">所属系统</th>
@@ -1656,7 +1672,9 @@ const state = {
   recPage: 1,
   recPageSize: 5,
   verifyDraft: null,
-  withdrawDraft: null
+  withdrawDraft: null,
+  manualSelected: new Set(),
+  manualRows: []
 };
 const currentIssue = () => issues.find(i => i.id === state.currentId);
 
@@ -1697,6 +1715,68 @@ function toggleMisjudge(id) {
   it.是否误判项 = yes ? '否' : '是';
   toast(yes ? '已取消误判项标记' : '已标记为误判项', 'success');
   renderList();
+}
+function toggleManualRow(id, checked) {
+  if (checked) state.manualSelected.add(id); else state.manualSelected.delete(id);
+  const tr = document.querySelector('#tbody tr[data-id="' + id + '"]');
+  if (tr) tr.classList.toggle('is-selected', checked);
+  syncManualBatchUI();
+}
+function toggleAllManualRows(cb) {
+  const ids = state.manualRows || [];
+  state.manualSelected.clear();
+  if (cb.checked) ids.forEach(id => state.manualSelected.add(id));
+  document.querySelectorAll('#tbody tr[data-id]').forEach(tr => {
+    const id = tr.getAttribute('data-id');
+    const on = state.manualSelected.has(id);
+    tr.classList.toggle('is-selected', on);
+    const ck = tr.querySelector('.manual-row-check');
+    if (ck) ck.checked = on;
+  });
+  syncManualBatchUI();
+}
+function clearManualSelection() {
+  state.manualSelected.clear();
+  document.querySelectorAll('#tbody tr[data-id]').forEach(tr => {
+    tr.classList.remove('is-selected');
+    const ck = tr.querySelector('.manual-row-check');
+    if (ck) ck.checked = false;
+  });
+  syncManualBatchUI();
+}
+function syncManualBatchUI() {
+  const n = state.manualSelected.size;
+  const bar = $('manualBatchBar');
+  if (bar) bar.classList.toggle('show', n > 0);
+  const cnt = $('manualSelCount');
+  if (cnt) cnt.textContent = n;
+  const all = $('manualCheckAll');
+  if (all) {
+    const ids = state.manualRows || [];
+    const picked = ids.filter(id => state.manualSelected.has(id)).length;
+    all.checked = ids.length > 0 && picked === ids.length;
+    all.indeterminate = picked > 0 && picked < ids.length;
+  }
+}
+function batchMisjudge(val) {
+  const ids = [...state.manualSelected];
+  if (!ids.length) return;
+  const target = val === '是' ? '是' : '否';
+  let changed = 0;
+  ids.forEach(id => {
+    const it = issues.find(x => x.id === id);
+    if (it && (it.是否误判项 === '是' ? '是' : '否') !== target) {
+      it.是否误判项 = target;
+      changed++;
+    }
+  });
+  state.manualSelected.clear();
+  renderList();
+  if (!changed) {
+    toast(target === '是' ? '所选问题均已是误判项' : '所选问题均未标记为误判项', 'info');
+  } else {
+    toast(target === '是' ? '已将 ' + ids.length + ' 个问题标记为误判项' : '已取消 ' + ids.length + ' 个问题的误判项标记', 'success');
+  }
 }
 function $(id) { return document.getElementById(id); }
 
@@ -1760,6 +1840,7 @@ function readFilter(tab) {
 function applyFilter() {
   state.applied = readFilter();
   state.page = 1;
+  state.manualSelected.clear();
   renderList();
 }
 function resetFilter() {
@@ -1776,6 +1857,7 @@ function resetFilter() {
   }
   state.applied = readFilter();
   state.page = 1;
+  state.manualSelected.clear();
   renderList();
 }
 
@@ -1885,12 +1967,18 @@ function renderList() {
   }
 
   const tbody = $('tbody');
+  state.manualRows = rows.map(it => it.id);
+  const rowIdSet = new Set(state.manualRows);
+  [...state.manualSelected].forEach(id => { if (!rowIdSet.has(id)) state.manualSelected.delete(id); });
   if (!rows.length) {
-    tbody.innerHTML = '<tr class="empty-row"><td colspan="8">暂无符合条件的问题数据</td></tr>';
+    tbody.innerHTML = '<tr class="empty-row"><td colspan="9">暂无符合条件的问题数据</td></tr>';
   } else {
     tbody.innerHTML = rows.map(it => {
       const summary = esc(it.问题概要);
-      return '<tr>' +
+      const picked = state.manualSelected.has(it.id);
+      return '<tr data-id="' + esc(it.id) + '"' + (picked ? ' class="is-selected"' : '') + '>' +
+        '<td class="c"><input type="checkbox" class="row-check manual-row-check"' + (picked ? ' checked' : '') +
+          ' onclick="toggleManualRow(\'' + it.id + '\', this.checked)"></td>' +
         '<td class="ellip" title="' + esc(it.问题所属单位) + '">' + esc(it.问题所属单位) + '</td>' +
         '<td class="ellip" title="' + esc(it.问题编号) + '">' + esc(it.问题编号) + '</td>' +
         '<td><div class="ellip" title="' + esc(it.所属系统) + '">' + esc(it.所属系统) + '</div></td>' +
@@ -1902,6 +1990,7 @@ function renderList() {
         '</tr>';
     }).join('');
   }
+  syncManualBatchUI();
   renderPager($('pagination'), total, pages);
 }
 function toggleAllSmartRows(cb) {
@@ -1911,6 +2000,7 @@ function goPage(p) {
   const total = getFiltered().length;
   const pages = Math.max(1, Math.ceil(total / state.pageSize));
   state.page = Math.min(Math.max(1, p), pages);
+  state.manualSelected.clear();
   renderList();
 }
 function jumpPage(v) {
@@ -1920,6 +2010,7 @@ function jumpPage(v) {
 function changePageSize(v) {
   state.pageSize = parseInt(v, 10) || 10;
   state.page = 1;
+  state.manualSelected.clear();
   renderList();
 }
 
@@ -1928,6 +2019,7 @@ function switchListTab(tab) {
   state.listTab = tab;
   state.page = 1;
   state.expanded = false;
+  state.manualSelected.clear();
   document.querySelectorAll('#listSubtabs .subtab').forEach(el => {
     el.classList.toggle('active', el.textContent.trim() === tab);
   });
