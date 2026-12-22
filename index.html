@@ -220,10 +220,20 @@
   .tb-tip .link:hover { text-decoration: underline; }
   .tb-btns { display: flex; align-items: center; gap: 8px; margin-left: 6px; }
   .table-toolbar.has-batch { flex-wrap: nowrap; gap: 10px; container-type: inline-size; container-name: manual-toolbar; }
-  .table-toolbar.has-batch .tb-right { margin-left: 0; flex-wrap: nowrap; }
+  .table-toolbar.has-batch .tb-title { flex: 0 0 auto; }
+  .table-toolbar.has-batch .tb-right { margin-left: 0; flex: 0 0 auto; flex-wrap: nowrap; }
   .table-toolbar.has-batch .tb-btns { margin-left: 0; }
-  @container manual-toolbar (max-width: 1100px) {
-    .tb-tip { display: none; }
+  .tb-tip { display: inline-flex; align-items: baseline; min-width: 0; overflow: hidden; white-space: nowrap; }
+  .tb-tip .tip-txt { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; min-width: 0; }
+  .tb-tip .link { flex: 0 0 auto; margin-left: 1px; }
+  @container manual-toolbar (max-width: 900px) {
+    .tb-tip .tip-txt { display: none; }
+  }
+  @media (max-width: 1060px) {
+    .table-toolbar.has-batch { gap: 6px; }
+    .batch-bar { gap: 2px; }
+    .batch-left { gap: 4px; }
+    .batch-btn { padding-left: 9px; padding-right: 9px; }
   }
   .batch-bar {
     display: flex; align-items: center; gap: 4px; flex: 0 0 auto; margin-left: auto;
@@ -856,7 +866,7 @@
           <div data-page-node-id="jthJZ3wlsLAwLFVUCaRaoU" id="tableCardManual" class="card table-card">
               <div data-page-node-id="uPvHwHAqUBBz3bmWLENlzF" class="table-toolbar has-batch">
                 <div data-page-node-id="Sse7vL0KDqR4iTxF4gUKKq" class="tb-title">巡查问题清单</div>
-                <span data-page-node-id="2jCaxJ0UBBVWskpljcKVO6" class="tb-tip">目前提供近半年及处置中的人工巡查问题清单，更多数据请点击<span data-page-node-id="KF0h7bgub2jJjJb4JurH2j" class="link" onclick="prototypeTip()">查看&gt;&gt;</span></span>
+                <span data-page-node-id="2jCaxJ0UBBVWskpljcKVO6" class="tb-tip"><span class="tip-txt">目前提供近半年及处置中的人工巡查问题清单，更多数据请点击</span><span data-page-node-id="KF0h7bgub2jJjJb4JurH2j" class="link" onclick="prototypeTip()">查看&gt;&gt;</span></span>
                 <div class="batch-bar" id="manualBatchBar">
                   <div class="batch-left">
                     <span class="batch-count">已选<b id="manualSelCount">0</b>项</span>
@@ -909,7 +919,7 @@
             <div data-page-node-id="0X7Us44HP0G4hI7UJeu8FW" class="card table-card hidden" id="smartTableCard">
               <div data-page-node-id="LMIHE5C2xrFQGzQouNJ8ns" class="table-toolbar has-batch">
                 <div data-page-node-id="Rd8TwCLsoEC05o36MINGLO" class="tb-title">巡查问题清单</div>
-                <span data-page-node-id="Hw349EEfGDbqn58zU38kC4" class="tb-tip">目前提供近3个月及处置中的智能巡查问题清单，更多数据请点击<span data-page-node-id="kif8UV75o1cgWhsGpGI3g3" class="link" onclick="prototypeTip()">查看&gt;&gt;</span></span>
+                <span data-page-node-id="Hw349EEfGDbqn58zU38kC4" class="tb-tip"><span class="tip-txt">目前提供近3个月及处置中的智能巡查问题清单，更多数据请点击</span><span data-page-node-id="kif8UV75o1cgWhsGpGI3g3" class="link" onclick="prototypeTip()">查看&gt;&gt;</span></span>
                 <div class="batch-bar" id="smartBatchBar">
                   <div class="batch-left">
                     <span class="batch-count">已选<b id="smartSelCount">0</b>项</span>
@@ -2017,10 +2027,10 @@ function renderList() {
   $('smartTableCard').classList.toggle('hidden', !smart);
 
   const tabName = state.listTab === 'AI视频' ? 'AI视频' : '智能巡查';
-  const tipEl = document.querySelector('#tableCardManual .tb-tip');
-  if (tipEl && tipEl.firstChild) tipEl.firstChild.nodeValue = smart ? '目前提供近3个月及处置中的' + tabName + '问题清单，更多数据请点击' : '目前提供近半年及处置中的巡查问题清单，更多数据请点击';
-  const smartTipEl = document.querySelector('#smartTableCard .tb-tip');
-  if (smartTipEl && smartTipEl.firstChild) smartTipEl.firstChild.nodeValue = '目前提供近3个月及处置中的' + tabName + '问题清单，更多数据请点击';
+  const tipEl = document.querySelector('#tableCardManual .tb-tip .tip-txt');
+  if (tipEl) tipEl.textContent = smart ? '目前提供近3个月及处置中的' + tabName + '问题清单，更多数据请点击' : '目前提供近半年及处置中的人工巡查问题清单，更多数据请点击';
+  const smartTipEl = document.querySelector('#smartTableCard .tb-tip .tip-txt');
+  if (smartTipEl) smartTipEl.textContent = '目前提供近3个月及处置中的' + tabName + '问题清单，更多数据请点击';
 
   const list = getFiltered();
   const total = list.length;
